@@ -420,7 +420,7 @@ class StudioViewModel @JvmOverloads constructor(
     }
 }
 
-private fun assembleUiState(values: Array<Any?>): StudioUiState {
+private fun assembleUiState(values: Array<out Any?>): StudioUiState {
     @Suppress("UNCHECKED_CAST")
     val recipes = values[0] as List<GlazeRecipe>
 
