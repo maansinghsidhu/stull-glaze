@@ -53,6 +53,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -94,8 +95,10 @@ import com.northfield.stullglaze.ui.viewmodel.StudioUiState
 import java.io.File
 import java.util.Locale
 
-private class StudioModalState {
-    var showNewRecipeDialog by mutableStateOf(false)
+private class StudioModalState(
+    initialShowNewRecipe: Boolean = false,
+) {
+    var showNewRecipeDialog by mutableStateOf(initialShowNewRecipe)
     var showGlossaryDialog by mutableStateOf(false)
     var showSettingsSheet by mutableStateOf(false)
     var showPaywallSheet by mutableStateOf(false)
@@ -103,7 +106,7 @@ private class StudioModalState {
     var showKilnEditor by mutableStateOf(false)
     var pickerReplaceId by mutableStateOf<String?>(null)
     var showMaterialPicker by mutableStateOf(false)
-    var editingMaterial by mutableStateOf<RawMaterial?>(null)
+    var editingMaterialId by mutableStateOf<String?>(null)
     var showMaterialEditor by mutableStateOf(false)
 }
 
@@ -116,7 +119,33 @@ fun StudioShellScreen(
 ) {
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
-    val modals = remember { StudioModalState() }
+
+    var showNewRecipe by rememberSaveable { mutableStateOf(false) }
+    var showGlossary by rememberSaveable { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
+    var showPaywall by rememberSaveable { mutableStateOf(false) }
+    var showImport by rememberSaveable { mutableStateOf(false) }
+    var showKiln by rememberSaveable { mutableStateOf(false) }
+    var pickerReplaceId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showPicker by rememberSaveable { mutableStateOf(false) }
+    var editingMatId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showMatEditor by rememberSaveable { mutableStateOf(false) }
+
+    val modals =
+        remember {
+            StudioModalState()
+        }.apply {
+            showNewRecipeDialog = showNewRecipe
+            showGlossaryDialog = showGlossary
+            showSettingsSheet = showSettings
+            showPaywallSheet = showPaywall
+            showImportSheet = showImport
+            showKilnEditor = showKiln
+            this.pickerReplaceId = pickerReplaceId
+            showMaterialPicker = showPicker
+            this.editingMaterialId = editingMatId
+            showMaterialEditor = showMatEditor
+        }
 
     val message = state.feedbackBanner ?: state.entitlement.statusMessage
     LaunchedEffect(message) {
@@ -157,12 +186,12 @@ fun StudioShellScreen(
             actions =
                 FolioHeaderActions(
                     onSelectRecipe = actions.onSelectRecipe,
-                    onNewRecipeClick = { modals.showNewRecipeDialog = true },
+                    onNewRecipeClick = { showNewRecipe = true },
                     onPinWidgetClick = { actions.onPinWidget(state.activeRecipe.id) },
                     onSelectPane = actions.onSelectPane,
-                    onOpenPaywall = { modals.showPaywallSheet = true },
-                    onOpenGlossary = { modals.showGlossaryDialog = true },
-                    onOpenSettings = { modals.showSettingsSheet = true },
+                    onOpenPaywall = { showPaywall = true },
+                    onOpenGlossary = { showGlossary = true },
+                    onOpenSettings = { showSettings = true },
                 ),
         )
 
@@ -171,7 +200,17 @@ fun StudioShellScreen(
         StudioWorkbenchList(
             state = state,
             actions = actions,
-            modals = modals,
+            onOpenAddMaterial = { replaceId ->
+                pickerReplaceId = replaceId
+                showPicker = true
+            },
+            onOpenMaterialEditor = { matId ->
+                editingMatId = matId
+                showMatEditor = true
+            },
+            onOpenKilnEditor = { showKiln = true },
+            onOpenImport = { showImport = true },
+            onOpenPaywall = { showPaywall = true },
             onLaunchPhotoPicker = {
                 tilePhotoPicker.launch(
                     PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
@@ -181,14 +220,30 @@ fun StudioShellScreen(
         )
     }
 
-    StudioModalsHost(state = state, actions = actions, modals = modals)
+    StudioModalsHost(
+        state = state,
+        actions = actions,
+        modals = modals,
+        onCloseNewRecipe = { showNewRecipe = false },
+        onClosePicker = { showPicker = false },
+        onCloseMatEditor = { showMatEditor = false },
+        onCloseKiln = { showKiln = false },
+        onCloseImport = { showImport = false },
+        onClosePaywall = { showPaywall = false },
+        onCloseSettings = { showSettings = false },
+        onCloseGlossary = { showGlossary = false },
+    )
 }
 
 @Composable
 private fun StudioWorkbenchList(
     state: StudioUiState,
     actions: StudioShellActions,
-    modals: StudioModalState,
+    onOpenAddMaterial: (String?) -> Unit,
+    onOpenMaterialEditor: (String?) -> Unit,
+    onOpenKilnEditor: () -> Unit,
+    onOpenImport: () -> Unit,
+    onOpenPaywall: () -> Unit,
     onLaunchPhotoPicker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -208,10 +263,10 @@ private fun StudioWorkbenchList(
             )
         }
         when (state.selectedPane) {
-            StudioPane.FORMULA -> formulaPaneItems(state, actions, modals)
-            StudioPane.MATERIALS -> materialsPaneItems(state, actions, modals)
-            StudioPane.KILN_TILES -> kilnPaneItems(state, actions, modals, onLaunchPhotoPicker)
-            StudioPane.BLEND_EXPORT -> blendExportPaneItems(context, state, actions, modals)
+            StudioPane.FORMULA -> formulaPaneItems(state, actions, onOpenAddMaterial)
+            StudioPane.MATERIALS -> materialsPaneItems(state, actions, onOpenMaterialEditor)
+            StudioPane.KILN_TILES -> kilnPaneItems(state, actions, onOpenKilnEditor, onLaunchPhotoPicker, onOpenPaywall)
+            StudioPane.BLEND_EXPORT -> blendExportPaneItems(context, state, actions, onOpenImport, onOpenPaywall)
         }
     }
 }
@@ -219,34 +274,24 @@ private fun StudioWorkbenchList(
 private fun LazyListScope.formulaPaneItems(
     state: StudioUiState,
     actions: StudioShellActions,
-    modals: StudioModalState,
+    onOpenAddMaterial: (String?) -> Unit,
 ) {
     item(key = "umf_summary_metrics") { UmfMetricsPanel(state = state) }
     item(key = "batch_target_strip") {
         BatchBucketSelector(
             batchGrams = state.prefs.batchGrams,
             onSelectBatch = actions.onSetBatchGrams,
-            onOpenAddMaterial = {
-                modals.pickerReplaceId = null
-                modals.showMaterialPicker = true
-            },
+            onOpenAddMaterial = { onOpenAddMaterial(null) },
         )
     }
-    val scaledMap =
-        UmfCalculator.scaleBatchGrams(
-            state.activeRecipe.ingredients,
-            state.prefs.batchGrams,
-        )
+    val scaledMap = UmfCalculator.scaleBatchGrams(state.activeRecipe.ingredients, state.prefs.batchGrams)
     items(items = state.activeRecipe.ingredients, key = { it.materialId }) { ing ->
         IngredientRowCard(
             ingredient = ing,
             scaledGrams = scaledMap[ing.materialId] ?: 0.0,
             onDecrease = { actions.onUpdateIngredientPercent(ing.materialId, ing.percent - 1.0) },
             onIncrease = { actions.onUpdateIngredientPercent(ing.materialId, ing.percent + 1.0) },
-            onSwap = {
-                modals.pickerReplaceId = ing.materialId
-                modals.showMaterialPicker = true
-            },
+            onSwap = { onOpenAddMaterial(ing.materialId) },
             onRemove = { actions.onRemoveIngredient(ing.materialId) },
         )
     }
@@ -255,23 +300,15 @@ private fun LazyListScope.formulaPaneItems(
 private fun LazyListScope.materialsPaneItems(
     state: StudioUiState,
     actions: StudioShellActions,
-    modals: StudioModalState,
+    onOpenMaterialEditor: (String?) -> Unit,
 ) {
     item(key = "materials_header") {
-        MaterialsDbHeader(
-            onAddCustom = {
-                modals.editingMaterial = null
-                modals.showMaterialEditor = true
-            },
-        )
+        MaterialsDbHeader(onAddCustom = { onOpenMaterialEditor(null) })
     }
     items(items = state.materials, key = { it.id }) { mat ->
         MaterialDbRow(
             material = mat,
-            onEdit = {
-                modals.editingMaterial = mat
-                modals.showMaterialEditor = true
-            },
+            onEdit = { onOpenMaterialEditor(mat.id) },
             onAddToRecipe = {
                 actions.onAddOrSwapIngredient(null, mat, 5.0, false)
                 actions.onSelectPane(StudioPane.FORMULA)
@@ -283,12 +320,11 @@ private fun LazyListScope.materialsPaneItems(
 private fun LazyListScope.kilnPaneItems(
     state: StudioUiState,
     actions: StudioShellActions,
-    modals: StudioModalState,
+    onOpenKilnEditor: () -> Unit,
     onLaunchPhotoPicker: () -> Unit,
+    onOpenPaywall: () -> Unit,
 ) {
-    item(key = "kiln_header") {
-        KilnLogHeader(onOpenEditor = { modals.showKilnEditor = true })
-    }
+    item(key = "kiln_header") { KilnLogHeader(onOpenEditor = onOpenKilnEditor) }
     items(items = state.schedules, key = { it.id }) { sched ->
         KilnScheduleCard(schedule = sched, useFahrenheit = state.prefs.useFahrenheit)
     }
@@ -298,11 +334,7 @@ private fun LazyListScope.kilnPaneItems(
             onPickPhoto = onLaunchPhotoPicker,
             onDeleteTile = actions.onDeleteTestTile,
             onRunAi = { note, uri ->
-                if (!state.entitlement.isPro) {
-                    modals.showPaywallSheet = true
-                } else {
-                    actions.onRunAiDiagnosis(note, uri)
-                }
+                if (!state.entitlement.isPro) onOpenPaywall() else actions.onRunAiDiagnosis(note, uri)
             },
         )
     }
@@ -312,7 +344,8 @@ private fun LazyListScope.blendExportPaneItems(
     context: android.content.Context,
     state: StudioUiState,
     actions: StudioShellActions,
-    modals: StudioModalState,
+    onOpenImport: () -> Unit,
+    onOpenPaywall: () -> Unit,
 ) {
     item(key = "free_export_card") {
         FreeExportPanel(
@@ -341,27 +374,23 @@ private fun LazyListScope.blendExportPaneItems(
                     RecipeExchangeSerializer.exportJson(state.activeRecipe),
                 )
             },
-            onOpenImport = { modals.showImportSheet = true },
+            onOpenImport = onOpenImport,
         )
     }
     item(key = "line_blend_card") {
         LineBlendSection(
             state = state,
             onSelectPartner = actions.onSelectBlendPartner,
-            onOpenPaywall = { modals.showPaywallSheet = true },
+            onOpenPaywall = onOpenPaywall,
         )
     }
     item(key = "pdf_dossier_card") {
         PdfDossierPanel(
             state = state,
             onGeneratePdf = {
-                if (!state.entitlement.isPro) {
-                    modals.showPaywallSheet = true
-                } else {
-                    val file = actions.onExportPdf()
-                    if (file != null) sharePdfFile(context, file)
-                }
+                if (!state.entitlement.isPro) onOpenPaywall() else actions.onExportPdf()
             },
+            onSharePdf = { path -> sharePdfFile(context, File(path)) },
         )
     }
 }
@@ -371,13 +400,21 @@ private fun StudioModalsHost(
     state: StudioUiState,
     actions: StudioShellActions,
     modals: StudioModalState,
+    onCloseNewRecipe: () -> Unit,
+    onClosePicker: () -> Unit,
+    onCloseMatEditor: () -> Unit,
+    onCloseKiln: () -> Unit,
+    onCloseImport: () -> Unit,
+    onClosePaywall: () -> Unit,
+    onCloseSettings: () -> Unit,
+    onCloseGlossary: () -> Unit,
 ) {
     val context = LocalContext.current
     if (modals.showNewRecipeDialog) {
         NewRecipeDialog(
-            onDismiss = { modals.showNewRecipeDialog = false },
+            onDismiss = onCloseNewRecipe,
             onCreate = { name, cone, atm ->
-                modals.showNewRecipeDialog = false
+                onCloseNewRecipe()
                 actions.onCreateRecipe(name, cone, atm)
             },
         )
@@ -390,37 +427,38 @@ private fun StudioModalsHost(
         MaterialPickerSheet(
             materials = state.materials,
             replacingMaterialName = replacingName,
-            onDismiss = { modals.showMaterialPicker = false },
+            onDismiss = onClosePicker,
             onSelectMaterial = { mat, pct ->
-                modals.showMaterialPicker = false
+                onClosePicker()
                 actions.onAddOrSwapIngredient(modals.pickerReplaceId, mat, pct, false)
             },
         )
     }
     if (modals.showMaterialEditor) {
+        val editingMat = modals.editingMaterialId?.let { id -> state.materials.firstOrNull { it.id == id } }
         MaterialOxideEditorSheet(
-            initial = modals.editingMaterial,
-            onDismiss = { modals.showMaterialEditor = false },
+            initial = editingMat,
+            onDismiss = onCloseMatEditor,
             onSave = { saved ->
-                modals.showMaterialEditor = false
+                onCloseMatEditor()
                 actions.onSaveMaterial(saved)
             },
         )
     }
     if (modals.showKilnEditor) {
         KilnScheduleEditorSheet(
-            onDismiss = { modals.showKilnEditor = false },
+            onDismiss = onCloseKiln,
             onSave = { name, cone, atm, segs, notes ->
-                modals.showKilnEditor = false
+                onCloseKiln()
                 actions.onSaveKilnSchedule(name, cone, atm, segs, notes)
             },
         )
     }
     if (modals.showImportSheet) {
         ImportRecipeSheet(
-            onDismiss = { modals.showImportSheet = false },
+            onDismiss = onCloseImport,
             onImport = { raw ->
-                modals.showImportSheet = false
+                onCloseImport()
                 actions.onImportRecipeText(raw)
                 actions.onSelectPane(StudioPane.FORMULA)
             },
@@ -429,7 +467,7 @@ private fun StudioModalsHost(
     if (modals.showPaywallSheet) {
         PaywallModal(
             entitlement = state.entitlement,
-            onDismiss = { modals.showPaywallSheet = false },
+            onDismiss = onClosePaywall,
             onPurchaseProduct = actions.onPurchaseProduct,
             onRestorePurchases = actions.onRestorePurchases,
         )
@@ -446,11 +484,11 @@ private fun StudioModalsHost(
             onGoogleSignIn = { (context as? Activity)?.let(actions.onGoogleSignIn) },
             onGoogleSignOut = actions.onGoogleSignOut,
             onSyncNow = actions.onSyncNow,
-            onDismiss = { modals.showSettingsSheet = false },
+            onDismiss = onCloseSettings,
         )
     }
     if (modals.showGlossaryDialog) {
-        ChemistryGlossaryDialog(onDismiss = { modals.showGlossaryDialog = false })
+        ChemistryGlossaryDialog(onDismiss = onCloseGlossary)
     }
 }
 
@@ -464,12 +502,13 @@ private fun KilnLogHeader(onOpenEditor: () -> Unit) {
         Text(
             text = stringResource(R.string.section_kiln_schedules),
             style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         Button(
             onClick = onOpenEditor,
             modifier = Modifier.heightIn(min = 48.dp).testTag("btn_log_kiln"),
         ) {
-            Text(stringResource(R.string.btn_log_kiln))
+            Text(stringResource(R.string.btn_log_kiln), maxLines = 1)
         }
     }
 }
@@ -482,18 +521,12 @@ private fun UmfMetricsPanel(state: StudioUiState) {
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = stringResource(R.string.section_umf_breakdown),
                 style = MaterialTheme.typography.titleMedium,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricTile(
                     label = stringResource(R.string.metric_sio2),
                     value = String.format(Locale.US, "%.2f", umf.siO2),
@@ -504,6 +537,8 @@ private fun UmfMetricsPanel(state: StudioUiState) {
                     value = String.format(Locale.US, "%.2f", umf.al2O3),
                     modifier = Modifier.weight(1f).testTag("metric_al2o3"),
                 )
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricTile(
                     label = stringResource(R.string.metric_si_al),
                     value = String.format(Locale.US, "%.2f", umf.siAlRatio),
@@ -515,10 +550,7 @@ private fun UmfMetricsPanel(state: StudioUiState) {
                     modifier = Modifier.weight(1f).testTag("metric_coe"),
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
                     text =
                         "${stringResource(R.string.metric_knao_ro)} " +
@@ -545,7 +577,7 @@ private fun UmfMetricsPanel(state: StudioUiState) {
                             "${ox.displayFormula} ${String.format(Locale.US, "%.2f", moles)}"
                         },
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
             if (umf.crazingRisk) {
@@ -577,7 +609,7 @@ private fun MetricTile(
         color = MaterialTheme.colorScheme.surface,
         modifier = modifier,
     ) {
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
@@ -590,6 +622,7 @@ private fun MetricTile(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -619,15 +652,16 @@ private fun BatchBucketSelector(
                     selected = kotlin.math.abs(batchGrams - grams) < 1.0,
                     onClick = { onSelectBatch(grams) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("chip_batch_${grams.toInt()}"),
-                    label = { Text(stringResource(labelRes)) },
+                    label = { Text(stringResource(labelRes), maxLines = 1) },
                 )
             }
         }
+        Spacer(modifier = Modifier.width(8.dp))
         Button(
             onClick = onOpenAddMaterial,
             modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_ingredient"),
         ) {
-            Text(stringResource(R.string.btn_add_ingredient))
+            Text(stringResource(R.string.btn_add_ingredient), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -646,43 +680,56 @@ private fun IngredientRowCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     text = ingredient.materialName,
                     style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 Text(
-                    text = String.format(Locale.US, "%.1f%%  ·  %.1f g", ingredient.percent, scaledGrams),
+                    text = String.format(Locale.US, "%.1f%% · %.1f g", ingredient.percent, scaledGrams),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
                 )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (ingredient.isColorantAdditive) {
                     Text(
                         text = stringResource(R.string.label_additive),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary,
                     )
+                } else {
+                    Spacer(modifier = Modifier.width(1.dp))
                 }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onDecrease, modifier = Modifier.testTag("btn_dec_${ingredient.materialId}")) {
-                    Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.btn_remove_material))
-                }
-                IconButton(onClick = onIncrease, modifier = Modifier.testTag("btn_inc_${ingredient.materialId}")) {
-                    Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.btn_add_ingredient))
-                }
-                IconButton(onClick = onSwap, modifier = Modifier.testTag("btn_swap_${ingredient.materialId}")) {
-                    Icon(Icons.Outlined.SwapHoriz, contentDescription = stringResource(R.string.btn_swap_material))
-                }
-                IconButton(onClick = onRemove, modifier = Modifier.testTag("btn_del_${ingredient.materialId}")) {
-                    Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.btn_remove_material))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onDecrease, modifier = Modifier.testTag("btn_dec_${ingredient.materialId}")) {
+                        Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.btn_remove_material))
+                    }
+                    IconButton(onClick = onIncrease, modifier = Modifier.testTag("btn_inc_${ingredient.materialId}")) {
+                        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.btn_add_ingredient))
+                    }
+                    IconButton(onClick = onSwap, modifier = Modifier.testTag("btn_swap_${ingredient.materialId}")) {
+                        Icon(Icons.Outlined.SwapHoriz, contentDescription = stringResource(R.string.btn_swap_material))
+                    }
+                    IconButton(onClick = onRemove, modifier = Modifier.testTag("btn_del_${ingredient.materialId}")) {
+                        Icon(
+                            Icons.Outlined.DeleteOutline,
+                            contentDescription = stringResource(R.string.btn_remove_material),
+                        )
+                    }
                 }
             }
         }
@@ -699,13 +746,13 @@ private fun MaterialsDbHeader(onAddCustom: () -> Unit) {
         Text(
             text = stringResource(R.string.section_materials_db),
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         Button(
             onClick = onAddCustom,
             modifier = Modifier.heightIn(min = 48.dp).testTag("btn_new_custom_material"),
         ) {
-            Text(stringResource(R.string.btn_new_custom_material))
+            Text(stringResource(R.string.btn_new_custom_material), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -751,13 +798,13 @@ private fun MaterialDbRow(
                     onClick = onEdit,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_edit_mat_${material.id}"),
                 ) {
-                    Text(stringResource(R.string.btn_edit_oxides))
+                    Text(stringResource(R.string.btn_edit_oxides), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Button(
                     onClick = onAddToRecipe,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_use_mat_${material.id}"),
                 ) {
-                    Text(stringResource(R.string.btn_use_in_glaze))
+                    Text(stringResource(R.string.btn_use_in_glaze), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -811,7 +858,8 @@ private fun TestTileStripSection(
     onDeleteTile: (String) -> Unit,
     onRunAi: (String, Uri?) -> Unit,
 ) {
-    var selectedTileUri by remember { mutableStateOf<Uri?>(null) }
+    var selectedTileUriText by rememberSaveable { mutableStateOf<String?>(null) }
+    val selectedTileUri = selectedTileUriText?.let { Uri.parse(it) }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
@@ -828,7 +876,7 @@ private fun TestTileStripSection(
                 onClick = onPickPhoto,
                 modifier = Modifier.heightIn(min = 48.dp).testTag("btn_pick_tile"),
             ) {
-                Text(stringResource(R.string.btn_pick_tile_photo))
+                Text(stringResource(R.string.btn_pick_tile_photo), maxLines = 1)
             }
         }
 
@@ -852,10 +900,10 @@ private fun TestTileStripSection(
             ) {
                 state.testTiles.forEach { tile ->
                     Surface(
-                        onClick = { selectedTileUri = Uri.parse(tile.imageUri) },
+                        onClick = { selectedTileUriText = tile.imageUri },
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier.width(148.dp),
+                        modifier = Modifier.width(148.dp).testTag("card_tile_${tile.id}"),
                     ) {
                         Column(modifier = Modifier.padding(8.dp)) {
                             AsyncImage(
@@ -873,7 +921,7 @@ private fun TestTileStripSection(
                             )
                             TextButton(
                                 onClick = { onDeleteTile(tile.id) },
-                                modifier = Modifier.heightIn(min = 48.dp),
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_del_tile_${tile.id}"),
                             ) {
                                 Text(stringResource(R.string.btn_remove_material))
                             }
@@ -896,7 +944,7 @@ private fun AiDefectInspectorCard(
     state: StudioUiState,
     onRunAi: (String) -> Unit,
 ) {
-    var observationNote by remember { mutableStateOf("") }
+    var observationNote by rememberSaveable { mutableStateOf("") }
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -996,7 +1044,7 @@ private fun FreeExportPanel(
                     onClick = onShareCsv,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_share_csv"),
                 ) {
-                    Text(stringResource(R.string.btn_share_csv), maxLines = 1)
+                    Text(stringResource(R.string.btn_share_csv), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1004,13 +1052,13 @@ private fun FreeExportPanel(
                     onClick = onShareJson,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_share_json"),
                 ) {
-                    Text(stringResource(R.string.btn_share_json), maxLines = 1)
+                    Text(stringResource(R.string.btn_share_json), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Button(
                     onClick = onOpenImport,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_import_recipe"),
                 ) {
-                    Text(stringResource(R.string.btn_import_recipe), maxLines = 1)
+                    Text(stringResource(R.string.btn_import_recipe), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -1065,7 +1113,7 @@ private fun LineBlendSection(
                             FilterChip(
                                 selected = partner.id == state.blendPartnerId,
                                 onClick = { onSelectPartner(partner.id) },
-                                modifier = Modifier.heightIn(min = 48.dp),
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("chip_blend_${partner.id}"),
                                 label = { Text(partner.name, maxLines = 1) },
                             )
                         }
@@ -1096,6 +1144,7 @@ private fun LineBlendSection(
 private fun PdfDossierPanel(
     state: StudioUiState,
     onGeneratePdf: () -> Unit,
+    onSharePdf: (String) -> Unit,
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -1131,11 +1180,19 @@ private fun PdfDossierPanel(
                 Text(
                     text = path,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("txt_exported_pdf_path"),
                 )
+                OutlinedButton(
+                    onClick = { onSharePdf(path) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_share_pdf"),
+                ) {
+                    Icon(Icons.Outlined.Share, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.btn_share_text))
+                }
             }
         }
     }

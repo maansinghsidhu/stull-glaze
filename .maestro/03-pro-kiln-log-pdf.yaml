@@ -1,0 +1,54 @@
+appId: com.northfield.stullglaze
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "stull_map_canvas"
+- tapOn:
+    id: "btn_settings"
+- assertVisible:
+    id: "switch_debug_pro"
+- tapOn:
+    id: "switch_debug_pro"
+- tapOn:
+    id: "btn_close_settings"
+- tapOn:
+    id: "tab_kiln"
+- swipe:
+    start: "15%, 82%"
+    end: "15%, 45%"
+- assertVisible:
+    id: "btn_log_kiln"
+- tapOn:
+    id: "btn_log_kiln"
+- tapOn:
+    id: "input_kiln_name"
+- inputText: "Cone 6 Porcelain Test"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_kiln"
+- swipe:
+    start: "15%, 85%"
+    end: "15%, 35%"
+- assertVisible:
+    id: "input_defect_note"
+- tapOn:
+    id: "input_defect_note"
+- inputText: "Fine crazing on rim"
+- hideKeyboard
+- tapOn:
+    id: "btn_analyze_tile"
+- assertVisible:
+    id: "card_defect_diagnosis"
+- tapOn:
+    id: "tab_blend"
+- swipe:
+    start: "15%, 85%"
+    end: "15%, 30%"
+- assertVisible:
+    id: "btn_export_pdf"
+- tapOn:
+    id: "btn_export_pdf"
+- assertVisible:
+    id: "txt_exported_pdf_path"
+- takeScreenshot: "03-pro-kiln-log-pdf"

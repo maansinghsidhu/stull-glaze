@@ -121,13 +121,15 @@ private fun HeaderTopRow(
                             stringResource(R.string.btn_upgrade_pro)
                         },
                     style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     color =
                         if (isPro) {
                             MaterialTheme.colorScheme.onTertiaryContainer
                         } else {
                             MaterialTheme.colorScheme.onSecondaryContainer
                         },
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 14.dp),
                 )
             }
 

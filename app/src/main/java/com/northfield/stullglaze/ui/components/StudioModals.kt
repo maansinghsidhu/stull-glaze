@@ -4,6 +4,8 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -27,10 +29,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -41,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.stullglaze.BuildConfig
 import com.northfield.stullglaze.R
@@ -53,24 +57,27 @@ import com.northfield.stullglaze.domain.model.Oxide
 import com.northfield.stullglaze.domain.model.RawMaterial
 import java.util.UUID
 
-@OptIn(ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun NewRecipeDialog(
     onDismiss: () -> Unit,
     onCreate: (name: String, cone: String, atmosphere: Atmosphere) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var cone by remember { mutableStateOf("6") }
-    var atmosphere by remember { mutableStateOf(Atmosphere.OXIDATION) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var cone by rememberSaveable { mutableStateOf("6") }
+    var atmosphereName by rememberSaveable { mutableStateOf(Atmosphere.OXIDATION.name) }
+    val atmosphere = runCatching { Atmosphere.valueOf(atmosphereName) }.getOrDefault(Atmosphere.OXIDATION)
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(text = stringResource(R.string.dialog_new_recipe_title)) },
         text = {
             Column(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
                         .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -92,12 +99,15 @@ fun NewRecipeDialog(
                     text = stringResource(R.string.label_atmosphere),
                     style = MaterialTheme.typography.labelLarge,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     Atmosphere.entries.forEach { atm ->
                         FilterChip(
                             selected = atmosphere == atm,
-                            onClick = { atmosphere = atm },
-                            modifier = Modifier.heightIn(min = 48.dp),
+                            onClick = { atmosphereName = atm.name },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("chip_new_atm_${atm.name}"),
                             label = {
                                 Text(
                                     text = atmosphereLabel(atm),
@@ -112,7 +122,11 @@ fun NewRecipeDialog(
         confirmButton = {
             Button(
                 onClick = { onCreate(name, cone, atmosphere) },
-                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_confirm_new_recipe"),
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_new_recipe"),
             ) {
                 Text(stringResource(R.string.btn_create))
             }
@@ -120,7 +134,11 @@ fun NewRecipeDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_cancel_new_recipe"),
             ) {
                 Text(stringResource(R.string.btn_cancel))
             }
@@ -136,19 +154,18 @@ fun MaterialPickerSheet(
     onDismiss: () -> Unit,
     onSelectMaterial: (RawMaterial, Double) -> Unit,
 ) {
-    var query by remember { mutableStateOf("") }
-    var percentText by remember { mutableStateOf("10.0") }
+    var query by rememberSaveable { mutableStateOf("") }
+    var percentText by rememberSaveable { mutableStateOf("10.0") }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val filtered =
-        remember(materials, query) {
-            if (query.isBlank()) {
-                materials
-            } else {
-                materials.filter { it.name.contains(query.trim(), ignoreCase = true) }
-            }
+        if (query.isBlank()) {
+            materials
+        } else {
+            materials.filter { it.name.contains(query.trim(), ignoreCase = true) }
         }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -223,36 +240,38 @@ fun MaterialOxideEditorSheet(
     onDismiss: () -> Unit,
     onSave: (RawMaterial) -> Unit,
 ) {
-    var name by remember(initial) { mutableStateOf(initial?.name ?: "") }
-    var siO2 by remember(initial) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val matKey = initial?.id ?: "new"
+    var name by rememberSaveable(matKey) { mutableStateOf(initial?.name ?: "") }
+    var siO2 by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.SIO2) ?: 50.0).toString())
     }
-    var al2O3 by remember(initial) {
+    var al2O3 by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.AL2O3) ?: 20.0).toString())
     }
-    var caO by remember(initial) {
+    var caO by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.CAO) ?: 5.0).toString())
     }
-    var k2O by remember(initial) {
+    var k2O by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.K2O) ?: 4.0).toString())
     }
-    var na2O by remember(initial) {
+    var na2O by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.NA2O) ?: 4.0).toString())
     }
-    var mgO by remember(initial) {
+    var mgO by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.MGO) ?: 0.0).toString())
     }
-    var b2O3 by remember(initial) {
+    var b2O3 by rememberSaveable(matKey) {
         mutableStateOf((initial?.oxidePercents?.get(Oxide.B2O3) ?: 0.0).toString())
     }
-    var loi by remember(initial) {
+    var loi by rememberSaveable(matKey) {
         mutableStateOf((initial?.loiPercent ?: 2.0).toString())
     }
-    var cost by remember(initial) {
+    var cost by rememberSaveable(matKey) {
         mutableStateOf((initial?.costPerKgUsd ?: 4.0).toString())
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -309,7 +328,7 @@ fun MaterialOxideEditorSheet(
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_cancel_material"),
                 ) {
                     Text(stringResource(R.string.btn_cancel))
                 }
@@ -352,21 +371,23 @@ fun MaterialOxideEditorSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun KilnScheduleEditorSheet(
     onDismiss: () -> Unit,
     onSave: (name: String, cone: String, atmosphere: Atmosphere, segments: List<KilnSegment>, notes: String) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var cone by remember { mutableStateOf("6") }
-    var atmosphere by remember { mutableStateOf(Atmosphere.OXIDATION) }
-    var rampRate by remember { mutableStateOf("60") }
-    var peakTemp by remember { mutableStateOf("1222") }
-    var holdMin by remember { mutableStateOf("15") }
-    var notes by remember { mutableStateOf("") }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var name by rememberSaveable { mutableStateOf("") }
+    var cone by rememberSaveable { mutableStateOf("6") }
+    var atmosphereName by rememberSaveable { mutableStateOf(Atmosphere.OXIDATION.name) }
+    val atmosphere = runCatching { Atmosphere.valueOf(atmosphereName) }.getOrDefault(Atmosphere.OXIDATION)
+    var rampRate by rememberSaveable { mutableStateOf("60") }
+    var peakTemp by rememberSaveable { mutableStateOf("1222") }
+    var holdMin by rememberSaveable { mutableStateOf("15") }
+    var notes by rememberSaveable { mutableStateOf("") }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -418,12 +439,15 @@ fun KilnScheduleEditorSheet(
                     Modifier.weight(1f).testTag("input_kiln_hold"),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 Atmosphere.entries.forEach { atm ->
                     FilterChip(
                         selected = atmosphere == atm,
-                        onClick = { atmosphere = atm },
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        onClick = { atmosphereName = atm.name },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("chip_kiln_atm_${atm.name}"),
                         label = { Text(atmosphereLabel(atm)) },
                     )
                 }
@@ -440,7 +464,7 @@ fun KilnScheduleEditorSheet(
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_cancel_kiln"),
                 ) {
                     Text(stringResource(R.string.btn_cancel))
                 }
@@ -472,9 +496,10 @@ fun ImportRecipeSheet(
     onDismiss: () -> Unit,
     onImport: (String) -> Unit,
 ) {
-    var rawText by remember { mutableStateOf("") }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var rawText by rememberSaveable { mutableStateOf("") }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -503,7 +528,7 @@ fun ImportRecipeSheet(
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_cancel_import"),
                 ) {
                     Text(stringResource(R.string.btn_cancel))
                 }
@@ -527,7 +552,8 @@ fun PaywallModal(
     onRestorePurchases: () -> Unit,
 ) {
     val context = LocalContext.current
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -583,16 +609,18 @@ fun PaywallModal(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                             Text(
                                 text = product.fallbackTitle,
                                 style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                             if (product.isBestValue) {
                                 Text(
                                     text = stringResource(R.string.label_best_value),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 )
                             }
                         }
@@ -619,7 +647,7 @@ fun PaywallModal(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL))
                         runCatching { context.startActivity(intent) }
                     },
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_paywall_privacy"),
                 ) {
                     Text(stringResource(R.string.btn_privacy_policy))
                 }
@@ -644,7 +672,8 @@ fun SettingsAndSyncSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -672,12 +701,14 @@ fun SettingsAndSyncSheet(
                 onCheckedChange = onToggleDynamicColor,
                 tag = "switch_dynamic_color",
             )
-            SettingSwitchRow(
-                label = stringResource(R.string.setting_debug_pro),
-                checked = debugProPreview,
-                onCheckedChange = onToggleDebugPro,
-                tag = "switch_debug_pro",
-            )
+            if (BuildConfig.DEBUG) {
+                SettingSwitchRow(
+                    label = stringResource(R.string.setting_debug_pro),
+                    checked = debugProPreview,
+                    onCheckedChange = onToggleDebugPro,
+                    tag = "switch_debug_pro",
+                )
+            }
 
             HorizontalDivider()
             Text(
@@ -700,7 +731,7 @@ fun SettingsAndSyncSheet(
                     }
                     OutlinedButton(
                         onClick = onGoogleSignOut,
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("btn_google_signout"),
                     ) {
                         Text(stringResource(R.string.btn_google_signout))
                     }
@@ -730,7 +761,7 @@ fun SettingsAndSyncSheet(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL))
                         runCatching { context.startActivity(intent) }
                     },
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_settings_privacy"),
                 ) {
                     Text(stringResource(R.string.btn_privacy_policy))
                 }
@@ -752,6 +783,7 @@ fun ChemistryGlossaryDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.glossary_title)) },
         text = {
             Column(
@@ -771,7 +803,11 @@ fun ChemistryGlossaryDialog(
         confirmButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_glossary"),
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_close_glossary"),
             ) {
                 Text(stringResource(R.string.btn_close))
             }

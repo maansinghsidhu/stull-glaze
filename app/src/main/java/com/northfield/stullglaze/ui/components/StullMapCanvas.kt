@@ -23,9 +23,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.northfield.stullglaze.R
@@ -53,10 +55,14 @@ import com.northfield.stullglaze.domain.model.StullZone
 import com.northfield.stullglaze.domain.model.UmfResult
 import com.northfield.stullglaze.ui.theme.StullCrazeDark
 import com.northfield.stullglaze.ui.theme.StullCrazeLight
-import com.northfield.stullglaze.ui.theme.StullGlossColor
-import com.northfield.stullglaze.ui.theme.StullMatteColor
-import com.northfield.stullglaze.ui.theme.StullSatinColor
-import com.northfield.stullglaze.ui.theme.StullUnderfiredColor
+import com.northfield.stullglaze.ui.theme.StullGlossDark
+import com.northfield.stullglaze.ui.theme.StullGlossLight
+import com.northfield.stullglaze.ui.theme.StullMatteDark
+import com.northfield.stullglaze.ui.theme.StullMatteLight
+import com.northfield.stullglaze.ui.theme.StullSatinDark
+import com.northfield.stullglaze.ui.theme.StullSatinLight
+import com.northfield.stullglaze.ui.theme.StullUnderfiredDark
+import com.northfield.stullglaze.ui.theme.StullUnderfiredLight
 import java.util.Locale
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -67,6 +73,10 @@ private data class StullPalette(
     val labelColor: Color,
     val primaryColor: Color,
     val secondaryColor: Color,
+    val matteColor: Color,
+    val satinColor: Color,
+    val glossColor: Color,
+    val underfiredColor: Color,
     val crazeColor: Color,
 )
 
@@ -90,10 +100,13 @@ fun StullMapCanvas(
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
 
-    var zoom by remember { mutableFloatStateOf(1f) }
-    var panX by remember { mutableFloatStateOf(0f) }
-    var panY by remember { mutableFloatStateOf(0f) }
-    var inspectedPoint by remember { mutableStateOf<Pair<Double, Double>?>(null) }
+    var zoom by rememberSaveable { mutableFloatStateOf(1f) }
+    var panX by rememberSaveable { mutableFloatStateOf(0f) }
+    var panY by rememberSaveable { mutableFloatStateOf(0f) }
+    var hasInspected by rememberSaveable { mutableStateOf(false) }
+    var inspectedAl by rememberSaveable { mutableDoubleStateOf(0.0) }
+    var inspectedSi by rememberSaveable { mutableDoubleStateOf(0.0) }
+    val inspectedPoint = if (hasInspected) inspectedAl to inspectedSi else null
 
     val palette =
         StullPalette(
@@ -101,6 +114,10 @@ fun StullMapCanvas(
             labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
             primaryColor = MaterialTheme.colorScheme.primary,
             secondaryColor = MaterialTheme.colorScheme.secondary,
+            matteColor = if (isDark) StullMatteDark else StullMatteLight,
+            satinColor = if (isDark) StullSatinDark else StullSatinLight,
+            glossColor = if (isDark) StullGlossDark else StullGlossLight,
+            underfiredColor = if (isDark) StullUnderfiredDark else StullUnderfiredLight,
             crazeColor = if (isDark) StullCrazeDark else StullCrazeLight,
         )
     val zoneLabels =
@@ -121,13 +138,13 @@ fun StullMapCanvas(
             StullMapHeader(
                 inspectedPoint = inspectedPoint,
                 showVectors = showVectors,
-                showReset = zoom > 1.02f || inspectedPoint != null,
+                showReset = zoom > 1.02f || hasInspected,
                 onToggleVectors = onToggleVectors,
                 onReset = {
                     zoom = 1f
                     panX = 0f
                     panY = 0f
-                    inspectedPoint = null
+                    hasInspected = false
                 },
             )
             Box(
@@ -156,9 +173,9 @@ fun StullMapCanvas(
                         .pointerInput(zoom, panX, panY) {
                             detectTapGestures { offset ->
                                 val bounds = computeChartBounds(size.width.toFloat(), size.height.toFloat())
-                                val al = screenToAl(offset.x, bounds, zoom, panX)
-                                val si = screenToSi(offset.y, bounds, zoom, panY)
-                                inspectedPoint = al to si
+                                inspectedAl = screenToAl(offset.x, bounds, zoom, panX)
+                                inspectedSi = screenToSi(offset.y, bounds, zoom, panY)
+                                hasInspected = true
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             }
                         },
@@ -168,7 +185,7 @@ fun StullMapCanvas(
                     val mapper: (Double, Double) -> Offset = { al, si ->
                         mapChartPoint(al, si, bounds, zoom, panX, panY)
                     }
-                    drawStullZones(mapper, textMeasurer, zoneLabels)
+                    drawStullZones(mapper, textMeasurer, zoneLabels, palette)
                     drawStullGrid(bounds, mapper, textMeasurer, palette)
                     if (showLineBlend && lineBlendSteps.size >= 2) {
                         drawLineBlendOverlay(lineBlendSteps, mapper, textMeasurer, palette.secondaryColor)
@@ -201,11 +218,13 @@ private fun StullMapHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
             Text(
                 text = stringResource(R.string.stull_canvas_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             if (inspectedPoint != null) {
                 Text(
@@ -217,6 +236,8 @@ private fun StullMapHeader(
                         ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             } else {
                 Text(
@@ -225,6 +246,8 @@ private fun StullMapHeader(
                             stringResource(R.string.stull_axis_sio2),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -240,6 +263,8 @@ private fun StullMapHeader(
                     Text(
                         text = stringResource(R.string.btn_toggle_vectors),
                         style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
             )
@@ -248,7 +273,7 @@ private fun StullMapHeader(
                     onClick = onReset,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("btn_reset_stull"),
                 ) {
-                    Text(text = stringResource(R.string.btn_reset_view))
+                    Text(text = stringResource(R.string.btn_reset_view), maxLines = 1)
                 }
             }
         }
@@ -279,6 +304,7 @@ private fun DrawScope.drawStullZones(
     mapPoint: (Double, Double) -> Offset,
     textMeasurer: TextMeasurer,
     labels: StullZoneLabels,
+    palette: StullPalette,
 ) {
     drawZonePolygon(
         points =
@@ -288,8 +314,8 @@ private fun DrawScope.drawStullZones(
                 mapPoint(0.75, 1.80),
                 mapPoint(0.32, 1.40),
             ),
-        fill = StullMatteColor.copy(alpha = 0.14f),
-        stroke = StullMatteColor.copy(alpha = 0.45f),
+        fill = palette.matteColor.copy(alpha = 0.14f),
+        stroke = palette.matteColor.copy(alpha = 0.45f),
     )
     drawZonePolygon(
         points =
@@ -299,8 +325,8 @@ private fun DrawScope.drawStullZones(
                 mapPoint(0.75, 3.80),
                 mapPoint(0.28, 1.60),
             ),
-        fill = StullSatinColor.copy(alpha = 0.13f),
-        stroke = StullSatinColor.copy(alpha = 0.42f),
+        fill = palette.satinColor.copy(alpha = 0.13f),
+        stroke = palette.satinColor.copy(alpha = 0.42f),
     )
     drawZonePolygon(
         points =
@@ -310,13 +336,13 @@ private fun DrawScope.drawStullZones(
                 mapPoint(0.72, 5.20),
                 mapPoint(0.22, 1.60),
             ),
-        fill = StullGlossColor.copy(alpha = 0.13f),
-        stroke = StullGlossColor.copy(alpha = 0.42f),
+        fill = palette.glossColor.copy(alpha = 0.13f),
+        stroke = palette.glossColor.copy(alpha = 0.42f),
     )
-    drawSmallLabel(textMeasurer, labels.matte, mapPoint(0.52, 2.35), StullMatteColor)
-    drawSmallLabel(textMeasurer, labels.satin, mapPoint(0.46, 3.15), StullSatinColor)
-    drawSmallLabel(textMeasurer, labels.gloss, mapPoint(0.32, 4.15), StullGlossColor)
-    drawSmallLabel(textMeasurer, labels.underfired, mapPoint(0.78, 1.55), StullUnderfiredColor)
+    drawSmallLabel(textMeasurer, labels.matte, mapPoint(0.52, 2.35), palette.matteColor)
+    drawSmallLabel(textMeasurer, labels.satin, mapPoint(0.46, 3.15), palette.satinColor)
+    drawSmallLabel(textMeasurer, labels.gloss, mapPoint(0.32, 4.15), palette.glossColor)
+    drawSmallLabel(textMeasurer, labels.underfired, mapPoint(0.74, 1.55), palette.underfiredColor)
 }
 
 private fun DrawScope.drawStullGrid(
@@ -421,11 +447,11 @@ private fun DrawScope.drawVectorsAndMarker(
     }
     val markerColor =
         when (umf.zone) {
-            StullZone.MATTE -> StullMatteColor
-            StullZone.SATIN -> StullSatinColor
-            StullZone.GLOSS -> StullGlossColor
+            StullZone.MATTE -> palette.matteColor
+            StullZone.SATIN -> palette.satinColor
+            StullZone.GLOSS -> palette.glossColor
             StullZone.CRAZE_RISK -> palette.crazeColor
-            StullZone.UNDERFIRED -> StullUnderfiredColor
+            StullZone.UNDERFIRED -> palette.underfiredColor
         }
     val dash = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))
     val crossColor = markerColor.copy(alpha = 0.45f)
@@ -463,10 +489,10 @@ private fun computeChartBounds(
     height: Float,
 ): ChartBounds =
     ChartBounds(
-        left = 30f,
+        left = 36f,
         top = 12f,
-        right = (width - 14f).coerceAtLeast(60f),
-        bottom = (height - 22f).coerceAtLeast(60f),
+        right = (width - 14f).coerceAtLeast(70f),
+        bottom = (height - 28f).coerceAtLeast(70f),
     )
 
 private fun screenToAl(
@@ -546,28 +572,19 @@ private fun DrawScope.drawSmallLabel(
     topLeft: Offset,
     color: Color,
 ) {
-    if (!isLabelInBounds(topLeft, size.width, size.height)) return
+    val style =
+        TextStyle(
+            color = color,
+            fontSize = 10.sp,
+            fontFeatureSettings = "tnum",
+        )
+    val measured = textMeasurer.measure(text = text, style = style)
+    val clampedX = topLeft.x.coerceIn(2f, (size.width - measured.size.width - 4f).coerceAtLeast(2f))
+    val clampedY = topLeft.y.coerceIn(2f, (size.height - measured.size.height - 2f).coerceAtLeast(2f))
     drawText(
-        textMeasurer = textMeasurer,
-        text = text,
-        topLeft = topLeft,
-        style =
-            TextStyle(
-                color = color,
-                fontSize = 10.sp,
-                fontFeatureSettings = "tnum",
-            ),
+        textLayoutResult = measured,
+        topLeft = Offset(clampedX, clampedY),
     )
-}
-
-private fun isLabelInBounds(
-    topLeft: Offset,
-    canvasWidth: Float,
-    canvasHeight: Float,
-): Boolean {
-    val fitsX = topLeft.x >= 0f && topLeft.x <= canvasWidth - 12f
-    val fitsY = topLeft.y >= 0f && topLeft.y <= canvasHeight - 10f
-    return fitsX && fitsY
 }
 
 private const val AL_MIN = 0.10

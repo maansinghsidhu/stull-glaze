@@ -1,0 +1,37 @@
+appId: com.northfield.stullglaze
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "stull_map_canvas"
+- tapOn:
+    id: "tab_materials"
+- assertVisible:
+    id: "btn_new_custom_material"
+- tapOn:
+    id: "btn_new_custom_material"
+- tapOn:
+    id: "input_mat_name"
+- inputText: "Local Cornwall Stone"
+- hideKeyboard
+- tapOn:
+    id: "input_mat_sio2"
+- eraseText: 10
+- inputText: "72.0"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_material"
+- swipe:
+    start: "15%, 82%"
+    end: "15%, 35%"
+- assertVisible: "Local Cornwall Stone"
+- swipe:
+    start: "15%, 82%"
+    end: "15%, 35%"
+- assertVisible:
+    id: "btn_use_mat_custer_feldspar"
+- tapOn:
+    id: "btn_use_mat_custer_feldspar"
+- assertVisible:
+    id: "pill_stull_zone"
+- takeScreenshot: "02-custom-material-swap"

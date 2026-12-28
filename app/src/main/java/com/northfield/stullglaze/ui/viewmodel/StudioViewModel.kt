@@ -7,6 +7,7 @@ import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.northfield.stullglaze.BuildConfig
 import com.northfield.stullglaze.data.billing.PlayBillingManager
 import com.northfield.stullglaze.data.cloud.CloudSyncRepository
 import com.northfield.stullglaze.data.cloud.CloudSyncState
@@ -77,9 +78,6 @@ data class StudioUiState(
 
 private data class EphemeralUiState(
     val isLoading: Boolean = true,
-    val blendPartnerId: String = "dolomite_satin_6",
-    val showVectorsOnCanvas: Boolean = true,
-    val showLineBlendOnCanvas: Boolean = false,
     val isAiAnalyzing: Boolean = false,
     val lastDefectDiagnosis: DefectDiagnosis? = null,
     val feedbackBanner: String? = null,
@@ -100,6 +98,10 @@ class StudioViewModel @JvmOverloads constructor(
 
     private val selectedPaneFlow =
         savedStateHandle.getStateFlow(KEY_SELECTED_PANE, StudioPane.FORMULA.name)
+    private val blendPartnerFlow =
+        savedStateHandle.getStateFlow(KEY_BLEND_PARTNER, "dolomite_satin_6")
+    private val showVectorsFlow =
+        savedStateHandle.getStateFlow(KEY_SHOW_VECTORS, true)
 
     val uiState: StateFlow<StudioUiState> =
         combine(
@@ -111,6 +113,8 @@ class StudioViewModel @JvmOverloads constructor(
             billingManager.state,
             cloudSyncRepo.state,
             selectedPaneFlow,
+            blendPartnerFlow,
+            showVectorsFlow,
             _ephemeral,
         ) { values -> assembleUiState(values) }.stateIn(
             scope = viewModelScope,
@@ -122,7 +126,9 @@ class StudioViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             repository.ensureSeeded()
             val snap = preferences.getSnapshot()
-            billingManager.setDebugProPreview(snap.debugProPreview)
+            if (BuildConfig.DEBUG) {
+                billingManager.setDebugProPreview(snap.debugProPreview)
+            }
             billingManager.connectAndRefresh()
             cloudSyncRepo.refreshAvailability()
             _ephemeral.update { it.copy(isLoading = false) }
@@ -131,9 +137,6 @@ class StudioViewModel @JvmOverloads constructor(
 
     fun selectPane(pane: StudioPane) {
         savedStateHandle[KEY_SELECTED_PANE] = pane.name
-        _ephemeral.update {
-            it.copy(showLineBlendOnCanvas = pane == StudioPane.BLEND_EXPORT)
-        }
     }
 
     fun selectRecipe(recipeId: String) {
@@ -162,6 +165,7 @@ class StudioViewModel @JvmOverloads constructor(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         viewModelScope.launch {
             preferences.setDebugProPreview(enabled)
             billingManager.setDebugProPreview(enabled)
@@ -169,7 +173,7 @@ class StudioViewModel @JvmOverloads constructor(
     }
 
     fun toggleVectorsOnCanvas() {
-        _ephemeral.update { it.copy(showVectorsOnCanvas = !it.showVectorsOnCanvas) }
+        savedStateHandle[KEY_SHOW_VECTORS] = !showVectorsFlow.value
     }
 
     fun updateIngredientPercent(
@@ -336,7 +340,7 @@ class StudioViewModel @JvmOverloads constructor(
     }
 
     fun selectBlendPartner(recipeId: String) {
-        _ephemeral.update { it.copy(blendPartnerId = recipeId) }
+        savedStateHandle[KEY_BLEND_PARTNER] = recipeId
     }
 
     fun importSharedRecipeText(rawText: String) {
@@ -417,6 +421,8 @@ class StudioViewModel @JvmOverloads constructor(
 
     companion object {
         private const val KEY_SELECTED_PANE = "selected_pane"
+        private const val KEY_BLEND_PARTNER = "blend_partner_id"
+        private const val KEY_SHOW_VECTORS = "show_vectors"
     }
 }
 
@@ -436,7 +442,9 @@ private fun assembleUiState(values: Array<out Any?>): StudioUiState {
     val entitlement = values[5] as EntitlementState
     val cloudSync = values[6] as CloudSyncState
     val paneName = values[7] as String
-    val eph = values[8] as EphemeralUiState
+    val blendPartnerId = values[8] as String
+    val showVectors = values[9] as Boolean
+    val eph = values[10] as EphemeralUiState
 
     val effectiveMaterials = materials.ifEmpty { DefaultCeramicLibrary.materials }
     val matsMap = effectiveMaterials.associateBy { it.id }
@@ -446,7 +454,7 @@ private fun assembleUiState(values: Array<out Any?>): StudioUiState {
             ?: effectiveRecipes.first()
     val umf = UmfCalculator.calculate(active, matsMap, includeVectors = true)
     val partner =
-        effectiveRecipes.firstOrNull { it.id == eph.blendPartnerId && it.id != active.id }
+        effectiveRecipes.firstOrNull { it.id == blendPartnerId && it.id != active.id }
             ?: effectiveRecipes.firstOrNull { it.id != active.id }
             ?: active
     val blendSteps = LineBlendGenerator.generate(active, partner, steps = 5, materialsById = matsMap)
@@ -466,8 +474,8 @@ private fun assembleUiState(values: Array<out Any?>): StudioUiState {
         cloudSync = cloudSync,
         blendPartnerId = partner.id,
         lineBlendSteps = blendSteps,
-        showVectorsOnCanvas = eph.showVectorsOnCanvas,
-        showLineBlendOnCanvas = eph.showLineBlendOnCanvas,
+        showVectorsOnCanvas = showVectors,
+        showLineBlendOnCanvas = pane == StudioPane.BLEND_EXPORT,
         isAiAnalyzing = eph.isAiAnalyzing,
         lastDefectDiagnosis = eph.lastDefectDiagnosis,
         feedbackBanner = eph.feedbackBanner,

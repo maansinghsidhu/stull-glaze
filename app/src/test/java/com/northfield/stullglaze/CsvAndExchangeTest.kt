@@ -18,10 +18,12 @@ class CsvAndExchangeTest {
     @Test
     fun `csv sanitizer escapes formula injection triggers`() {
         assertEquals("'=CMD()", CsvSanitizer.escapeCell("=CMD()"))
+        assertEquals("' =CMD()", CsvSanitizer.escapeCell(" =CMD()"))
         assertEquals("'+SUM(A1)", CsvSanitizer.escapeCell("+SUM(A1)"))
         assertEquals("'-1+1", CsvSanitizer.escapeCell("-1+1"))
         assertEquals("'@evil", CsvSanitizer.escapeCell("@evil"))
         assertEquals("\"'=1,2\"", CsvSanitizer.escapeCell("=1,2"))
+        assertEquals("\"'\t=1\"", CsvSanitizer.escapeCell("\t=1"))
     }
 
     @Test

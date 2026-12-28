@@ -142,7 +142,15 @@ class StudioRepository(
             dao.upsertMaterials(materials.map { RawMaterialEntity.fromDomain(it) })
         }
         if (recipes.isNotEmpty()) {
-            dao.upsertRecipes(recipes.map { GlazeRecipeEntity.fromDomain(it) })
+            val localById = dao.getAllRecipesOnce().associateBy { it.id }
+            val newerOrMissing =
+                recipes.filter { remote ->
+                    val local = localById[remote.id]
+                    local == null || remote.updatedAtEpochMs >= local.updatedAtEpochMs
+                }
+            if (newerOrMissing.isNotEmpty()) {
+                dao.upsertRecipes(newerOrMissing.map { GlazeRecipeEntity.fromDomain(it) })
+            }
         }
     }
 }

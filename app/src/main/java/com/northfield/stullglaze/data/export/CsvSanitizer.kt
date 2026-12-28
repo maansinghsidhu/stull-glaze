@@ -4,15 +4,19 @@ object CsvSanitizer {
     private val formulaTriggers = setOf('=', '+', '-', '@', '\t', '\r')
 
     fun escapeCell(raw: String): String {
-        val cleaned = raw.replace("\r\n", " ").replace('\n', ' ')
-        val firstChar: Char? = cleaned.firstOrNull()
+        val cleaned = raw.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')
+        val trimmedLead = cleaned.trimStart(' ')
+        val firstChar: Char? = trimmedLead.firstOrNull()
+        val rawFirst: Char? = cleaned.firstOrNull()
         val safeValue =
-            if (firstChar != null && firstChar in formulaTriggers) {
+            if ((firstChar != null && firstChar in formulaTriggers) ||
+                (rawFirst != null && rawFirst in formulaTriggers)
+            ) {
                 "'$cleaned"
             } else {
                 cleaned
             }
-        return if (safeValue.contains(',') || safeValue.contains('"')) {
+        return if (safeValue.contains(',') || safeValue.contains('"') || safeValue.contains('\t')) {
             "\"${safeValue.replace("\"", "\"\"")}\""
         } else {
             safeValue

@@ -1,6 +1,7 @@
-# Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
+# Kotlinx Serialization (including nested @Serializable & enums under R8 Full Mode)
+-keepattributes *Annotation*, InnerClasses, EnclosingMethod, Signature, Exceptions
 -dontnote kotlinx.serialization.AnnotationsKt
+-keep @kotlinx.serialization.Serializable class ** { *; }
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
 }
@@ -14,6 +15,7 @@
 -keepclasseswithmembers class com.northfield.stullglaze.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+-keepclassmembers enum com.northfield.stullglaze.domain.model.** { *; }
 
 # Room Database & Entities (R8 Full Mode constructor & metadata safety)
 -keep class * extends androidx.room.RoomDatabase
@@ -30,11 +32,13 @@
 -keep class com.android.billingclient.** { *; }
 -dontwarn com.android.billingclient.**
 
-# Firebase AI Logic, Auth & Firestore
--keepattributes Signature
--keepattributes Exceptions
+# Firebase AI Logic, Ktor, Auth, Firestore & Credential Manager
 -keep class com.google.firebase.** { *; }
 -dontwarn com.google.firebase.**
+-dontwarn io.ktor.**
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-dontwarn androidx.credentials.**
 
 # Glance AppWidget
 -keep class androidx.glance.** { *; }

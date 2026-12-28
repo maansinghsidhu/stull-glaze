@@ -101,12 +101,19 @@ class MainActivity : ComponentActivity() {
 
     private fun readBoundedUriText(uri: android.net.Uri): String? =
         runCatching {
+            val maxBytes = RecipeExchangeSerializer.MAX_IMPORT_BYTES
             contentResolver.openInputStream(uri)?.use { stream ->
-                val rawBytes = stream.readBytes()
-                if (rawBytes.size > RecipeExchangeSerializer.MAX_IMPORT_BYTES) {
-                    return null
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(4096)
+                var total = 0
+                while (true) {
+                    val read = stream.read(buf)
+                    if (read <= 0) break
+                    total += read
+                    if (total > maxBytes) return null
+                    out.write(buf, 0, read)
                 }
-                rawBytes.toString(Charsets.UTF_8)
+                out.toString(Charsets.UTF_8.name())
             }
         }.getOrNull()
 

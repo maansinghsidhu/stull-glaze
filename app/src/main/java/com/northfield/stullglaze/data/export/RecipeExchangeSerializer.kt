@@ -98,8 +98,25 @@ object RecipeExchangeSerializer {
                 val decoded = json.decodeFromString<GlazeRecipe>(trimmed)
                 require(decoded.ingredients.isNotEmpty()) { "Recipe JSON contains no ingredients." }
                 require(decoded.ingredients.size <= MAX_IMPORT_ROWS) { "Too many ingredients." }
+                val cleanIngredients =
+                    decoded.ingredients.mapNotNull { ing ->
+                        val pct = ing.percent
+                        if (!pct.isFinite() || pct <= 0.0) {
+                            null
+                        } else {
+                            ing.copy(
+                                materialName = ing.materialName.take(80).ifBlank { ing.materialId },
+                                percent = pct.coerceIn(0.01, 200.0),
+                            )
+                        }
+                    }
+                require(cleanIngredients.isNotEmpty()) { "Recipe JSON has no valid ingredient weights." }
                 decoded.copy(
                     id = UUID.randomUUID().toString(),
+                    name = decoded.name.take(80).ifBlank { "Imported Glaze" },
+                    targetCone = decoded.targetCone.take(8).ifBlank { "6" },
+                    notes = decoded.notes.take(400),
+                    ingredients = cleanIngredients,
                     updatedAtEpochMs = System.currentTimeMillis(),
                 )
             }

@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.stullglaze.BuildConfig
 import com.northfield.stullglaze.domain.model.AppTier
 import com.northfield.stullglaze.domain.model.EntitlementState
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -77,6 +78,7 @@ class PlayBillingManager(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         debugPreviewEnabled = enabled
         recomputeTier(activeProductId = _state.value.activeProductId)
     }
@@ -100,8 +102,7 @@ class PlayBillingManager(
         if (!billingClient.isReady || details == null) {
             _state.update {
                 it.copy(
-                    statusMessage =
-                        "Play Store catalog unavailable offline. Use Debug Pro Preview in Settings to test Pro tools.",
+                    statusMessage = "Play Store billing catalog unavailable offline. Reconnect to subscribe.",
                 )
             }
             return false
@@ -112,7 +113,10 @@ class PlayBillingManager(
                 .setProductDetails(details)
 
         if (details.productType == BillingClient.ProductType.SUBS) {
-            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
+            val chosenOffer =
+                details.subscriptionOfferDetails?.firstOrNull { it.offerTags.isEmpty() }
+                    ?: details.subscriptionOfferDetails?.firstOrNull()
+            val offerToken = chosenOffer?.offerToken
             if (offerToken.isNullOrBlank()) {
                 _state.update { it.copy(statusMessage = "Subscription offer unavailable.") }
                 return false
@@ -193,11 +197,13 @@ class PlayBillingManager(
                 val details = productDetailsMap[item.productId] ?: return@map item
                 val livePrice =
                     if (item.isSubscription) {
-                        details.subscriptionOfferDetails
-                            ?.firstOrNull()
+                        val chosenOffer =
+                            details.subscriptionOfferDetails?.firstOrNull { it.offerTags.isEmpty() }
+                                ?: details.subscriptionOfferDetails?.firstOrNull()
+                        chosenOffer
                             ?.pricingPhases
                             ?.pricingPhaseList
-                            ?.firstOrNull()
+                            ?.lastOrNull()
                             ?.formattedPrice
                     } else {
                         details.oneTimePurchaseOfferDetails?.formattedPrice
@@ -259,7 +265,15 @@ class PlayBillingManager(
                             AcknowledgePurchaseParams.newBuilder()
                                 .setPurchaseToken(purchase.purchaseToken)
                                 .build()
-                        billingClient.acknowledgePurchase(ackParams) { }
+                        billingClient.acknowledgePurchase(ackParams) { ackResult ->
+                            if (ackResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                                _state.update {
+                                    it.copy(
+                                        statusMessage = "Play acknowledgement pending; will retry on resume.",
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
                 Purchase.PurchaseState.PENDING -> {
