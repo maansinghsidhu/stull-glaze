@@ -1,0 +1,15 @@
+StullGlaze trae precisión en la química de esmaltes cerámicos, un mapa interactivo de unidades moleculares de Stull, tablas de óxidos editables y registros de quemas con conos Orton directamente a tu estudio de cerámica: 100% offline, sin anuncios y sin inicios de sesión obligatorios.
+
+HERRAMIENTAS DE ESTUDIO GRATUITAS PRINCIPALES:
+• Motor de lote a UMF en vivo: Normaliza automáticamente los fluyentes RO + R2O a 1.00 y calcula la relación SiO2:Al2O3, el balance KNaO:RO, la expansión térmica (COE) y la pérdida por calcinación (P.I.).
+• Lienzo interactivo del mapa de Stull: Pellizca, desplaza e inspecciona los campos de mate, satinado, brillante, refractario y riesgo de agrietamiento con flechas de vectores de ingredientes del +5%.
+• Base de datos de materiales editable: Ajusta SiO2, Al2O3, CaO, MgO, K2O, Na2O, B2O3 y P.I. para feldespatos locales y sustitutos de arcilla o añade materiales personalizados.
+• Escalador de cubos de estudio y exportaciones libres: Escala recetas para tazas de prueba de 100g, cubos de 5kg o lotes de 10kg, y comparte en texto plano, CSV o JSON.
+• Registros de horno Orton y tira de fotos: Registra programas de cocción de múltiples rampas y compara azulejos de prueba con cero permisos de almacenamiento.
+• Widget de pantalla de inicio: Mantén tu UMF y cono objetivo fijados en la pantalla de inicio.
+
+ACTUALIZACIÓN STUDIO PRO:
+• Inspector de defectos Gemini 2.5 Flash: Analiza fotos de azulejos de prueba o notas para detectar agrietamiento, porosidad o descamación con ajustes precisos de SiO2/Al2O3.
+• Generador de mezcla lineal de 5 pasos: Traza trayectorias de mezcla de esmaltes en el mapa de Stull.
+• PDF de dossier de esmalte de estudio: Genera carpetas de laboratorio aptas para impresión.
+• Inicio de sesión con Google opcional y sincronización en la nube con Firestore.

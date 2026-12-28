@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">Keramik UMF &amp; Tungku Folio</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="btn_upgrade_pro">Beralih ke Pro</string>
+    <string name="btn_settings">Pengaturan</string>
+    <string name="btn_glossary">Panduan Kimia</string>
+    <string name="btn_new_recipe">+ Baru</string>
+    <string name="btn_pin_widget">Sematkan Widget</string>
+    <string name="widget_cone_label">Cone %1$s</string>
+    <string name="widget_description">Menampilkan formula StullGlaze yang disematkan, rasio SiO₂:Al₂O₃, dan cone Orton target.</string>
+
+    <string name="tab_formula">Formula</string>
+    <string name="tab_materials">Bahan</string>
+    <string name="tab_kiln_tiles">Tungku &amp; Ubin</string>
+    <string name="tab_blend_export">Campuran &amp; PDF</string>
+
+    <string name="stull_canvas_title">Peta Kesatuan Stull</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (Mol)</string>
+    <string name="stull_axis_sio2">SiO₂ (Mol)</string>
+    <string name="stull_zone_matte">Matte</string>
+    <string name="stull_zone_satin">Satin</string>
+    <string name="stull_zone_gloss">Gloss</string>
+    <string name="stull_zone_underfired">Refraktori</string>
+    <string name="stull_zone_craze">Risiko Retak</string>
+    <string name="btn_toggle_vectors">Vektor</string>
+    <string name="btn_reset_view">Atur Ulang</string>
+    <string name="btn_expand_map">Perluas</string>
+    <string name="stull_tap_readout">Periksa: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">COE (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">LOI %</string>
+    <string name="metric_cost_kg">$/kg</string>
+
+    <string name="section_batch_target">Ukuran Wadah Studio</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">Formula Batch</string>
+    <string name="btn_add_ingredient">+ Tambah Bahan</string>
+    <string name="btn_swap_material">Tukar</string>
+    <string name="btn_remove_material">Hapus</string>
+    <string name="label_additive">Aditif</string>
+    <string name="section_umf_breakdown">Formula Molekul Kesatuan (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">Ekspansi termal tinggi (COE &gt; 7.2) — kemungkinan besar retak pada stoneware. Tambahkan Silika atau Magnesia.</string>
+
+    <string name="section_materials_db">Oksida Bahan Baku yang Dapat Diedit</string>
+    <string name="hint_search_materials">Cari feldspar, frit, tanah liat…</string>
+    <string name="btn_new_custom_material">+ Bahan Kustom</string>
+    <string name="btn_edit_oxides">Edit Oksida</string>
+    <string name="btn_use_in_glaze">Tambah ke Glasir</string>
+    <string name="label_custom_badge">Kustom</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">Log Tungku Cone Orton</string>
+    <string name="btn_log_kiln">+ Catat Pembakaran</string>
+    <string name="label_cone_prefix">Cone %1$s</string>
+    <string name="section_test_tiles">Strip Foto Ubin Uji</string>
+    <string name="btn_pick_tile_photo">+ Pilih Ubin Uji</string>
+    <string name="empty_test_tiles">Belum ada ubin uji yang dilampirkan. Gunakan Pemilih Foto Android (tanpa izin) untuk membandingkan ubin yang dibakar.</string>
+    <string name="section_ai_inspector">Inspektur Cacat Gemini 2.5 Flash</string>
+    <string name="hint_defect_note">Jelaskan cacat (retak, pinhole, merayap)…</string>
+    <string name="btn_analyze_tile">Analisis Ubin Uji</string>
+    <string name="btn_analyzing_tile">Menganalisis Kimia…</string>
+    <string name="label_pro_feature">Studio Pro</string>
+
+    <string name="section_free_exports">Ekspor Batch &amp; Bagikan Studio (Gratis)</string>
+    <string name="btn_share_text">Bagikan Lembar Batch</string>
+    <string name="btn_share_csv">Ekspor CSV</string>
+    <string name="btn_share_json">Ekspor JSON</string>
+    <string name="btn_import_recipe">Impor Resep</string>
+    <string name="section_line_blend">Generator Campuran Garis 5 Langkah</string>
+    <string name="label_blend_partner">Mitra Campuran Glasir B</string>
+    <string name="section_pdf_dossier">Dossier Glasir Studio PDF</string>
+    <string name="btn_export_pdf">Buat &amp; Bagikan PDF</string>
+
+    <string name="dialog_new_recipe_title">Formula Glasir Baru</string>
+    <string name="label_recipe_name">Nama Resep</string>
+    <string name="label_target_cone">Cone Orton (mis. 6, 10)</string>
+    <string name="label_atmosphere">Atmosfer Tungku</string>
+    <string name="btn_create">Buat</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_close">Tutup</string>
+
+    <string name="sheet_edit_material_title">Edit Oksida Bahan</string>
+    <string name="label_material_name">Nama Bahan</string>
+    <string name="label_cost_per_kg">Biaya ($/kg)</string>
+    <string name="label_loi_percent" formatted="false">Kehilangan Pijar (LOI %)</string>
+
+    <string name="sheet_kiln_title">Catat Jadwal Pembakaran Tungku</string>
+    <string name="label_schedule_name">Judul Pembakaran</string>
+    <string name="label_peak_temp">Suhu Puncak (°C)</string>
+    <string name="label_ramp_rate">Ramp Puncak (°C/jam)</string>
+    <string name="label_hold_minutes">Tahan Puncak (mnt)</string>
+    <string name="label_kiln_notes">Catatan Tungku</string>
+
+    <string name="sheet_import_title">Impor Glasir Komunitas (JSON / CSV)</string>
+    <string name="hint_paste_recipe">Tempel JSON atau CSV StullGlaze yang diekspor…</string>
+    <string name="btn_parse_import">Impor Formula</string>
+
+    <string name="paywall_title">Buka Kunci StullGlaze Studio Pro</string>
+    <string name="paywall_subtitle">Dibangun untuk pembuat keramik produksi, laboratorium glasir, dan tungku komunitas.</string>
+    <string name="paywall_feat_ai">Penasihat cacat ubin uji &amp; SiO₂/Al₂O₃ Gemini 2.5 Flash</string>
+    <string name="paywall_feat_sync">Sinkronisasi binder glasir &amp; tungku multi-perangkat via Google Cloud</string>
+    <string name="paywall_feat_pdf">Ekspor binder PDF Dossier Glasir Studio Pameran</string>
+    <string name="paywall_feat_blend">Generator Campuran Garis 5 langkah &amp; plotter lintasan Stull</string>
+    <string name="btn_restore_purchases">Pulihkan Pembelian</string>
+    <string name="label_best_value">Nilai Terbaik</string>
+
+    <string name="settings_title">Pengaturan Studio &amp; Sinkronisasi Cloud</string>
+    <string name="setting_temp_unit">Tampilkan Suhu Tungku dalam Fahrenheit (°F)</string>
+    <string name="setting_dynamic_color">Warna Dinamis Material You</string>
+    <string name="setting_debug_pro">Debug / Uji Pratinjau Pro (QA Offline)</string>
+    <string name="section_cloud_sync">Masuk Google &amp; Binder Cloud</string>
+    <string name="btn_google_signin">Masuk dengan Google</string>
+    <string name="btn_google_signout">Keluar</string>
+    <string name="btn_sync_now">Sinkronkan Binder Glasir Sekarang</string>
+    <string name="btn_privacy_policy">Kebijakan Privasi</string>
+
+    <string name="glossary_title">Kimia Glasir Bahasa Sederhana</string>
+    <string name="glossary_umf">Formula Molekul Kesatuan (UMF): Menormalkan semua fluks peleburan (RO + R₂O) menjadi 1.00 mol sehingga Anda dapat membandingkan resep berdasarkan kimia daripada berat mentah.</string>
+    <string name="glossary_sial">Rasio SiO₂ : Al₂O₃: Di bawah 5.2 menghasilkan permukaan matte, 5.2–7.4 menghasilkan satin, dan di atas 7.4 menghasilkan gloss tahan lama bila dilebur dengan benar.</string>
+    <string name="glossary_coe">Ekspansi Termal (COE): Di atas ~7.2 ×10⁻⁶/°C menunjukkan glasir menyusut lebih banyak daripada stoneware saat didinginkan, berisiko garis retak.</string>
+    <string name="glossary_cone">Cone Orton: Mengukur kerja panas kumulatif (suhu + waktu tahan), bukan hanya pembacaan termometer puncak.</string>
+
+    <string name="shortcut_new_recipe">Glasir Baru</string>
+    <string name="shortcut_kiln_log">Catat Tungku</string>
+    <string name="atmosphere_oxidation">Oksidasi</string>
+    <string name="atmosphere_reduction">Reduksi</string>
+    <string name="atmosphere_neutral">Netral</string>
+</resources>

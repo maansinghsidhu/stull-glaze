@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">Seramik UMF &amp; Fırın Günlüğü</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+    <string name="btn_upgrade_pro">Pro\'ya Geç</string>
+    <string name="btn_settings">Ayarlar</string>
+    <string name="btn_glossary">Kimya Rehberi</string>
+    <string name="btn_new_recipe">+ Yeni</string>
+    <string name="btn_pin_widget">Widget\'ı Sabitle</string>
+    <string name="widget_cone_label">Koni %1$s</string>
+    <string name="widget_description">Sabitlenen StullGlaze formülünüzü, SiO2:Al2O3 oranını ve hedef Orton konisini gösterir.</string>
+
+    <string name="tab_formula">Formül</string>
+    <string name="tab_materials">Maddeler</string>
+    <string name="tab_kiln_tiles">Fırın &amp; Karolar</string>
+    <string name="tab_blend_export">Karışım &amp; PDF</string>
+
+    <string name="stull_canvas_title">Stull Birlik Haritası</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (Mol)</string>
+    <string name="stull_axis_sio2">SiO₂ (Mol)</string>
+    <string name="stull_zone_matte">Mat</string>
+    <string name="stull_zone_satin">Saten</string>
+    <string name="stull_zone_gloss">Parlak</string>
+    <string name="stull_zone_underfired">Refrakter</string>
+    <string name="stull_zone_craze">Çatlama Riski</string>
+    <string name="btn_toggle_vectors">Vektörler</string>
+    <string name="btn_reset_view">Sıfırla</string>
+    <string name="btn_expand_map">Genişlet</string>
+    <string name="stull_tap_readout">İncele: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">Genleşme (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">KAY %</string>
+    <string name="metric_cost_kg">₺/kg</string>
+
+    <string name="section_batch_target">Stüdyo Parti Boyutu</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">Parti Formülü</string>
+    <string name="btn_add_ingredient">+ Madde Ekle</string>
+    <string name="btn_swap_material">Değiştir</string>
+    <string name="btn_remove_material">Kaldır</string>
+    <string name="label_additive">Katkı Maddesi</string>
+    <string name="section_umf_breakdown">Birlik Moleküler Formülü (RO + R₂O = 1,00)</string>
+    <string name="warning_crazing">Yüksek ısıl genleşme (Genleşme &gt; 7,2) — taş seramikte çatlama olasılığı yüksek. Silis veya Magnezya ekleyin.</string>
+
+    <string name="section_materials_db">Düzenlenebilir Hammadde Oksitleri</string>
+    <string name="hint_search_materials">Feltspat, frit, kil ara…</string>
+    <string name="btn_new_custom_material">+ Özel Madde</string>
+    <string name="btn_edit_oxides">Oksitleri Düzenle</string>
+    <string name="btn_use_in_glaze">Glüze Ekle</string>
+    <string name="label_custom_badge">Özel</string>
+    <string name="label_material_meta" formatted="false">KAY %1$.1f%% · ₺%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">Orton Koni Fırın Günlükleri</string>
+    <string name="btn_log_kiln">+ Pişirim Kaydet</string>
+    <string name="label_cone_prefix">Koni %1$s</string>
+    <string name="section_test_tiles">Test Karosu Fotoğraf Şeridi</string>
+    <string name="btn_pick_tile_photo">+ Test Karosu Seç</string>
+    <string name="empty_test_tiles">Henüz test karosu eklenmedi. Pişen karoları karşılaştırmak için Android Fotoğraf Seçici\'yi (sıfır izin) kullanın.</string>
+    <string name="section_ai_inspector">Gemini 2.5 Flash Kusur Denetçisi</string>
+    <string name="hint_defect_note">Kusuru tanımlayın (çatlama, iğne deliği, akma)…</string>
+    <string name="btn_analyze_tile">Test Karosunu Analiz Et</string>
+    <string name="btn_analyzing_tile">Kimya Analiz Ediliyor…</string>
+    <string name="label_pro_feature">Studio Pro</string>
+
+    <string name="section_free_exports">Stüdyo Partisi &amp; Paylaşım İhracatı (Ücretsiz)</string>
+    <string name="btn_share_text">Parti Sayfasını Paylaş</string>
+    <string name="btn_share_csv">CSV Dışa Aktar</string>
+    <string name="btn_share_json">JSON Dışa Aktar</string>
+    <string name="btn_import_recipe">Tarifi İçe Aktar</string>
+    <string name="section_line_blend">5 Adımlı Çizgi Harmanı Oluşturucu</string>
+    <string name="label_blend_partner">Harman Ortağı Glüze B</string>
+    <string name="section_pdf_dossier">Stüdyo Glüze Dosyası PDF</string>
+    <string name="btn_export_pdf">PDF Oluştur &amp; Paylaş</string>
+
+    <string name="dialog_new_recipe_title">Yeni Glüze Formülü</string>
+    <string name="label_recipe_name">Tarif Adı</string>
+    <string name="label_target_cone">Orton Konisi (örn. 6, 10)</string>
+    <string name="label_atmosphere">Fırın Atmosferi</string>
+    <string name="btn_create">Oluştur</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="btn_close">Kapat</string>
+
+    <string name="sheet_edit_material_title">Madde Oksitlerini Düzenle</string>
+    <string name="label_material_name">Madde Adı</string>
+    <string name="label_cost_per_kg">Maliyet (₺/kg)</string>
+    <string name="label_loi_percent" formatted="false">Ateş Zayiatı (KAY %)</string>
+
+    <string name="sheet_kiln_title">Fırın Pişirim Programını Kaydet</string>
+    <string name="label_schedule_name">Pişirim Başlığı</string>
+    <string name="label_peak_temp">Zirve Sıcaklık (°C)</string>
+    <string name="label_ramp_rate">Zirve Hızı (°C/sa)</string>
+    <string name="label_hold_minutes">Zirve Bekleme (dk)</string>
+    <string name="label_kiln_notes">Fırın Notları</string>
+
+    <string name="sheet_import_title">Topluluk Glüzesi İçe Aktar (JSON / CSV)</string>
+    <string name="hint_paste_recipe">Dışa aktarılan StullGlaze JSON veya CSV\'sini yapıştırın…</string>
+    <string name="btn_parse_import">Formülü İçe Aktar</string>
+
+    <string name="paywall_title">StullGlaze Studio Pro\'nun Kilidini Aç</string>
+    <string name="paywall_subtitle">Profesyonel seramikçiler, sır laboratuvarları ve ortak fırınlar için tasarlandı.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash test karosu kusur &amp; SiO₂/Al₂O₃ danışmanı</string>
+    <string name="paywall_feat_sync">Google Cloud ile çoklu cihaz sır defteri &amp; fırın senkronizasyonu</string>
+    <string name="paywall_feat_pdf">Sergi Stüdyosu Sır Dosyası PDF defter dışa aktarımı</string>
+    <string name="paywall_feat_blend">5 adımlı Çizgi Harmanı oluşturucu &amp; Stull yörünge çizicisi</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="label_best_value">En İyi Değer</string>
+
+    <string name="settings_title">Stüdyo Ayarları &amp; Bulut Senk</string>
+    <string name="setting_temp_unit">Fırın Sıcaklıklarını Fahrenheit (°F) Olarak Göster</string>
+    <string name="setting_dynamic_color">Material You Dinamik Renkler</string>
+    <string name="setting_debug_pro">Hata Ayıklama / Pro Önizlemesini Test Et (Çevrimdışı QA)</string>
+    <string name="section_cloud_sync">Google ile Giriş &amp; Bulut Defteri</string>
+    <string name="btn_google_signin">Google ile Giriş Yap</string>
+    <string name="btn_google_signout">Çıkış Yap</string>
+    <string name="btn_sync_now">Sır Defterini Şimdi Eşitle</string>
+    <string name="btn_privacy_policy">Gizlilik Politikası</string>
+
+    <string name="glossary_title">Basit Dille Sır Kimyası</string>
+    <string name="glossary_umf">Birlik Moleküler Formülü (UMF): Tüm eritici akıları (RO + R₂O) 1,00 mole normalleştirerek tarifleri ham ağırlık yerine kimyaya göre karşılaştırmanızı sağlar.</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃ Oranı: 5,2 altı mat yüzeyler, 5,2–7,4 saten ve 7,4 üstü düzgün eridiğinde dayanıklı parlaklık üretir.</string>
+    <string name="glossary_coe">Isıl Genleşme: ~7,2 ×10⁻⁶/°C üzerindeki değerler, sırrın soğuma sırasında taş seramikten daha fazla büzüştüğünü ve çatlama riski oluşturduğunu gösterir.</string>
+    <string name="glossary_cone">Orton Konileri: Sadece tepe termometre okumasını değil, kümülatif ısı çalışmasını (sıcaklık + bekleme süresi) ölçer.</string>
+
+    <string name="shortcut_new_recipe">Yeni Glüze</string>
+    <string name="shortcut_kiln_log">Fırın Kaydet</string>
+    <string name="atmosphere_oxidation">Oksidasyon</string>
+    <string name="atmosphere_reduction">Redüksiyon</string>
+    <string name="atmosphere_neutral">Nötr</string>
+</resources>

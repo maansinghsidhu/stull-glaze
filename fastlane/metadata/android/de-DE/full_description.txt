@@ -1,0 +1,15 @@
+StullGlaze bringt präzise Keramikglasurchemie, ein interaktives Stull-Einheitsmolekulardiagramm, bearbeitbare Rohstoffoxid-Tabellen und Orton-Kegel-Ofenbrandprotokolle direkt in Ihr Töpferstudio – 100 % offline, ohne Werbung und ohne erzwungene Anmeldung.
+
+WICHTIGE KOSTENLOSE STUDIOWERKZEUGE:
+• Live-Chargen-zu-UMF-Engine: Normalisiert RO + R2O-Flussmittel automatisch auf 1,00 und berechnet das SiO2:Al2O3-Verhältnis, die KNaO:RO-Flussmittelbalance, die thermische Ausdehnung nach Appen (WAK) und den Glühverlust (GLV).
+• Interaktives Stull-Karten-XY-Canvas: Zoomen, verschieben und prüfen Sie matte, seidenmatte, glänzende, feuerfeste und rissgefährdete Zonen mit Live-+5 %-Zusatzstoff-Vektorpfeilen.
+• Bearbeitbare Oxid-Rohstoffdatenbank: Passen Sie SiO2, Al2O3, CaO, MgO, K2O, Na2O, B2O3 und GLV für lokale Feldspat- und Tonersatzstoffe an oder fügen Sie eigene Rohstoffe hinzu.
+• Studio-Chargengrößenrechner & kostenlose Exporte: Skalieren Sie Rezepte für 100-g-Testbecher, 5-kg-Eimer oder 10-kg-Studiotöpfe und teilen Sie Klartext-, CSV- oder JSON-Rezepte.
+• Orton-Kegel-Ofenprotokolle & Fotostreifen: Zeichnen Sie mehrstufige Rampen/Halte-Ofenprogramme auf und vergleichen Sie gebrannte Testkacheln ohne Speicherberechtigungen.
+• Startbildschirm-Widget: Behalten Sie Ihre angeheftete Studio-Glasur-UMF und den Zielkegel auf dem Startbildschirm.
+
+STUDIO PRO-UPGRADE:
+• Gemini 2.5 Flash Fehlerinspektor: Analysieren Sie gebrannte Testkachelfotos oder Notizen auf Haarrisse, Nadelstiche, Krabbeln oder Abplatzen mit gezielten SiO2/Al2O3-Anpassungen.
+• 5-Stufen-Linienmischungsgenerator: Plotten Sie Glasur-zu-Glasur-Mischungstrajektorien über die Stull-Karte.
+• Studio-Glasurdossier-PDF: Generieren Sie druckfertige Keramik-Laborordner.
+• Optionale Google-Anmeldung & Cloud-Firestore-Synchronisierung zwischen Geräten.

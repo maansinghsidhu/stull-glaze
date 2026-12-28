@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">Ceramic UMF &amp; Kiln Folio</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+    <string name="btn_upgrade_pro">Go Pro</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_glossary">Chemistry Guide</string>
+    <string name="btn_new_recipe">+ New</string>
+    <string name="btn_pin_widget">Pin Widget</string>
+    <string name="widget_cone_label">Cone %1$s</string>
+    <string name="widget_description">Shows your pinned StullGlaze formula, SiO2:Al2O3 ratio, and target Orton cone.</string>
+
+    <string name="tab_formula">Formula</string>
+    <string name="tab_materials">Materials</string>
+    <string name="tab_kiln_tiles">Kiln &amp; Tiles</string>
+    <string name="tab_blend_export">Blend &amp; PDF</string>
+
+    <string name="stull_canvas_title">Stull Unity Map</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (Moles)</string>
+    <string name="stull_axis_sio2">SiO₂ (Moles)</string>
+    <string name="stull_zone_matte">Matte</string>
+    <string name="stull_zone_satin">Satin</string>
+    <string name="stull_zone_gloss">Gloss</string>
+    <string name="stull_zone_underfired">Refractory</string>
+    <string name="stull_zone_craze">Craze Risk</string>
+    <string name="btn_toggle_vectors">Vectors</string>
+    <string name="btn_reset_view">Reset</string>
+    <string name="btn_expand_map">Expand</string>
+    <string name="stull_tap_readout">Inspect: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">COE (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">LOI %</string>
+    <string name="metric_cost_kg">$/kg</string>
+
+    <string name="section_batch_target">Studio Bucket Size</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">Batch Formula</string>
+    <string name="btn_add_ingredient">+ Add Material</string>
+    <string name="btn_swap_material">Swap</string>
+    <string name="btn_remove_material">Remove</string>
+    <string name="label_additive">Additive</string>
+    <string name="section_umf_breakdown">Unity Molecular Formula (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">High thermal expansion (COE &gt; 7.2) — crazing likely on stoneware. Add Silica or Magnesia.</string>
+
+    <string name="section_materials_db">Editable Raw Material Oxides</string>
+    <string name="hint_search_materials">Search feldspars, frits, clays…</string>
+    <string name="btn_new_custom_material">+ Custom Material</string>
+    <string name="btn_edit_oxides">Edit Oxides</string>
+    <string name="btn_use_in_glaze">Add to Glaze</string>
+    <string name="label_custom_badge">Custom</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">Orton Cone Kiln Logs</string>
+    <string name="btn_log_kiln">+ Log Firing</string>
+    <string name="label_cone_prefix">Cone %1$s</string>
+    <string name="section_test_tiles">Test-Tile Photo Strip</string>
+    <string name="btn_pick_tile_photo">+ Pick Test Tile</string>
+    <string name="empty_test_tiles">No test tiles attached yet. Use Android Photo Picker (zero permissions) to compare fired tiles.</string>
+    <string name="section_ai_inspector">Gemini 2.5 Flash Defect Inspector</string>
+    <string name="hint_defect_note">Describe defect (crazing, pinholing, crawling)…</string>
+    <string name="btn_analyze_tile">Analyze Test Tile</string>
+    <string name="btn_analyzing_tile">Analyzing Chemistry…</string>
+    <string name="label_pro_feature">Studio Pro</string>
+
+    <string name="section_free_exports">Studio Batch &amp; Share Exports (Free)</string>
+    <string name="btn_share_text">Share Batch Sheet</string>
+    <string name="btn_share_csv">Export CSV</string>
+    <string name="btn_share_json">Export JSON</string>
+    <string name="btn_import_recipe">Import Recipe</string>
+    <string name="section_line_blend">5-Step Line Blend Generator</string>
+    <string name="label_blend_partner">Blend Partner Glaze B</string>
+    <string name="section_pdf_dossier">Studio Glaze Dossier PDF</string>
+    <string name="btn_export_pdf">Generate &amp; Share PDF</string>
+
+    <string name="dialog_new_recipe_title">New Glaze Formula</string>
+    <string name="label_recipe_name">Recipe Name</string>
+    <string name="label_target_cone">Orton Cone (e.g. 6, 10)</string>
+    <string name="label_atmosphere">Kiln Atmosphere</string>
+    <string name="btn_create">Create</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_close">Close</string>
+
+    <string name="sheet_edit_material_title">Edit Material Oxides</string>
+    <string name="label_material_name">Material Name</string>
+    <string name="label_cost_per_kg">Cost ($/kg)</string>
+    <string name="label_loi_percent" formatted="false">Loss on Ignition (LOI %)</string>
+
+    <string name="sheet_kiln_title">Log Kiln Firing Schedule</string>
+    <string name="label_schedule_name">Firing Title</string>
+    <string name="label_peak_temp">Peak Temp (°C)</string>
+    <string name="label_ramp_rate">Peak Ramp (°C/hr)</string>
+    <string name="label_hold_minutes">Peak Hold (min)</string>
+    <string name="label_kiln_notes">Kiln Notes</string>
+
+    <string name="sheet_import_title">Import Community Glaze (JSON / CSV)</string>
+    <string name="hint_paste_recipe">Paste exported StullGlaze JSON or CSV…</string>
+    <string name="btn_parse_import">Import Formula</string>
+
+    <string name="paywall_title">Unlock StullGlaze Studio Pro</string>
+    <string name="paywall_subtitle">Built for production ceramicists, glaze labs, and community kilns.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash fired test-tile defect &amp; SiO₂/Al₂O₃ advisor</string>
+    <string name="paywall_feat_sync">Multi-device glaze binder &amp; kiln sync via Google Cloud</string>
+    <string name="paywall_feat_pdf">Exhibition Studio Glaze Dossier PDF binder export</string>
+    <string name="paywall_feat_blend">5-step Line Blend generator &amp; Stull trajectory plotter</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+    <string name="label_best_value">Best Value</string>
+
+    <string name="settings_title">Studio Settings &amp; Cloud Sync</string>
+    <string name="setting_temp_unit">Display Kiln Temps in Fahrenheit (°F)</string>
+    <string name="setting_dynamic_color">Material You Dynamic Colors</string>
+    <string name="setting_debug_pro">Debug / Test Pro Preview (Offline QA)</string>
+    <string name="section_cloud_sync">Google Sign-In &amp; Cloud Binder</string>
+    <string name="btn_google_signin">Sign In with Google</string>
+    <string name="btn_google_signout">Sign Out</string>
+    <string name="btn_sync_now">Sync Glaze Binder Now</string>
+    <string name="btn_privacy_policy">Privacy Policy</string>
+
+    <string name="glossary_title">Plain-English Glaze Chemistry</string>
+    <string name="glossary_umf">Unity Molecular Formula (UMF): Normalizes all melting fluxes (RO + R₂O) to 1.00 mole so you can compare recipes by chemistry rather than raw weights.</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃ Ratio: Under 5.2 yields matte surfaces, 5.2–7.4 yields satin, and above 7.4 produces durable gloss when properly melted.</string>
+    <string name="glossary_coe">Thermal Expansion (COE): Above ~7.2 ×10⁻⁶/°C indicates the glaze shrinks more than stoneware on cooling, risking crazing lines.</string>
+    <string name="glossary_cone">Orton Cones: Measure cumulative heat-work (temperature + soak time), not just peak thermometer reading.</string>
+
+    <string name="shortcut_new_recipe">New Glaze</string>
+    <string name="shortcut_kiln_log">Log Kiln</string>
+    <string name="atmosphere_oxidation">Oxidation</string>
+    <string name="atmosphere_reduction">Reduction</string>
+    <string name="atmosphere_neutral">Neutral</string>
+</resources>

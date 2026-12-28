@@ -1,0 +1,5 @@
+StullGlaze'in ilk sürümü (v1.0.0):
+• Vektör oklarıyla çevrimdışı parti-UMF dönüştürücü ve interaktif Stull grafiği
+• 21 malzemeli düzenlenebilir seramik oksit veritabanı ve özel malzeme desteği
+• Çok segmentli Orton konisi fırın programı kaydedici ve Android Fotoğraf Seçici karo şeridi
+• CSV, JSON, düz metin stüdyo parti ölçekleme, ana ekran bileşeni ve Studio Pro AI/PDF araçları

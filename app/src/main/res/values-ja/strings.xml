@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">セラミックUMF＆窯元フォリオ</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">無料</string>
+    <string name="btn_upgrade_pro">プロ版へアップグレード</string>
+    <string name="btn_settings">設定</string>
+    <string name="btn_glossary">化学ガイド</string>
+    <string name="btn_new_recipe">+ 新規作成</string>
+    <string name="btn_pin_widget">ウィジェットにピン留め</string>
+    <string name="widget_cone_label">コーン %1$s</string>
+    <string name="widget_description">ピン留めしたStullGlazeの調合、SiO2:Al2O3比、目標オルトンコーンを表示します。</string>
+
+    <string name="tab_formula">調合</string>
+    <string name="tab_materials">原料</string>
+    <string name="tab_kiln_tiles">窯・タイル</string>
+    <string name="tab_blend_export">ブレンド＆PDF</string>
+
+    <string name="stull_canvas_title">スタル・ユニティマップ</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (モル)</string>
+    <string name="stull_axis_sio2">SiO₂ (モル)</string>
+    <string name="stull_zone_matte">マット</string>
+    <string name="stull_zone_satin">サテン</string>
+    <string name="stull_zone_gloss">グロス</string>
+    <string name="stull_zone_underfired">耐火</string>
+    <string name="stull_zone_craze">貫入リスク</string>
+    <string name="btn_toggle_vectors">ベクトル</string>
+    <string name="btn_reset_view">リセット</string>
+    <string name="btn_expand_map">拡大</string>
+    <string name="stull_tap_readout">検査: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">熱膨張 (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">強熱減量 %</string>
+    <string name="metric_cost_kg">$/kg</string>
+
+    <string name="section_batch_target">バッチ容量</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">調合レシピ</string>
+    <string name="btn_add_ingredient">+ 原料を追加</string>
+    <string name="btn_swap_material">置換</string>
+    <string name="btn_remove_material">削除</string>
+    <string name="label_additive">添加剤</string>
+    <string name="section_umf_breakdown">ユニティ分子式 (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">熱膨張が高いため (COE &gt; 7.2)、ストーンウェアで貫入が起きやすいです。珪石またはマグネシアを追加してください。</string>
+
+    <string name="section_materials_db">編集可能な原料酸化物</string>
+    <string name="hint_search_materials">長石、フリット、粘土を検索…</string>
+    <string name="btn_new_custom_material">+ カスタム原料</string>
+    <string name="btn_edit_oxides">酸化物を編集</string>
+    <string name="btn_use_in_glaze">釉薬に追加</string>
+    <string name="label_custom_badge">カスタム</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">オルトンコーン焼成ログ</string>
+    <string name="btn_log_kiln">+ 焼成を記録</string>
+    <string name="label_cone_prefix">コーン %1$s</string>
+    <string name="section_test_tiles">テストピース写真ストリップ</string>
+    <string name="btn_pick_tile_photo">+ テストタイルを選択</string>
+    <string name="empty_test_tiles">テストタイルがまだ追加されていません。Androidフォトピッカー（権限不要）を使用して焼成タイルを比較してください。</string>
+    <string name="section_ai_inspector">Gemini 2.5 Flash 欠陥チェッカー</string>
+    <string name="hint_defect_note">欠陥を入力 (貫入、ピンホール、縮れ)…</string>
+    <string name="btn_analyze_tile">テストタイルを分析</string>
+    <string name="btn_analyzing_tile">化学組成を分析中…</string>
+    <string name="label_pro_feature">スタジオプロ</string>
+
+    <string name="section_free_exports">バッチ＆共有エクスポート (無料)</string>
+    <string name="btn_share_text">調合シートを共有</string>
+    <string name="btn_share_csv">CSVエクスポート</string>
+    <string name="btn_share_json">JSONエクスポート</string>
+    <string name="btn_import_recipe">レシピをインポート</string>
+    <string name="section_line_blend">5段階ラインブレンドジェネレーター</string>
+    <string name="label_blend_partner">ブレンドパートナー釉薬B</string>
+    <string name="section_pdf_dossier">スタジオ釉薬ドシエ PDF</string>
+    <string name="btn_export_pdf">PDFを生成＆共有</string>
+
+    <string name="dialog_new_recipe_title">新規釉薬レシピ</string>
+    <string name="label_recipe_name">レシピ名</string>
+    <string name="label_target_cone">オルトンコーン (例: 6, 10)</string>
+    <string name="label_atmosphere">焼成雰囲気</string>
+    <string name="btn_create">作成</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_close">閉じる</string>
+
+    <string name="sheet_edit_material_title">原料酸化物の編集</string>
+    <string name="label_material_name">原料名</string>
+    <string name="label_cost_per_kg">コスト ($/kg)</string>
+    <string name="label_loi_percent" formatted="false">強熱減量 (LOI %)</string>
+
+    <string name="sheet_kiln_title">焼成スケジュールの記録</string>
+    <string name="label_schedule_name">焼成タイトル</string>
+    <string name="label_peak_temp">最高温度 (°C)</string>
+    <string name="label_ramp_rate">最高昇温速度 (°C/時)</string>
+    <string name="label_hold_minutes">最高保持時間 (分)</string>
+    <string name="label_kiln_notes">窯のメモ</string>
+
+    <string name="sheet_import_title">コミュニティ釉薬のインポート (JSON / CSV)</string>
+    <string name="hint_paste_recipe">エクスポートされたStullGlazeのJSONまたはCSVを貼り付け…</string>
+    <string name="btn_parse_import">レシピをインポート</string>
+
+    <string name="paywall_title">StullGlaze スタジオプロのロック解除</string>
+    <string name="paywall_subtitle">陶芸家、釉薬ラボ、共同窯向けに構築。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 焼成テストタイル欠陥＆SiO₂/Al₂O₃アドバイザー</string>
+    <string name="paywall_feat_sync">Googleクラウドによるマルチデバイス釉薬バインダー＆窯の同期</string>
+    <string name="paywall_feat_pdf">展覧会用スタジオ釉薬ドシエPDFバインダーのエクスポート</string>
+    <string name="paywall_feat_blend">5段階ラインブレンドジェネレーター＆スタル軌道プロッター</string>
+    <string name="btn_restore_purchases">購入を復元</string>
+    <string name="label_best_value">一番お得</string>
+
+    <string name="settings_title">スタジオ設定＆クラウド同期</string>
+    <string name="setting_temp_unit">窯の温度を華氏 (°F) で表示</string>
+    <string name="setting_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="setting_debug_pro">デバッグ / プロ版プレビュー (オフラインQA)</string>
+    <string name="section_cloud_sync">Googleサインイン＆クラウドバインダー</string>
+    <string name="btn_google_signin">Googleでサインイン</string>
+    <string name="btn_google_signout">サインアウト</string>
+    <string name="btn_sync_now">今すぐ釉薬バインダーを同期</string>
+    <string name="btn_privacy_policy">プライバシーポリシー</string>
+
+    <string name="glossary_title">初心者向け釉薬化学ガイド</string>
+    <string name="glossary_umf">ユニティ分子式 (UMF): すべての融剤 (RO + R₂O) を1.00モルに正規化し、生の重量ではなく化学組成でレシピを比較できるようにします。</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃ 比: 5.2未満はマット釉、5.2〜7.4はサテン釉、7.4超は適切に融け合った際に耐久性のあるグロス釉になります。</string>
+    <string name="glossary_coe">熱膨張係数 (COE): ~7.2 ×10⁻⁶/°Cを超える場合、冷却時に素地よりも釉薬の収縮が大きく、貫入が入りやすいことを示します。</string>
+    <string name="glossary_cone">オルトンコーン: 単なる最高温度計の読み取りではなく、積算熱量（温度＋保持時間）を測定します。</string>
+
+    <string name="shortcut_new_recipe">新規釉薬</string>
+    <string name="shortcut_kiln_log">窯の記録</string>
+    <string name="atmosphere_oxidation">酸化</string>
+    <string name="atmosphere_reduction">還元</string>
+    <string name="atmosphere_neutral">中性</string>
+</resources>

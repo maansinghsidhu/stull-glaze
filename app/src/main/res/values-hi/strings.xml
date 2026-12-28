@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">शिल्प यूएमएफ और भट्ठी संग्रह</string>
+    <string name="badge_pro">प्रो</string>
+    <string name="badge_free">फ्री</string>
+    <string name="btn_upgrade_pro">प्रो लें</string>
+    <string name="btn_settings">सेटिंग्स</string>
+    <string name="btn_glossary">रसायन विज्ञान गाइड</string>
+    <string name="btn_new_recipe">+ नया</string>
+    <string name="btn_pin_widget">पिन विजेट</string>
+    <string name="widget_cone_label">शंकु %1$s</string>
+    <string name="widget_description">आपका पिन किया गया स्टुलग्लेज़ सूत्र, SiO₂:Al₂O₃ अनुपात और लक्ष्य ऑर्टन शंकु दिखाता है।</string>
+
+    <string name="tab_formula">सूत्र</string>
+    <string name="tab_materials">सामग्री</string>
+    <string name="tab_kiln_tiles">भट्ठी और टाइलें</string>
+    <string name="tab_blend_export">ब्लेंड और पीडीएफ</string>
+
+    <string name="stull_canvas_title">स्टुल यूनिटी मैप</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (मोल)</string>
+    <string name="stull_axis_sio2">SiO₂ (मोल)</string>
+    <string name="stull_zone_matte">मैट</string>
+    <string name="stull_zone_satin">साटन</string>
+    <string name="stull_zone_gloss">ग्लॉस</string>
+    <string name="stull_zone_underfired">रिफ्रैक्टरी</string>
+    <string name="stull_zone_craze">क्रेज़ जोखिम</string>
+    <string name="btn_toggle_vectors">वेक्टर</string>
+    <string name="btn_reset_view">रीसेट</string>
+    <string name="btn_expand_map">विस्तार करें</string>
+    <string name="stull_tap_readout">निरीक्षण: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">COE (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">LOI %</string>
+    <string name="metric_cost_kg">$/किग्रा</string>
+
+    <string name="section_batch_target">स्टूडियो बैच आकार</string>
+    <string name="batch_100g">100 ग्राम</string>
+    <string name="batch_5kg">5 किग्रा</string>
+    <string name="batch_10kg">10 किग्रा</string>
+    <string name="section_recipe_ingredients">बैच फॉर्मूला</string>
+    <string name="btn_add_ingredient">+ सामग्री जोड़ें</string>
+    <string name="btn_swap_material">बदलें</string>
+    <string name="btn_remove_material">हटाएं</string>
+    <string name="label_additive">योजक</string>
+    <string name="section_umf_breakdown">यूनिटी मॉलिक्यूलर फॉर्मूला (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">उच्च तापीय विस्तार (COE &gt; 7.2) — स्टोनवेयर पर क्रेज़िंग की संभावना। सिलिका या मैग्नेशिया मिलाएं।</string>
+
+    <string name="section_materials_db">संपादित कच्चे माल के ऑक्साइड</string>
+    <string name="hint_search_materials">फेल्डस्पार, फ्रिट, क्ले खोजें…</string>
+    <string name="btn_new_custom_material">+ कस्टम सामग्री</string>
+    <string name="btn_edit_oxides">ऑक्साइड संपादित करें</string>
+    <string name="btn_use_in_glaze">ग्लेज़ में जोड़ें</string>
+    <string name="label_custom_badge">कस्टम</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/किग्रा</string>
+
+    <string name="section_kiln_schedules">ऑर्टन शंकु भट्ठी लॉग</string>
+    <string name="btn_log_kiln">+ फायरिंग लॉग करें</string>
+    <string name="label_cone_prefix">शंकु %1$s</string>
+    <string name="section_test_tiles">टेस्ट-टाइल फोटो स्ट्रिप</string>
+    <string name="btn_pick_tile_photo">+ टेस्ट टाइल चुनें</string>
+    <string name="empty_test_tiles">अभी तक कोई टेस्ट टाइल संलग्न नहीं है। फ़ायर की गई टाइलों की तुलना करने के लिए एंड्रॉइड फोटो पिकर (शून्य अनुमति) का उपयोग करें।</string>
+    <string name="section_ai_inspector">जेमिनी 2.5 फ्लैश डिफेक्ट इंस्पेक्टर</string>
+    <string name="hint_defect_note">दोष का वर्णन करें (क्रेज़िंग, पिनहोलिंग, क्रॉलिंग)…</string>
+    <string name="btn_analyze_tile">टेस्ट टाइल का विश्लेषण करें</string>
+    <string name="btn_analyzing_tile">रसायन विज्ञान का विश्लेषण हो रहा है…</string>
+    <string name="label_pro_feature">स्टूडियो प्रो</string>
+
+    <string name="section_free_exports">स्टूडियो बैच और शेयर निर्यात (फ्री)</string>
+    <string name="btn_share_text">बैच शीट साझा करें</string>
+    <string name="btn_share_csv">CSV निर्यात करें</string>
+    <string name="btn_share_json">JSON निर्यात करें</string>
+    <string name="btn_import_recipe">रेसिपी आयात करें</string>
+    <string name="section_line_blend">5-चरणीय लाइन ब्लेंड जेनरेटर</string>
+    <string name="label_blend_partner">ब्लेंड पार्टनर ग्लेज़ B</string>
+    <string name="section_pdf_dossier">स्टूडियो ग्लेज़ डोजियर पीडीएफ</string>
+    <string name="btn_export_pdf">पीडीएफ बनाएं और साझा करें</string>
+
+    <string name="dialog_new_recipe_title">नया ग्लेज़ फॉर्मूला</string>
+    <string name="label_recipe_name">रेसिपी का नाम</string>
+    <string name="label_target_cone">ऑर्टन शंकु (उदा. 6, 10)</string>
+    <string name="label_atmosphere">भट्ठी का वातावरण</string>
+    <string name="btn_create">बनाएं</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_close">बंद करें</string>
+
+    <string name="sheet_edit_material_title">सामग्री ऑक्साइड संपादित करें</string>
+    <string name="label_material_name">सामग्री का नाम</string>
+    <string name="label_cost_per_kg">लागत ($/किग्रा)</string>
+    <string name="label_loi_percent" formatted="false">इग्निशन पर नुकसान (LOI %)</string>
+
+    <string name="sheet_kiln_title">भट्ठी फायरिंग अनुसूची लॉग करें</string>
+    <string name="label_schedule_name">फायरिंग शीर्षक</string>
+    <string name="label_peak_temp">शीर्ष तापमान (°C)</string>
+    <string name="label_ramp_rate">पीक रैंप (°C/घंटा)</string>
+    <string name="label_hold_minutes">पीक होल्ड (मिनट)</string>
+    <string name="label_kiln_notes">भट्ठी नोट्स</string>
+
+    <string name="sheet_import_title">कम्युनिटी ग्लेज़ आयात करें (JSON / CSV)</string>
+    <string name="hint_paste_recipe">निर्यात किया गया StullGlaze JSON या CSV पेस्ट करें…</string>
+    <string name="btn_parse_import">सूत्र आयात करें</string>
+
+    <string name="paywall_title">StullGlaze स्टूडियो प्रो अनलॉक करें</string>
+    <string name="paywall_subtitle">उत्पादन सिरेमिकविदों, ग्लेज़ प्रयोगशालाओं और सामुदायिक भट्ठियों के लिए निर्मित।</string>
+    <string name="paywall_feat_ai">जेमिनी 2.5 फ्लैश टेस्ट-टाइल दोष और SiO₂/Al₂O₃ सलाहकार</string>
+    <string name="paywall_feat_sync">Google क्लाउड के माध्यम से बहु-डिवाइस ग्लेज़ बाइंडर और भट्ठी सिंक</string>
+    <string name="paywall_feat_pdf">प्रदर्शनी स्टूडियो ग्लेज़ डोजियर पीडीएफ बाइंडर निर्यात</string>
+    <string name="paywall_feat_blend">5-चरणीय लाइन ब्लेंड जेनरेटर और स्टुल प्रक्षेपवक्र प्लॉटर</string>
+    <string name="btn_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="label_best_value">सर्वोत्तम मूल्य</string>
+
+    <string name="settings_title">स्टूडियो सेटिंग्स और क्लाउड सिंक</string>
+    <string name="setting_temp_unit">भट्ठी का तापमान फारेनहाइट में प्रदर्शित करें (°F)</string>
+    <string name="setting_dynamic_color">मटेरियल यू डायनेमिक कलर्स</string>
+    <string name="setting_debug_pro">डिबग / टेस्ट प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>
+    <string name="section_cloud_sync">Google साइन-इन और क्लाउड बाइंडर</string>
+    <string name="btn_google_signin">Google के साथ साइन इन करें</string>
+    <string name="btn_google_signout">साइन आउट करें</string>
+    <string name="btn_sync_now">ग्लेज़ बाइंडर अब सिंक करें</string>
+    <string name="btn_privacy_policy">गोपनीयता नीति</string>
+
+    <string name="glossary_title">सरल-अंग्रेजी ग्लेज़ रसायन विज्ञान</string>
+    <string name="glossary_umf">यूनिटी मॉलिक्यूलर फॉर्मूला (UMF): कच्चे वजन के बजाय रसायन विज्ञान द्वारा्स की तुलना करने के लिए सभी पिघलने वाले फ्लक्स (RO + R₂O) को 1.00 मोल पर सामान्यीकृत करता है।</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃ अनुपात: 5.2 से कम मैट सतह देता है, 5.2–7.4 साटन देता है, और 7.4 से ऊपर ठीक से पिघलने पर टिकाऊ चमक पैदा करता है।</string>
+    <string name="glossary_coe">थर्मल विस्तार (COE): ~7.2 ×10⁻⁶/°C से ऊपर इंगित करता है कि ग्लेज़ ठंडा होने पर स्टोनवेयर की तुलना में अधिक सिकुड़ता है, जिससे क्रेज़िंग लाइनों का खतरा होता है।</string>
+    <string name="glossary_cone">ऑर्टन शंकु: संचयी गर्मी-कार्य (तापमान + सोक समय) को मापते हैं, न कि केवल चोटी थर्मामीटर रीडिंग।</string>
+
+    <string name="shortcut_new_recipe">नया ग्लेज़</string>
+    <string name="shortcut_kiln_log">भट्ठी लॉग करें</string>
+    <string name="atmosphere_oxidation">ऑक्सीकरण</string>
+    <string name="atmosphere_reduction">अपचयन</string>
+    <string name="atmosphere_neutral">तटस्थ</string>
+</resources>

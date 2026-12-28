@@ -1,0 +1,5 @@
+Initial release of StullGlaze (v1.0.0):
+• Offline batch-to-UMF converter and interactive Stull chart with ingredient vector arrows
+• Editable 21-material ceramic oxide database and custom material support
+• Multi-segment Orton cone kiln schedule logger and Android Photo Picker tile strip
+• CSV, JSON, plain-text studio bucket scaling, Glance widget, and Studio Pro AI/PDF tools

@@ -1,0 +1,5 @@
+Version initiale de StullGlaze (v1.0.0) :
+• Convertisseur hors-ligne de lot vers UMF et graphique Stull interactif avec vecteurs
+• Base de données d’oxydes céramiques de 21 matériaux modifiable et support personnalisé
+• Enregistreur de cuisson à cône Orton multipasse et bande de tuiles photo
+• Mise à l’échelle en CSV, JSON et texte, widget et outils IA/PDF Studio Pro

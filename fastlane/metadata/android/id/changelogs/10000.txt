@@ -1,0 +1,5 @@
+Rilis awal StullGlaze (v1.0.0):
+• Konverter batch-ke-UMF offline dan grafik Stull interaktif
+• Database oksida keramik 21 bahan yang dapat diedit
+• Pencatat jadwal tungku cone Orton multi-segmen dan strip ubin foto
+• Ekspor CSV, JSON, teks biasa, serta alat Studio Pro AI/PDF

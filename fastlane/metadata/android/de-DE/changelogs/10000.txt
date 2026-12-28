@@ -1,0 +1,5 @@
+Erste Veröffentlichung von StullGlaze (v1.0.0):
+• Offline-Chargen-zu-UMF-Konverter und interaktives Stull-Diagramm mit Vektorpfeilen
+• Bearbeitbare Keramikoxid-Datenbank mit 21 Rohstoffen und Unterstützung für eigene Materialien
+• Mehrstufiger Orton-Kegel-Ofenprogrammläufer & Android-Foto-Picker-Kachelstreifen
+• CSV-, JSON- und Klartext-Studio-Chargenskalierung, Startbildschirm-Widget & Studio Pro AI-/PDF-Tools

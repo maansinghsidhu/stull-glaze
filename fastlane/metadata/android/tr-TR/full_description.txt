@@ -1,0 +1,15 @@
+StullGlaze, hassas seramik sır kimyasını, interaktif Stull Birlik Moleküler grafiğini, düzenlenebilir hammadde oksit tablolarını ve Orton konisi fırın pişirim günlüklerini seramik stüdyonuza getiriyor — %100 çevrimdışı, sıfır reklam ve sıfır zorunlu oturum açma ile.
+
+ÜCRETSİZ STÜDYO ARAÇLARI:
+• Canlı Parti-UMF Motoru: RO + R2O akılarını otomatik olarak 1,00'e normalleştirir ve SiO2:Al2O3 oranını, KNaO:RO akı dengesini, Appen ısıl genleşmesini (Genleşme) ve ateş zaiyatını (KAY) hesaplar.
+• İnteraktif Stull Haritası XY Paneli: Canlı +5% madde vektör oklarıyla mat, saten, parlak, refrakter ve çatlama riski zarflarını yakınlaştırın, kaydırın ve inceleyin.
+• Düzenlenebilir Oksit Madde Veritabanı: Yerel feldspat ve kil ikameleri için SiO2, Al2O3, CaO, MgO, K2O, Na2O, B2O3 ve KAY değerlerini ayarlayın veya özel maddeler ekleyin.
+• Stüdyo Parti Ölçer & Ücretsiz İhracat: 100g test kapları, 5kg kovalar veya 10kg stüdyo partileri için tarifleri ölçeklendirin; düz metin, CSV veya JSON olarak paylaşın.
+• Orton Konisi Fırın Günlükleri & Fotoğraf Şeridi: Çok segmentli rampa/bekleme fırın programlarını kaydedin ve sıfır depolama izniyle pişen test karolarını karşılaştırın.
+• Ana Ekran Bileşeni: Sabitlenen stüdyo sır UMF'nizi ve hedef koninizi ana ekranınızda tutun.
+
+STUDİO PRO YÜKSELTMESİ:
+• Gemini 2.5 Flash Kusur Denetçisi: Hedeflenen SiO2/Al2O3 ayarlamalarıyla pişen test karosu fotoğraflarını veya notlarını çatlama, iğne deliği, akma açısından analiz edin.
+• 5 Adımlı Çizgi Harmanı Oluşturucu: Stull haritası üzerinde sırı sırra harman yörüngeleri çizin.
+• Stüdyo Sır Dosyası PDF: Baskıya hazır seramik laboratuvar defterleri oluşturun.
+• İsteğe bağlı Google ile Giriş ve cihazlar arası Bulut Firestore Senkronizasyonu.

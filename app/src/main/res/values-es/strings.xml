@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">UMF cerámico y registro de horno</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="btn_upgrade_pro">Hazte Pro</string>
+    <string name="btn_settings">Ajustes</string>
+    <string name="btn_glossary">Guía de química</string>
+    <string name="btn_new_recipe">+ Nuevo</string>
+    <string name="btn_pin_widget">Fijar widget</string>
+    <string name="widget_cone_label">Cono %1$s</string>
+    <string name="widget_description">Muestra tu fórmula de StullGlaze fijada, la relación SiO2:Al2O3 y el cono Orton objetivo.</string>
+
+    <string name="tab_formula">Fórmula</string>
+    <string name="tab_materials">Materiales</string>
+    <string name="tab_kiln_tiles">Horno y pruebas</string>
+    <string name="tab_blend_export">Mezcla y PDF</string>
+
+    <string name="stull_canvas_title">Mapa de unidad de Stull</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (Moles)</string>
+    <string name="stull_axis_sio2">SiO₂ (Moles)</string>
+    <string name="stull_zone_matte">Mate</string>
+    <string name="stull_zone_satin">Satinado</string>
+    <string name="stull_zone_gloss">Brillante</string>
+    <string name="stull_zone_underfired">Refractario</string>
+    <string name="stull_zone_craze">Riesgo de agrietamiento</string>
+    <string name="btn_toggle_vectors">Vectores</string>
+    <string name="btn_reset_view">Restablecer</string>
+    <string name="btn_expand_map">Expandir</string>
+    <string name="stull_tap_readout">Inspeccionar: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">COE (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">P.I. %</string>
+    <string name="metric_cost_kg">$/kg</string>
+
+    <string name="section_batch_target">Tamaño de lote de estudio</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">Fórmula del lote</string>
+    <string name="btn_add_ingredient">+ Añadir material</string>
+    <string name="btn_swap_material">Intercambiar</string>
+    <string name="btn_remove_material">Eliminar</string>
+    <string name="label_additive">Aditivo</string>
+    <string name="section_umf_breakdown">Fórmula molecular unitaria (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">Alta expansión térmica (COE &gt; 7.2): es probable el agrietamiento en gres. Añade sílice o magnesia.</string>
+
+    <string name="section_materials_db">Óxidos de materias primas editables</string>
+    <string name="hint_search_materials">Buscar feldespatos, fritas, arcillas…</string>
+    <string name="btn_new_custom_material">+ Material personalizado</string>
+    <string name="btn_edit_oxides">Editar óxidos</string>
+    <string name="btn_use_in_glaze">Añadir al esmalte</string>
+    <string name="label_custom_badge">Personalizado</string>
+    <string name="label_material_meta" formatted="false">P.I. %1$.1f%% · $%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">Registros de horno cono Orton</string>
+    <string name="btn_log_kiln">+ Registrar quema</string>
+    <string name="label_cone_prefix">Cono %1$s</string>
+    <string name="section_test_tiles">Tira de fotos de azulejos de prueba</string>
+    <string name="btn_pick_tile_photo">+ Elegir azulejo de prueba</string>
+    <string name="empty_test_tiles">Aún no hay azulejos de prueba. Usa el selector de fotos de Android (sin permisos) para comparar azulejos cocidos.</string>
+    <string name="section_ai_inspector">Inspector de defectos Gemini 2.5 Flash</string>
+    <string name="hint_defect_note">Describe el defecto (agrietamiento, porosidad, descamación)…</string>
+    <string name="btn_analyze_tile">Analizar azulejo de prueba</string>
+    <string name="btn_analyzing_tile">Analizando química…</string>
+    <string name="label_pro_feature">Studio Pro</string>
+
+    <string name="section_free_exports">Exportaciones de lotes y compartir (Gratis)</string>
+    <string name="btn_share_text">Compartir hoja de lote</string>
+    <string name="btn_share_csv">Exportar CSV</string>
+    <string name="btn_share_json">Exportar JSON</string>
+    <string name="btn_import_recipe">Importar receta</string>
+    <string name="section_line_blend">Generador de mezcla lineal de 5 pasos</string>
+    <string name="label_blend_partner">Esmalte asociado de mezcla B</string>
+    <string name="section_pdf_dossier">PDF de dossier de esmalte de estudio</string>
+    <string name="btn_export_pdf">Generar y compartir PDF</string>
+
+    <string name="dialog_new_recipe_title">Nueva fórmula de esmalte</string>
+    <string name="label_recipe_name">Nombre de receta</string>
+    <string name="label_target_cone">Cono Orton (ej. 6, 10)</string>
+    <string name="label_atmosphere">Atmósfera de horno</string>
+    <string name="btn_create">Crear</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_close">Cerrar</string>
+
+    <string name="sheet_edit_material_title">Editar óxidos de material</string>
+    <string name="label_material_name">Nombre del material</string>
+    <string name="label_cost_per_kg">Costo ($/kg)</string>
+    <string name="label_loi_percent" formatted="false">Pérdida por calcinación (P.I. %)</string>
+
+    <string name="sheet_kiln_title">Registrar horario de quema de horno</string>
+    <string name="label_schedule_name">Título de quema</string>
+    <string name="label_peak_temp">Temp. máx. (°C)</string>
+    <string name="label_ramp_rate">Rampa máx. (°C/h)</string>
+    <string name="label_hold_minutes">Mantenimiento máx. (min)</string>
+    <string name="label_kiln_notes">Notas del horno</string>
+
+    <string name="sheet_import_title">Importar esmalte de la comunidad (JSON / CSV)</string>
+    <string name="hint_paste_recipe">Pega el JSON o CSV exportado de StullGlaze…</string>
+    <string name="btn_parse_import">Importar fórmula</string>
+
+    <string name="paywall_title">Desbloquea StullGlaze Studio Pro</string>
+    <string name="paywall_subtitle">Diseñado para ceramistas de producción, laboratorios de esmalte y hornos comunitarios.</string>
+    <string name="paywall_feat_ai">Asesor de defectos en azulejos cocidos y SiO₂/Al₂O₃ con Gemini 2.5 Flash</string>
+    <string name="paywall_feat_sync">Sincronización de fichas y hornos multidispositivo mediante Google Cloud</string>
+    <string name="paywall_feat_pdf">Exportación de dossier de esmaltes de estudio apto para impresión</string>
+    <string name="paywall_feat_blend">Generador de mezcla lineal de 5 pasos y trazador de trayectoria Stull</string>
+    <string name="btn_restore_purchases">Restaurar compras</string>
+    <string name="label_best_value">Mejor valor</string>
+
+    <string name="settings_title">Ajustes de estudio y sincronización en la nube</string>
+    <string name="setting_temp_unit">Mostrar temperaturas de horno en Fahrenheit (°F)</string>
+    <string name="setting_dynamic_color">Colores dinámicos de Material You</string>
+    <string name="setting_debug_pro">Depurar / Probar vista previa Pro (QA sin conexión)</string>
+    <string name="section_cloud_sync">Iniciar sesión en Google y ficha en la nube</string>
+    <string name="btn_google_signin">Iniciar sesión con Google</string>
+    <string name="btn_google_signout">Cerrar sesión</string>
+    <string name="btn_sync_now">Sincronizar ficha de esmalte ahora</string>
+    <string name="btn_privacy_policy">Política de privacidad</string>
+
+    <string name="glossary_title">Química de esmaltes en lenguaje sencillo</string>
+    <string name="glossary_umf">Fórmula molecular unitaria (UMF): Normaliza todos los fundentes (RO + R₂O) a 1.00 moles para comparar recetas por su química en lugar de pesos brutos.</string>
+    <string name="glossary_sial">Relación SiO₂ : Al₂O₃: Menos de 5.2 produce superficies mates, de 5.2 a 7.4 satinadas y por encima de 7.4 produce brillo duradero cuando funde correctamente.</string>
+    <string name="glossary_coe">Expansión térmica (COE): Por encima de ~7.2 ×10⁻⁶/°C indica que el esmalte se contrae más que el gres al enfriarse, con riesgo de agrietamiento.</string>
+    <string name="glossary_cone">Conos Orton: Miden el trabajo térmico acumulado (temperatura + tiempo de mantenimiento), no solo el pico del termómetro.</string>
+
+    <string name="shortcut_new_recipe">Nuevo esmalte</string>
+    <string name="shortcut_kiln_log">Registrar horno</string>
+    <string name="atmosphere_oxidation">Oxidación</string>
+    <string name="atmosphere_reduction">Reducción</string>
+    <string name="atmosphere_neutral">Neutra</string>
+</resources>
