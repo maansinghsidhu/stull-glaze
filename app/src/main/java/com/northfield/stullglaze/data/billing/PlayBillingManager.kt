@@ -14,7 +14,6 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.northfield.stullglaze.domain.model.AppTier
-import com.northfield.stullglaze.domain.model.BillingProduct
 import com.northfield.stullglaze.domain.model.EntitlementState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

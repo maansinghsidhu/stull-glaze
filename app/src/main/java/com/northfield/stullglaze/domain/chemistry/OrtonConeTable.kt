@@ -36,7 +36,7 @@ object OrtonConeTable {
         if (useFahrenheit) {
             "${celsiusToFahrenheit(celsius)}°F"
         } else {
-            "${celsius}°C"
+            "$celsius°C"
         }
 
     fun formatRampRate(
@@ -46,6 +46,6 @@ object OrtonConeTable {
         if (useFahrenheit) {
             "${(celsiusPerHour * 9.0 / 5.0).roundToInt()}°F/hr"
         } else {
-            "${celsiusPerHour}°C/hr"
+            "$celsiusPerHour°C/hr"
         }
 }

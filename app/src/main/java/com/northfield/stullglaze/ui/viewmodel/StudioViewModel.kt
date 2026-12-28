@@ -32,8 +32,6 @@ import com.northfield.stullglaze.domain.model.RecipeIngredient
 import com.northfield.stullglaze.domain.model.TestTilePhoto
 import com.northfield.stullglaze.domain.model.UmfResult
 import com.northfield.stullglaze.widget.StullGlazeWidget
-import java.io.File
-import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +39,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
+import java.util.UUID
 
 enum class StudioPane {
     FORMULA,

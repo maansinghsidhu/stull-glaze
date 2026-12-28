@@ -6,10 +6,10 @@ import com.northfield.stullglaze.domain.model.GlazeRecipe
 import com.northfield.stullglaze.domain.model.RawMaterial
 import com.northfield.stullglaze.domain.model.RecipeIngredient
 import com.northfield.stullglaze.domain.model.UmfResult
-import java.util.Locale
-import java.util.UUID
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.util.Locale
+import java.util.UUID
 
 object RecipeExchangeSerializer {
     const val MAX_IMPORT_BYTES = 512 * 1024

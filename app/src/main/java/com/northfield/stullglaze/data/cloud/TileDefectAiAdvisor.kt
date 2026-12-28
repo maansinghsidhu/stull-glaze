@@ -12,11 +12,11 @@ import com.northfield.stullglaze.domain.model.DefectDiagnosis
 import com.northfield.stullglaze.domain.model.GlazeRecipe
 import com.northfield.stullglaze.domain.model.StullZone
 import com.northfield.stullglaze.domain.model.UmfResult
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.util.Locale
 
 class TileDefectAiAdvisor(
     private val context: Context,

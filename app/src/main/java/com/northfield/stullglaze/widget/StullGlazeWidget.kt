@@ -32,9 +32,9 @@ import com.northfield.stullglaze.R
 import com.northfield.stullglaze.data.local.StullDatabase
 import com.northfield.stullglaze.domain.chemistry.DefaultCeramicLibrary
 import com.northfield.stullglaze.domain.chemistry.UmfCalculator
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.Locale
 
 class StullGlazeWidget : GlanceAppWidget() {
     override suspend fun provideGlance(
