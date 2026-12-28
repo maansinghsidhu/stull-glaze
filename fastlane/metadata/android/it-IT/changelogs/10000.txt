@@ -1,0 +1,5 @@
+Versione iniziale di StullGlaze (v1.0.0):
+• Convertitore carica-a-UMF offline e grafico Stull interattivo con frecce vettoriali
+• Database di ossidi ceramici modificabili con 21 materiali e supporto per materiali personalizzati
+• Logger di programmi di cottura a coni Orton multi-segmento e striscia piastrelle con Selettore Foto Android
+• Esportazioni CSV, JSON, testo semplice, widget schermata home e strumenti Studio Pro AI/PDF

@@ -1,0 +1,8 @@
+StullGlaze membawa kimia glasir keramik yang akurat, grafik Peta Kesatuan Stull interaktif, tabel oksida bahan baku yang dapat diedit, dan log pembakaran tungku cone Orton langsung ke studio pottery Anda—100% offline tanpa iklan dan tanpa paksaan login.
+
+FITUR UTAMA:
+• Mesin Batch-ke-UMF Langsung: Secara otomatis menormalisasi fluks RO + R2O dan menghitung rasio SiO2:Al2O3, keseimbangan fluks KNaO:RO, dan ekspansi termal (COE).
+• Peta Stull Interaktif: Periksa zona Matte, Satin, Gloss, dan risiko retak dengan panah vektor bahan.
+• Database Oksida yang Dapat Diedit: Sesuaikan feldspar lokal dan bahan kustom.
+• Log Tungku Cone Orton: Catat jadwal pembakaran multi-segmen dan bandingkan ubin uji dengan Pemilih Foto.
+• Studio Pro: Inspektur Cacat Gemini 2.5 Flash, Generator Campuran Garis 5 Langkah, dan sinkronisasi Cloud.

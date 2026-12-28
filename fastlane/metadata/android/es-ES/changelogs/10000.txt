@@ -1,0 +1,5 @@
+Versión inicial de StullGlaze (v1.0.0):
+• Conversor offline de lote a UMF y mapa interactivo de Stull con vectores de ingredientes
+• Base de datos de óxidos cerámicos de 21 materiales editable y soporte personalizado
+• Registrador de quemas de cono Orton multipaso y tira de azulejos con selector de fotos
+• Escalado de cubos en CSV, JSON y texto, widget y herramientas de IA/PDF de Studio Pro

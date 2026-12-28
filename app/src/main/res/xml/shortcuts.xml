@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_glaze"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_new_recipe">
+        <intent
+            android:action="com.northfield.stullglaze.ACTION_FORMULA"
+            android:targetPackage="com.northfield.stullglaze"
+            android:targetClass="com.northfield.stullglaze.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="kiln_log"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_kiln_log">
+        <intent
+            android:action="com.northfield.stullglaze.ACTION_KILN_LOG"
+            android:targetPackage="com.northfield.stullglaze"
+            android:targetClass="com.northfield.stullglaze.MainActivity" />
+    </shortcut>
+</shortcuts>

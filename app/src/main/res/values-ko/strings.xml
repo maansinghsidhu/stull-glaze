@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">세라믹 UMF &amp; 가마 폴리오</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">무료</string>
+    <string name="btn_upgrade_pro">프로 버전으로 업그레이드</string>
+    <string name="btn_settings">설정</string>
+    <string name="btn_glossary">화학 가이드</string>
+    <string name="btn_new_recipe">+ 신규</string>
+    <string name="btn_pin_widget">위젯 고정</string>
+    <string name="widget_cone_label">콘 %1$s</string>
+    <string name="widget_description">고정된 StullGlaze 배합, SiO2:Al2O3 비율, 목표 오르톤 콘을 표시합니다.</string>
+
+    <string name="tab_formula">배합</string>
+    <string name="tab_materials">원료</string>
+    <string name="tab_kiln_tiles">가마 및 타일</string>
+    <string name="tab_blend_export">블렌드 &amp; PDF</string>
+
+    <string name="stull_canvas_title">스털 유니티 맵</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (몰)</string>
+    <string name="stull_axis_sio2">SiO₂ (몰)</string>
+    <string name="stull_zone_matte">무광</string>
+    <string name="stull_zone_satin">새틴</string>
+    <string name="stull_zone_gloss">유광</string>
+    <string name="stull_zone_underfired">내화</string>
+    <string name="stull_zone_craze">크레이징 위험</string>
+    <string name="btn_toggle_vectors">벡터</string>
+    <string name="btn_reset_view">초기화</string>
+    <string name="btn_expand_map">확대</string>
+    <string name="stull_tap_readout">측정: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">열팽창 (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">강열감량 %</string>
+    <string name="metric_cost_kg">$/kg</string>
+
+    <string name="section_batch_target">스튜디오 배치 용량</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">배합 레시피</string>
+    <string name="btn_add_ingredient">+ 원료 추가</string>
+    <string name="btn_swap_material">교체</string>
+    <string name="btn_remove_material">제거</string>
+    <string name="label_additive">첨가제</string>
+    <string name="section_umf_breakdown">유니티 분자식 (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">높은 열팽창 (COE &gt; 7.2) — 스토어웨어에서 크레이징 발생 가능성 높음. 규석 또는 마그네시아를 추가하세요.</string>
+
+    <string name="section_materials_db">편집 가능한 원료 산화물</string>
+    <string name="hint_search_materials">장석, 프릿, 점토 검색…</string>
+    <string name="btn_new_custom_material">+ 사용자 정의 원료</string>
+    <string name="btn_edit_oxides">산화물 편집</string>
+    <string name="btn_use_in_glaze">유약에 추가</string>
+    <string name="label_custom_badge">사용자 정의</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">오르톤 콘 가마 소성 로그</string>
+    <string name="btn_log_kiln">+ 소성 기록</string>
+    <string name="label_cone_prefix">콘 %1$s</string>
+    <string name="section_test_tiles">테스트 타일 사진 스트립</string>
+    <string name="btn_pick_tile_photo">+ 테스트 타일 선택</string>
+    <string name="empty_test_tiles">추가된 테스트 타일이 없습니다. 안드로이드 포토 피커(권한 없음)를 사용하여 소성된 타일을 비교하세요.</string>
+    <string name="section_ai_inspector">Gemini 2.5 Flash 결함 분석기</string>
+    <string name="hint_defect_note">결함 입력 (크레이징, 핀홀, 크롤링)…</string>
+    <string name="btn_analyze_tile">테스트 타일 분석</string>
+    <string name="btn_analyzing_tile">화학 분석 중…</string>
+    <string name="label_pro_feature">스튜디오 프로</string>
+
+    <string name="section_free_exports">배치 &amp; 공유 내보내기 (무료)</string>
+    <string name="btn_share_text">배합 시트 공유</string>
+    <string name="btn_share_csv">CSV 내보내기</string>
+    <string name="btn_share_json">JSON 내보내기</string>
+    <string name="btn_import_recipe">레시피 가져오기</string>
+    <string name="section_line_blend">5단계 라인 블렌드 생성기</string>
+    <string name="label_blend_partner">블렌드 파트너 유약 B</string>
+    <string name="section_pdf_dossier">스튜디오 유약 dossier PDF</string>
+    <string name="btn_export_pdf">PDF 생성 &amp; 공유</string>
+
+    <string name="dialog_new_recipe_title">새 유약 레시피</string>
+    <string name="label_recipe_name">레시피 이름</string>
+    <string name="label_target_cone">오르톤 콘 (예: 6, 10)</string>
+    <string name="label_atmosphere">가마 분위기</string>
+    <string name="btn_create">생성</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_close">닫기</string>
+
+    <string name="sheet_edit_material_title">원료 산화물 편집</string>
+    <string name="label_material_name">원료 이름</string>
+    <string name="label_cost_per_kg">비용 ($/kg)</string>
+    <string name="label_loi_percent" formatted="false">강열감량 (LOI %)</string>
+
+    <string name="sheet_kiln_title">가마 소성 일정 기록</string>
+    <string name="label_schedule_name">소성 제목</string>
+    <string name="label_peak_temp">최고 온도 (°C)</string>
+    <string name="label_ramp_rate">최고 승온 속도 (°C/시간)</string>
+    <string name="label_hold_minutes">최고 유지 시간 (분)</string>
+    <string name="label_kiln_notes">가마 메모</string>
+
+    <string name="sheet_import_title">커뮤니티 유약 가져오기 (JSON / CSV)</string>
+    <string name="hint_paste_recipe">내보낸 StullGlaze JSON 또는 CSV 붙여넣기…</string>
+    <string name="btn_parse_import">레시피 가져오기</string>
+
+    <string name="paywall_title">StullGlaze 스튜디오 프로 잠금 해제</string>
+    <string name="paywall_subtitle">전문 도예가, 유약 실험실, 공동 가마를 위해 제작되었습니다.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 소성 테스트 타일 결함 및 SiO₂/Al₂O₃ 어드바이저</string>
+    <string name="paywall_feat_sync">구글 클라우드를 통한 다기기 유약 바인더 및 가마 동기화</string>
+    <string name="paywall_feat_pdf">전시회용 스튜디오 유약 서류 PDF 바인더 내보내기</string>
+    <string name="paywall_feat_blend">5단계 라인 블렌드 생성기 및 스털 궤도 플로터</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+    <string name="label_best_value">최고 가성비</string>
+
+    <string name="settings_title">스튜디오 설정 &amp; 클라우드 동기화</string>
+    <string name="setting_temp_unit">가마 온도를 화씨 (°F)로 표시</string>
+    <string name="setting_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="setting_debug_pro">디버그 / 프로 미리보기 (오프라인 QA)</string>
+    <string name="section_cloud_sync">구글 로그인 &amp; 클라우드 바인더</string>
+    <string name="btn_google_signin">Google로 로그인</string>
+    <string name="btn_google_signout">로그아웃</string>
+    <string name="btn_sync_now">지금 유약 바인더 동기화</string>
+    <string name="btn_privacy_policy">개인정보 처리방침</string>
+
+    <string name="glossary_title">알기 쉬운 유약 화학</string>
+    <string name="glossary_umf">유니티 분자식 (UMF): 모든 용제(RO + R₂O)를 1.00몰로 정규화하여 중량이 아닌 화학 조성으로 레시피를 비교할 수 있게 합니다.</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃ 비율: 5.2 미만은 무광, 5.2~7.4는 새틴, 7.4 초과는 적절히 용융되었을 때 내구성이 뛰어난 유광을 생성합니다.</string>
+    <string name="glossary_coe">열팽창 (COE): 약 ~7.2 ×10⁻⁶/°C를 초과하면 냉각 시 유약이 스토어웨어보다 더 많이 수축하여 크레이징이 발생할 위험이 있음을 나타냅니다.</string>
+    <string name="glossary_cone">오르톤 콘: 단순한 최고 온도계 판독값이 아니라 누적 열량(온도 + 유지 시간)을 측정합니다.</string>
+
+    <string name="shortcut_new_recipe">새 유약</string>
+    <string name="shortcut_kiln_log">가마 기록</string>
+    <string name="atmosphere_oxidation">산화</string>
+    <string name="atmosphere_reduction">환원</string>
+    <string name="atmosphere_neutral">중성</string>
+</resources>

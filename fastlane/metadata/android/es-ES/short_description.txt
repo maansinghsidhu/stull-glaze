@@ -1,0 +1,1 @@
+Calculadora UMF de esmaltes offline, gráfico Stull y registros de horno.

@@ -1,0 +1,15 @@
+StullGlaze brings accurate ceramic glaze chemistry, an interactive Stull Unity Molecular chart, editable raw material oxide tables, and Orton cone kiln firing logs straight to your pottery studio—100% offline with zero ads and zero forced sign-in.
+
+KEY FREE STUDIO TOOLS:
+• Live Batch-to-UMF Engine: Automatically normalizes RO + R2O fluxes to 1.00 and computes SiO2:Al2O3 ratio, KNaO:RO flux balance, Appen thermal expansion (COE), and loss on ignition (LOI).
+• Interactive Stull Map XY Canvas: Pinch, pan, and inspect Matte, Satin, Gloss, Refractory, and Crazing risk envelopes with live +5% ingredient vector arrows.
+• Editable Oxide Material Database: Adjust SiO2, Al2O3, CaO, MgO, K2O, Na2O, B2O3, and LOI for local feldspar and clay substitutes or add custom materials.
+• Studio Bucket Scaler & Free Exports: Scale recipes for 100g test cups, 5kg buckets, or 10kg studio batches, and share plain-text, CSV, or JSON recipes.
+• Orton Cone Kiln Logs & Photo Picker Strip: Log multi-segment ramp/hold kiln schedules and compare fired test tiles with zero storage permissions.
+• Home Screen Glance Widget: Keep your pinned studio glaze UMF and target cone on your home screen.
+
+STUDIO PRO UPGRADE:
+• Gemini 2.5 Flash Defect Inspector: Analyze fired test-tile photos or notes for crazing, pinholing, crawling, or shivering with targeted SiO2/Al2O3 adjustments.
+• 5-Step Line Blend Generator: Plot glaze-to-glaze blend trajectories across the Stull map.
+• Studio Glaze Dossier PDF: Generate print-ready ceramic lab binders.
+• Optional Google Sign-In & Cloud Firestore Sync across devices.

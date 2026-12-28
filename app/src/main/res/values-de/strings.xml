@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">Keramik UMF &amp; Brennofen-Foliant</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREI</string>
+    <string name="btn_upgrade_pro">Pro holen</string>
+    <string name="btn_settings">Einstellungen</string>
+    <string name="btn_glossary">Chemie-Leitfaden</string>
+    <string name="btn_new_recipe">+ Neu</string>
+    <string name="btn_pin_widget">Widget anheften</string>
+    <string name="widget_cone_label">Kegel %1$s</string>
+    <string name="widget_description">Zeigt Ihre angeheftete StullGlaze-Formel, das SiO2:Al2O3-Verhältnis und den Ziel-Orton-Kegel.</string>
+
+    <string name="tab_formula">Formel</string>
+    <string name="tab_materials">Rohstoffe</string>
+    <string name="tab_kiln_tiles">Ofen &amp; Kacheln</string>
+    <string name="tab_blend_export">Mischung &amp; PDF</string>
+
+    <string name="stull_canvas_title">Stull-Einheitsdiagramm</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (Mol)</string>
+    <string name="stull_axis_sio2">SiO₂ (Mol)</string>
+    <string name="stull_zone_matte">Matt</string>
+    <string name="stull_zone_satin">Seidenmatt</string>
+    <string name="stull_zone_gloss">Glänzend</string>
+    <string name="stull_zone_underfired">Feuerfest</string>
+    <string name="stull_zone_craze">Rissrisiko</string>
+    <string name="btn_toggle_vectors">Vektoren</string>
+    <string name="btn_reset_view">Zurücksetzen</string>
+    <string name="btn_expand_map">Erweitern</string>
+    <string name="stull_tap_readout">Prüfen: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">WAK (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">GLV %</string>
+    <string name="metric_cost_kg">€/kg</string>
+
+    <string name="section_batch_target">Studio-Chargengröße</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">Chargenformel</string>
+    <string name="btn_add_ingredient">+ Rohstoff hinzufügen</string>
+    <string name="btn_swap_material">Tauschen</string>
+    <string name="btn_remove_material">Entfernen</string>
+    <string name="label_additive">Zusatzstoff</string>
+    <string name="section_umf_breakdown">Einheits-Molekularformel (RO + R₂O = 1,00)</string>
+    <string name="warning_crazing">Hohe thermische Ausdehnung (WAK &gt; 7,2) — Haarrisse auf Steinzeug wahrscheinlich. Kieselsäure oder Magnesia hinzufügen.</string>
+
+    <string name="section_materials_db">Bearbeitbare Rohstoffoxide</string>
+    <string name="hint_search_materials">Feldspäte, Fritten, Tone suchen…</string>
+    <string name="btn_new_custom_material">+ Eigener Rohstoff</string>
+    <string name="btn_edit_oxides">Oxide bearbeiten</string>
+    <string name="btn_use_in_glaze">Zur Glasur hinzufügen</string>
+    <string name="label_custom_badge">Benutzerdefiniert</string>
+    <string name="label_material_meta" formatted="false">GLV %1$.1f%% · €%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">Orton-Kegel-Ofenprotokolle</string>
+    <string name="btn_log_kiln">+ Brand protokollieren</string>
+    <string name="label_cone_prefix">Kegel %1$s</string>
+    <string name="section_test_tiles">Testkachel-Fotostreifen</string>
+    <string name="btn_pick_tile_photo">+ Testkachel wählen</string>
+    <string name="empty_test_tiles">Noch keine Testkacheln angehängt. Nutzen Sie den Android-Foto-Picker (keine Berechtigungen) zum Vergleichen gebrannter Kacheln.</string>
+    <string name="section_ai_inspector">Gemini 2.5 Flash Fehlerinspektor</string>
+    <string name="hint_defect_note">Fehler beschreiben (Haarrisse, Nadelstiche, Krabbeln)…</string>
+    <string name="btn_analyze_tile">Testkachel analysieren</string>
+    <string name="btn_analyzing_tile">Analysiere Chemie…</string>
+    <string name="label_pro_feature">Studio Pro</string>
+
+    <string name="section_free_exports">Studio-Charge &amp; Share-Exporte (Frei)</string>
+    <string name="btn_share_text">Chargenblatt teilen</string>
+    <string name="btn_share_csv">CSV exportieren</string>
+    <string name="btn_share_json">JSON exportieren</string>
+    <string name="btn_import_recipe">Rezept importieren</string>
+    <string name="section_line_blend">5-Stufen-Linienmischungsgenerator</string>
+    <string name="label_blend_partner">Mischpartner Glasur B</string>
+    <string name="section_pdf_dossier">Studio-Glasurdossier-PDF</string>
+    <string name="btn_export_pdf">PDF erstellen &amp; teilen</string>
+
+    <string name="dialog_new_recipe_title">Neue Glasurformel</string>
+    <string name="label_recipe_name">Rezeptname</string>
+    <string name="label_target_cone">Orton-Kegel (z. B. 6, 10)</string>
+    <string name="label_atmosphere">Ofenatmosphäre</string>
+    <string name="btn_create">Erstellen</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_close">Schließen</string>
+
+    <string name="sheet_edit_material_title">Rohstoffoxide bearbeiten</string>
+    <string name="label_material_name">Rohstoffname</string>
+    <string name="label_cost_per_kg">Kosten (€/kg)</string>
+    <string name="label_loi_percent" formatted="false">Glühverlust (GLV %)</string>
+
+    <string name="sheet_kiln_title">Ofenbrandprotokoll aufnehmen</string>
+    <string name="label_schedule_name">Brandtitel</string>
+    <string name="label_peak_temp">Höchsttemp. (°C)</string>
+    <string name="label_ramp_rate">Anstieg (°C/std)</string>
+    <string name="label_hold_minutes">Haltezeit (Min.)</string>
+    <string name="label_kiln_notes">Ofennotizen</string>
+
+    <string name="sheet_import_title">Community-Glasur importieren (JSON / CSV)</string>
+    <string name="hint_paste_recipe">Exportiertes StullGlaze-JSON oder CSV einfügen…</string>
+    <string name="btn_parse_import">Formel importieren</string>
+
+    <string name="paywall_title">StullGlaze Studio Pro freischalten</string>
+    <string name="paywall_subtitle">Entwickelt für professionelle Keramiker, Glasurlabore und Gemeinschaftsöfen.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash Testkachel-Fehler- &amp; SiO₂/Al₂O₃-Berater</string>
+    <string name="paywall_feat_sync">Multigeräte-Glasurordner &amp; Ofensynchronisierung via Google Cloud</string>
+    <string name="paywall_feat_pdf">Ausstellungs-Studio-Glasurdossier-PDF-Ordnerexport</string>
+    <string name="paywall_feat_blend">5-Stufen-Linienmischungsgenerator &amp; Stull-Trajektorienplotter</string>
+    <string name="btn_restore_purchases">Käufe wiederherstellen</string>
+    <string name="label_best_value">Bestes Angebot</string>
+
+    <string name="settings_title">Studio-Einstellungen &amp; Cloud-Sync</string>
+    <string name="setting_temp_unit">Ofentemperaturen in Fahrenheit (°F) anzeigen</string>
+    <string name="setting_dynamic_color">Material You Dynamische Farben</string>
+    <string name="setting_debug_pro">Debug / Pro-Vorschau testen (Offline-QA)</string>
+    <string name="section_cloud_sync">Google-Anmeldung &amp; Cloud-Ordner</string>
+    <string name="btn_google_signin">Mit Google anmelden</string>
+    <string name="btn_google_signout">Abmelden</string>
+    <string name="btn_sync_now">Glasurordner jetzt synchronisieren</string>
+    <string name="btn_privacy_policy">Datenschutzrichtlinie</string>
+
+    <string name="glossary_title">Glasurchemie in einfachem Deutsch</string>
+    <string name="glossary_umf">Einheits-Molekularformel (UMF): Normalisiert alle Schmelzflussmittel (RO + R₂O) auf 1,00 Mol, sodass Sie Rezepte nach Chemie statt nach Rohgewicht vergleichen können.</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃-Verhältnis: Unter 5,2 ergibt matte Oberflächen, 5,2–7,4 seidenmatt und über 7,4 erzeugt bei korrekter Schmelzung langlebigen Glanz.</string>
+    <string name="glossary_coe">Thermische Ausdehnung (WAK): Werte über ~7,2 ×10⁻⁶/°C deuten darauf hin, dass die Glasur beim Abkühlen stärker schrumpft als Steinzeug, wodurch Haarrisslinien drohen.</string>
+    <string name="glossary_cone">Orton-Kegel: Messen die kumulative Wärmearbeit (Temperatur + Haltezeit) statt nur den Spitzenthermometerwert.</string>
+
+    <string name="shortcut_new_recipe">Neue Glasur</string>
+    <string name="shortcut_kiln_log">Ofen protokollieren</string>
+    <string name="atmosphere_oxidation">Oxidation</string>
+    <string name="atmosphere_reduction">Reduktion</string>
+    <string name="atmosphere_neutral">Neutral</string>
+</resources>

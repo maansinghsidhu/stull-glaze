@@ -1,0 +1,15 @@
+StullGlaze porta nel tuo studio di ceramica la chimica precisa degli smalti, un grafico molecolare unitario di Stull interattivo, tabelle di ossidi di materie prime modificabili e registri di cottura del forno a coni Orton, il tutto 100% offline, senza pubblicità e senza accessi obbligatori.
+
+PRINCIPALI STRUMENTI GRATUITI DELLO STUDIO:
+• Motore Carica-to-UMF in Tempo Reale: Normalizza automaticamente i flussi RO + R2O a 1,00 e calcola il rapporto SiO2:Al2O3, il bilancio dei flussi KNaO:RO, l'espansione termica di Appen (COE) e la perdita di calcinazione (PDC).
+• Canvas XY Mappa Stull Interattiva: Sposta, zooma e ispeziona zone opache, satinate, lucide, refrattarie e a rischio cattillatura con frecce vettoriali ingredienti +5% in tempo reale.
+• Database Ossidi Modificabili: Regola SiO2, Al2O3, CaO, MgO, K2O, Na2O, B2O3 e PDC per feldspati locali e sostituti dell'argilla o aggiungi materiali personalizzati.
+• Scaler Carica Studio & Esportazioni Gratis: Scala ricette per tazze test da 100g, secchi da 5kg o cariche da 10kg e condividi ricette in testo semplice, CSV o JSON.
+• Registri Forno Coni Orton & Striscia Foto: Registra programmi di cottura a rampa/mantenimento multipli e confronta piastrelle di test cotte con zero permessi di archiviazione.
+• Widget Schermata Home: Mantieni la tua UMF di smalto fissata e il cono target sulla schermata iniziale.
+
+AGGIORNAMENTO STUDIO PRO:
+• Ispettore Difetti Gemini 2.5 Flash: Analizza foto di piastrelle di test cotte o note per cattillatura, vaiolatura, sfogliatura con regolazioni mirate di SiO2/Al2O3.
+• Generatore Miscela Lineare a 5 Passi: Traccia traiettorie di miscela smalto-smalto sulla mappa Stull.
+• PDF Dossier Smalto Studio: Genera raccoglitori di laboratorio di ceramica pronti per la stampa.
+• Accesso Google opzionale e sincronizzazione Cloud Firestore tra dispositivi.

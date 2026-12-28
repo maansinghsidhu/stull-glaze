@@ -1,0 +1,15 @@
+StullGlaze apporte la précision de la chimie des émaux céramiques, une carte interactive des unités moléculaires de Stull, des tables d’oxydes modifiables et des journaux de cuisson de cônes Orton directement dans votre atelier de poterie — 100% hors-ligne, sans publicité et sans connexion obligatoire.
+
+OUTILS D’ATELIER GRATUITS ESSENTIELS :
+• Moteur de lot vers UMF en direct : Normalise automatiquement les fondants RO + R2O à 1,00 et calcule le rapport SiO2:Al2O3, l’équilibre KNaO:RO, l’expansion thermique (COE) et la perte au feu (P.F.).
+• Canevas interactif de la carte de Stull : Pincez, déplacez et inspectez les zones mate, satinée, brillante, réfractaire et de risque de tressaillage avec des flèches vectorielles d’ingrédients de +5%.
+• Base de données de matériaux modifiable : Ajustez SiO2, Al2O3, CaO, MgO, K2O, Na2O, B2O3 et P.F. pour les feldspaths locaux et substituts d’argile, ou ajoutez des matériaux personnalisés.
+• Redimensionneur de seaux d’atelier & exports : Mettez à l’échelle pour des tasses de test de 100g, des seaux de 5kg ou des lots de 10kg, et partagez en texte brut, CSV ou JSON.
+• Journaux de four Orton & bande de photos : Enregistrez des programmes de cuisson à rampes multiples et comparez des tuiles de test sans aucune autorisation de stockage.
+• Widget d’écran d’accueil : Gardez votre formule d’émail et votre cône cible épinglés sur votre écran d’accueil.
+
+MISE À NIVEAU STUDIO PRO :
+• Inspecteur de défauts Gemini 2.5 Flash : Analysez des photos ou notes de tuiles de test pour détecter le tressaillage, les piqûres ou les coulures avec des ajustements ciblés de SiO2/Al2O3.
+• Générateur de mélange linéaire en 5 étapes : Tracez des trajectoires de mélange d’émaux sur la carte de Stull.
+• PDF du dossier d’émail d’atelier : Générez des cahiers de laboratoire prêts à imprimer.
+• Connexion Google optionnelle et synchronisation cloud via Firestore.

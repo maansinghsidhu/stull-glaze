@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">صياغة UMF للسراميك ومجلد الفرن</string>
+    <string name="badge_pro">احترافي</string>
+    <string name="badge_free">مجاني</string>
+    <string name="btn_upgrade_pro">الانتقال للاحترافي</string>
+    <string name="btn_settings">الإعدادات</string>
+    <string name="btn_glossary">دليل الكيمياء</string>
+    <string name="btn_new_recipe">+ جديد</string>
+    <string name="btn_pin_widget">تثبيت الأداة</string>
+    <string name="widget_cone_label">ال مخروط %1$s</string>
+    <string name="widget_description">يعرض وصفة StullGlaze المثبتة، نسبة SiO₂:Al₂O₃، ومخروط أورتن المستهدف.</string>
+
+    <string name="tab_formula">الصيغة</string>
+    <string name="tab_materials">المواد</string>
+    <string name="tab_kiln_tiles">الفرن والبلاط</string>
+    <string name="tab_blend_export">المزج وPDF</string>
+
+    <string name="stull_canvas_title">خريطة وحدات ستول</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (مولات)</string>
+    <string name="stull_axis_sio2">SiO₂ (مولات)</string>
+    <string name="stull_zone_matte">مطفي</string>
+    <string name="stull_zone_satin">ساتان</string>
+    <string name="stull_zone_gloss">لامع</string>
+    <string name="stull_zone_underfired">مقاوم للحرارة</string>
+    <string name="stull_zone_craze">خطر التصدع</string>
+    <string name="btn_toggle_vectors">المتجهات</string>
+    <string name="btn_reset_view">إعادة تعيين</string>
+    <string name="btn_expand_map">توسيع</string>
+    <string name="stull_tap_readout">فحص: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">COE (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">نسبة LOI %</string>
+    <string name="metric_cost_kg">$/كجم</string>
+
+    <string name="section_batch_target">حجم دلو الاستوديو</string>
+    <string name="batch_100g">100 جم</string>
+    <string name="batch_5kg">5 كجم</string>
+    <string name="batch_10kg">10 كجم</string>
+    <string name="section_recipe_ingredients">صيغة الدفعة</string>
+    <string name="btn_add_ingredient">+ إضافة مادة</string>
+    <string name="btn_swap_material">تبديل</string>
+    <string name="btn_remove_material">إزالة</string>
+    <string name="label_additive">مادة مضافة</string>
+    <string name="section_umf_breakdown">صيغة الجزيئات الوحدوية (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">تمدد حراري مرتفع (COE &gt; 7.2) — احتمالية حدوث تصدع على الخزف الحجري. أضف السيليكا أو المغنيسيوم.</string>
+
+    <string name="section_materials_db">أكاسيد المواد الخام القابلة للتعديل</string>
+    <string name="hint_search_materials">بحث عن الفلدسبار، الفريت، الطين…</string>
+    <string name="btn_new_custom_material">+ مادة مخصصة</string>
+    <string name="btn_edit_oxides">تعديل الأكاسيد</string>
+    <string name="btn_use_in_glaze">إضافة إلى الطلاء</string>
+    <string name="label_custom_badge">مخصص</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/كجم</string>
+
+    <string name="section_kiln_schedules">سجلات أفران مخروط أورتن</string>
+    <string name="btn_log_kiln">+ تسجيل الحرق</string>
+    <string name="label_cone_prefix">المخروط %1$s</string>
+    <string name="section_test_tiles">شريط صور بلاط الاختبار</string>
+    <string name="btn_pick_tile_photo">+ اختيار بلاطة اختبار</string>
+    <string name="empty_test_tiles">لم يتم إرفاق بلاط اختبار بعد. استخدم منتقي صور أندرويد (بدون أذونات) لمقارنة البلاط المحروق.</string>
+    <string name="section_ai_inspector">مفتش عيوب جيميني 2.5 فلاش</string>
+    <string name="hint_defect_note">صف العيب (تصدع، ثقوب دبيسية، زحف)…</string>
+    <string name="btn_analyze_tile">تحليل بلاطة الاختبار</string>
+    <string name="btn_analyzing_tile">جاري تحليل الكيمياء…</string>
+    <string name="label_pro_feature">الاستوديو الاحترافي</string>
+
+    <string name="section_free_exports">صادرات الدفعات والمشاركة (مجاني)</string>
+    <string name="btn_share_text">مشاركة ورقة الدفعة</string>
+    <string name="btn_share_csv">تصدير CSV</string>
+    <string name="btn_share_json">تصدير JSON</string>
+    <string name="btn_import_recipe">استيراد وصفة</string>
+    <string name="section_line_blend">مولد مزيج الخطوط من 5 خطوات</string>
+    <string name="label_blend_partner">شريك المزج طلاء B</string>
+    <string name="section_pdf_dossier">ملف توثيق طلاء الاستوديو PDF</string>
+    <string name="btn_export_pdf">إنشاء ومشاركة PDF</string>
+
+    <string name="dialog_new_recipe_title">صيغة طلاء جديدة</string>
+    <string name="label_recipe_name">اسم الوصفة</string>
+    <string name="label_target_cone">مخروط أورتن (مثل 6، 10)</string>
+    <string name="label_atmosphere">جو الفرن</string>
+    <string name="btn_create">إنشاء</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_close">إغلاق</string>
+
+    <string name="sheet_edit_material_title">تعديل أكاسيد المواد</string>
+    <string name="label_material_name">اسم المادة</string>
+    <string name="label_cost_per_kg">التكلفة ($/كجم)</string>
+    <string name="label_loi_percent" formatted="false">الفقد عند الإشعال (LOI %)</string>
+
+    <string name="sheet_kiln_title">تسجيل جدول حرق الفرن</string>
+    <string name="label_schedule_name">عنوان الحرق</string>
+    <string name="label_peak_temp">درجة الحرارة القصوى (°C)</string>
+    <string name="label_ramp_rate">معدل التسخين الأقصى (°C/ساعة)</string>
+    <string name="label_hold_minutes">وقت الثبات الأقصى (دقيقة)</string>
+    <string name="label_kiln_notes">ملاحظات الفرن</string>
+
+    <string name="sheet_import_title">استيراد طلاء مجتمعي (JSON / CSV)</string>
+    <string name="hint_paste_recipe">الصق ملف JSON أو CSV لـ StullGlaze المصدر…</string>
+    <string name="btn_parse_import">استيراد الصيغة</string>
+
+    <string name="paywall_title">فتح ميزات StullGlaze Studio Pro</string>
+    <string name="paywall_subtitle">مصمم لخزافي الإنتاج، مختبرات الطلاء، والأفران المجتمعية.</string>
+    <string name="paywall_feat_ai">مستشار عيوب بلاط الاختبار والسيليكا/الألومينا بواسطة Gemini 2.5 Flash</string>
+    <string name="paywall_feat_sync">مزامنة مجلد الطلاء والفرن عبر أجهزة متعددة باستخدام Google Cloud</string>
+    <string name="paywall_feat_pdf">تصدير مجلد ملفات توثيق الطلاء لمعرض الاستوديو PDF</string>
+    <string name="paywall_feat_blend">مولد مزيج خطي من 5 خطوات ومخطط مسار ستول</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+    <string name="label_best_value">أفضل قيمة</string>
+
+    <string name="settings_title">إعدادات الاستوديو ومزامنة السحاب</string>
+    <string name="setting_temp_unit">عرض درجات حرارة الفرن بالفهرنهايت (°F)</string>
+    <string name="setting_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="setting_debug_pro">تصحيح / اختبار معاينة Pro (فحص بدون اتصال)</string>
+    <string name="section_cloud_sync">تسجيل الدخول بقوقل والمجلد السحابي</string>
+    <string name="btn_google_signin">تسجيل الدخول بواسطة Google</string>
+    <string name="btn_google_signout">تسجيل الخروج</string>
+    <string name="btn_sync_now">مزامنة مجلد الطلاء الآن</string>
+    <string name="btn_privacy_policy">سياسة الخصوصية</string>
+
+    <string name="glossary_title">كيمياء الطلاء بلغة بسيطة</string>
+    <string name="glossary_umf">صيغة الجزيئات الوحدوية (UMF): تطبيع جميع التدفقات المنصهرة (RO + R₂O) إلى 1.00 مول لتمكين مقارنة الوصفات حسب الكيمياء بدلاً من الأوزان الخام.</string>
+    <string name="glossary_sial">نسبة SiO₂ : Al₂O₃: أقل من 5.2 ينتج أسطحاً مطفية، و5.2–7.4 تنتج ساتان، وأعلى من 7.4 تنتج لمعاناً متيناً عند صهرها بشكل صحيح.</string>
+    <string name="glossary_coe">التمدد الحراري (COE): القيم فوق ~7.2 ×10⁻⁶/°C تشير إلى أن الطلاء ينكمش أكثر من الخزف الحجري عند التبريد، مما يعرضه لخطر خطوط التصدع.</string>
+    <string name="glossary_cone">مخاريط أورتن: تقيس العمل الحراري التراكمي (درجة الحرارة + وقت الثبات)، وليس فقط قراءة مقياس الحرارة الأقصى.</string>
+
+    <string name="shortcut_new_recipe">طلاء جديد</string>
+    <string name="shortcut_kiln_log">تسجيل الفرن</string>
+    <string name="atmosphere_oxidation">أكسدة</string>
+    <string name="atmosphere_reduction">اختزال</string>
+    <string name="atmosphere_neutral">محايد</string>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StullGlaze</string>
+    <string name="studio_subtitle">陶瓷 UMF 与窑炉手记</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">免费</string>
+    <string name="btn_upgrade_pro">升级至专业版</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_glossary">化学指南</string>
+    <string name="btn_new_recipe">+ 新建</string>
+    <string name="btn_pin_widget">固定小组件</string>
+    <string name="widget_cone_label">测温锥 %1$s</string>
+    <string name="widget_description">显示您固定置顶的 StullGlaze 配方、SiO2:Al2O3 比例以及目标奥顿测温锥。</string>
+
+    <string name="tab_formula">配方</string>
+    <string name="tab_materials">原料</string>
+    <string name="tab_kiln_tiles">窑炉与试片</string>
+    <string name="tab_blend_export">混合与 PDF</string>
+
+    <string name="stull_canvas_title">史托尔统一映射图</string>
+    <string name="stull_axis_al2o3">Al₂O₃ (摩尔)</string>
+    <string name="stull_axis_sio2">SiO₂ (摩尔)</string>
+    <string name="stull_zone_matte">哑光</string>
+    <string name="stull_zone_satin">缎光</string>
+    <string name="stull_zone_gloss">亮光</string>
+    <string name="stull_zone_underfired">生烧/耐火</string>
+    <string name="stull_zone_craze">裂釉风险</string>
+    <string name="btn_toggle_vectors">向量</string>
+    <string name="btn_reset_view">重置</string>
+    <string name="btn_expand_map">展开</string>
+    <string name="stull_tap_readout">检查: SiO₂ %1$.2f · Al₂O₃ %2$.2f</string>
+
+    <string name="metric_sio2">SiO₂</string>
+    <string name="metric_al2o3">Al₂O₃</string>
+    <string name="metric_si_al">Si:Al</string>
+    <string name="metric_coe">热膨胀 (×10⁻⁶)</string>
+    <string name="metric_knao_ro">KNaO : RO</string>
+    <string name="metric_loi" formatted="false">烧失量 %</string>
+    <string name="metric_cost_kg">$/kg</string>
+
+    <string name="section_batch_target">工作室拌料总量</string>
+    <string name="batch_100g">100 g</string>
+    <string name="batch_5kg">5 kg</string>
+    <string name="batch_10kg">10 kg</string>
+    <string name="section_recipe_ingredients">配方原料组成</string>
+    <string name="btn_add_ingredient">+ 添加原料</string>
+    <string name="btn_swap_material">替换</string>
+    <string name="btn_remove_material">移除</string>
+    <string name="label_additive">添加剂</string>
+    <string name="section_umf_breakdown">统一分子式 (RO + R₂O = 1.00)</string>
+    <string name="warning_crazing">热膨胀系数较高 (COE &gt; 7.2) — 在炻器上极易产生裂纹(开片)。建议添加石英或滑石。</string>
+
+    <string name="section_materials_db">可编辑原生原料氧化物库</string>
+    <string name="hint_search_materials">搜索长石、熔块、黏土…</string>
+    <string name="btn_new_custom_material">+ 自定义原料</string>
+    <string name="btn_edit_oxides">编辑氧化物</string>
+    <string name="btn_use_in_glaze">加入釉料</string>
+    <string name="label_custom_badge">自定义</string>
+    <string name="label_material_meta" formatted="false">LOI %1$.1f%% · $%2$.2f/kg</string>
+
+    <string name="section_kiln_schedules">奥顿测温锥烧成日志</string>
+    <string name="btn_log_kiln">+ 记录烧成</string>
+    <string name="label_cone_prefix">测温锥 %1$s</string>
+    <string name="section_test_tiles">试片照片对比条</string>
+    <string name="btn_pick_tile_photo">+ 选择测试试片</string>
+    <string name="empty_test_tiles">尚无关联的测试试片。使用安卓照片选择器（零权限）轻松对比烧成试片。</string>
+    <string name="section_ai_inspector">Gemini 2.5 Flash 缺陷检测仪</string>
+    <string name="hint_defect_note">描述釉面缺陷 (开片、针孔、爬釉)…</string>
+    <string name="btn_analyze_tile">分析测试试片</string>
+    <string name="btn_analyzing_tile">正在分析化学特性…</string>
+    <string name="label_pro_feature">工作室专业版</string>
+
+    <string name="section_free_exports">工作室拌料与分享导出 (免费)</string>
+    <string name="btn_share_text">分享配方单</string>
+    <string name="btn_share_csv">导出 CSV</string>
+    <string name="btn_share_json">导出 JSON</string>
+    <string name="btn_import_recipe">导入配方</string>
+    <string name="section_line_blend">5步线性混合生成器</string>
+    <string name="label_blend_partner">混合基准釉 B</string>
+    <string name="section_pdf_dossier">工作室釉料档案 PDF</string>
+    <string name="btn_export_pdf">生成并分享 PDF</string>
+
+    <string name="dialog_new_recipe_title">新建釉料配方</string>
+    <string name="label_recipe_name">配方名称</string>
+    <string name="label_target_cone">奥顿测温锥 (如 6, 10)</string>
+    <string name="label_atmosphere">窑内气氛</string>
+    <string name="btn_create">创建</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_close">关闭</string>
+
+    <string name="sheet_edit_material_title">编辑原料氧化物</string>
+    <string name="label_material_name">原料名称</string>
+    <string name="label_cost_per_kg">成本 ($/kg)</string>
+    <string name="label_loi_percent" formatted="false">烧失量 (LOI %)</string>
+
+    <string name="sheet_kiln_title">记录窑炉烧成曲线</string>
+    <string name="label_schedule_name">烧成名称</string>
+    <string name="label_peak_temp">最高温度 (°C)</string>
+    <string name="label_ramp_rate">最高升温速率 (°C/小时)</string>
+    <string name="label_hold_minutes">最高保温时间 (分钟)</string>
+    <string name="label_kiln_notes">窑炉备注</string>
+
+    <string name="sheet_import_title">导入社区釉料 (JSON / CSV)</string>
+    <string name="hint_paste_recipe">粘贴导出的 StullGlaze JSON 或 CSV…</string>
+    <string name="btn_parse_import">导入配方</string>
+
+    <string name="paywall_title">解锁 StullGlaze 工作室专业版</string>
+    <string name="paywall_subtitle">专为职业陶瓷艺术家、釉料实验室及公共窑烧工作室打造。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 烧成试片缺陷与 SiO₂/Al₂O₃ 智能调节建议</string>
+    <string name="paywall_feat_sync">通过谷歌云实现多设备釉料数据库与窑炉日志同步</string>
+    <string name="paywall_feat_pdf">导出展会级工作室釉料档案 PDF 文件夹</string>
+    <string name="paywall_feat_blend">5步线性混合生成器及史托尔轨迹标绘</string>
+    <string name="btn_restore_purchases">恢复购买</string>
+    <string name="label_best_value">超值推荐</string>
+
+    <string name="settings_title">工作室设置与云端同步</string>
+    <string name="setting_temp_unit">窑温以华氏度 (°F) 显示</string>
+    <string name="setting_dynamic_color">Material You 动态取色</string>
+    <string name="setting_debug_pro">调试 / 专业版预览 (离线 QA)</string>
+    <string name="section_cloud_sync">谷歌登录与云端档案库</string>
+    <string name="btn_google_signin">通过 Google 账号登录</string>
+    <string name="btn_google_signout">退出登录</string>
+    <string name="btn_sync_now">立即同步釉料档案库</string>
+    <string name="btn_privacy_policy">隐私政策</string>
+
+    <string name="glossary_title">通俗易懂的釉料化学指南</string>
+    <string name="glossary_umf">统一分子式 (UMF): 将所有助熔剂 (RO + R₂O) 标准化为 1.00 摩尔，让您能够通过化学分子构成而非单纯生料重量来对比配方。</string>
+    <string name="glossary_sial">SiO₂ : Al₂O₃ 比例: 低于 5.2 呈现哑光，5.2–7.4 呈现缎光，高于 7.4 且熔融完全时产生耐磨亮光。</string>
+    <string name="glossary_coe">热膨胀系数 (COE): 超过约 ~7.2 ×10⁻⁶/°C 表明该釉在冷却时的收缩率大于坯体，极具开片裂纹风险。</string>
+    <string name="glossary_cone">奥顿测温锥: 测量的是累积热功（温度 + 保温时间），而不仅仅是温度计的瞬时读数。</string>
+
+    <string name="shortcut_new_recipe">新建釉料</string>
+    <string name="shortcut_kiln_log">窑炉记录</string>
+    <string name="atmosphere_oxidation">氧化气氛</string>
+    <string name="atmosphere_reduction">还原气氛</string>
+    <string name="atmosphere_neutral">中性气氛</string>
+</resources>
