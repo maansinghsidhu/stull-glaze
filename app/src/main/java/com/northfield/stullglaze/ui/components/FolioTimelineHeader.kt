@@ -35,6 +35,16 @@ import com.northfield.stullglaze.domain.model.UmfResult
 import com.northfield.stullglaze.ui.viewmodel.StudioPane
 import java.util.Locale
 
+data class FolioHeaderActions(
+    val onSelectRecipe: (String) -> Unit,
+    val onNewRecipeClick: () -> Unit,
+    val onPinWidgetClick: () -> Unit,
+    val onSelectPane: (StudioPane) -> Unit,
+    val onOpenPaywall: () -> Unit,
+    val onOpenGlossary: () -> Unit,
+    val onOpenSettings: () -> Unit,
+)
+
 @Composable
 fun FolioTimelineHeader(
     recipes: List<GlazeRecipe>,
@@ -42,13 +52,7 @@ fun FolioTimelineHeader(
     umf: UmfResult,
     isPro: Boolean,
     selectedPane: StudioPane,
-    onSelectRecipe: (String) -> Unit,
-    onNewRecipeClick: () -> Unit,
-    onPinWidgetClick: () -> Unit,
-    onSelectPane: (StudioPane) -> Unit,
-    onOpenPaywall: () -> Unit,
-    onOpenGlossary: () -> Unit,
-    onOpenSettings: () -> Unit,
+    actions: FolioHeaderActions,
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -62,193 +66,207 @@ fun FolioTimelineHeader(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text =
-                            String.format(
-                                Locale.US,
-                                "SiO₂ %.2f · Al₂O₃ %.2f · Si:Al %.1f",
-                                umf.siO2,
-                                umf.al2O3,
-                                umf.siAlRatio,
-                            ),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+            HeaderTopRow(umf = umf, isPro = isPro, actions = actions)
+            RecipeSelectorStrip(recipes = recipes, activeRecipe = activeRecipe, actions = actions)
+            StudioPaneStrip(selectedPane = selectedPane, zone = umf.zone, onSelectPane = actions.onSelectPane)
+        }
+    }
+}
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Surface(
-                        onClick = onOpenPaywall,
-                        shape = RoundedCornerShape(10.dp),
-                        color =
-                            if (isPro) {
-                                MaterialTheme.colorScheme.tertiaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.secondaryContainer
-                            },
-                        modifier =
-                            Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_tier_badge"),
-                    ) {
-                        Text(
-                            text =
-                                if (isPro) {
-                                    stringResource(R.string.badge_pro)
-                                } else {
-                                    stringResource(R.string.btn_upgrade_pro)
-                                },
-                            style = MaterialTheme.typography.labelLarge,
-                            color =
-                                if (isPro) {
-                                    MaterialTheme.colorScheme.onTertiaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSecondaryContainer
-                                },
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
-                        )
-                    }
+@Composable
+private fun HeaderTopRow(
+    umf: UmfResult,
+    isPro: Boolean,
+    actions: FolioHeaderActions,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text =
+                    String.format(
+                        Locale.US,
+                        "SiO₂ %.2f · Al₂O₃ %.2f · Si:Al %.1f",
+                        umf.siO2,
+                        umf.al2O3,
+                        umf.siAlRatio,
+                    ),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
 
-                    IconButton(
-                        onClick = onPinWidgetClick,
-                        modifier = Modifier.testTag("btn_pin_widget"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.PushPin,
-                            contentDescription = stringResource(R.string.btn_pin_widget),
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenGlossary,
-                        modifier = Modifier.testTag("btn_glossary"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.HelpOutline,
-                            contentDescription = stringResource(R.string.btn_glossary),
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.testTag("btn_settings"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Settings,
-                            contentDescription = stringResource(R.string.btn_settings),
-                        )
-                    }
-                }
-            }
-
-            // Glaze Folio Recipe Chips + Zone Indicator
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                FilterChip(
-                    selected = false,
-                    onClick = onNewRecipeClick,
-                    modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_new_recipe"),
-                    label = {
-                        Text(
-                            text = stringResource(R.string.btn_new_recipe),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Surface(
+                onClick = actions.onOpenPaywall,
+                shape = RoundedCornerShape(10.dp),
+                color =
+                    if (isPro) {
+                        MaterialTheme.colorScheme.tertiaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.secondaryContainer
                     },
-                )
-                recipes.forEach { recipe ->
-                    FilterChip(
-                        selected = recipe.id == activeRecipe.id,
-                        onClick = { onSelectRecipe(recipe.id) },
-                        modifier =
-                            Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("chip_recipe_${recipe.id}"),
-                        label = {
-                            Text(
-                                text = "${recipe.name} · C${recipe.targetCone}",
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_tier_badge"),
+            ) {
+                Text(
+                    text =
+                        if (isPro) {
+                            stringResource(R.string.badge_pro)
+                        } else {
+                            stringResource(R.string.btn_upgrade_pro)
                         },
-                    )
-                }
+                    style = MaterialTheme.typography.labelLarge,
+                    color =
+                        if (isPro) {
+                            MaterialTheme.colorScheme.onTertiaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        },
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+                )
             }
 
-            // Studio Section Navigation Strip
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
+            IconButton(
+                onClick = actions.onPinWidgetClick,
+                modifier = Modifier.testTag("btn_pin_widget"),
             ) {
-                val tabs =
-                    listOf(
-                        Triple(StudioPane.FORMULA, R.string.tab_formula, "tab_formula"),
-                        Triple(StudioPane.MATERIALS, R.string.tab_materials, "tab_materials"),
-                        Triple(StudioPane.KILN_TILES, R.string.tab_kiln_tiles, "tab_kiln"),
-                        Triple(StudioPane.BLEND_EXPORT, R.string.tab_blend_export, "tab_blend"),
-                    )
-                tabs.forEach { (pane, labelRes, tag) ->
-                    val selected = selectedPane == pane
-                    Surface(
-                        onClick = { onSelectPane(pane) },
-                        shape = RoundedCornerShape(10.dp),
-                        color =
-                            if (selected) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerHigh
-                            },
-                        modifier =
-                            Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag(tag),
-                    ) {
-                        Text(
-                            text = stringResource(labelRes),
-                            style = MaterialTheme.typography.labelLarge,
-                            color =
-                                if (selected) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
-                        )
-                    }
-                }
-                ZonePill(zone = umf.zone)
+                Icon(
+                    imageVector = Icons.Outlined.PushPin,
+                    contentDescription = stringResource(R.string.btn_pin_widget),
+                )
+            }
+
+            IconButton(
+                onClick = actions.onOpenGlossary,
+                modifier = Modifier.testTag("btn_glossary"),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.HelpOutline,
+                    contentDescription = stringResource(R.string.btn_glossary),
+                )
+            }
+
+            IconButton(
+                onClick = actions.onOpenSettings,
+                modifier = Modifier.testTag("btn_settings"),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Settings,
+                    contentDescription = stringResource(R.string.btn_settings),
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun RecipeSelectorStrip(
+    recipes: List<GlazeRecipe>,
+    activeRecipe: GlazeRecipe,
+    actions: FolioHeaderActions,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FilterChip(
+            selected = false,
+            onClick = actions.onNewRecipeClick,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_new_recipe"),
+            label = {
+                Text(
+                    text = stringResource(R.string.btn_new_recipe),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            },
+        )
+        recipes.forEach { recipe ->
+            FilterChip(
+                selected = recipe.id == activeRecipe.id,
+                onClick = { actions.onSelectRecipe(recipe.id) },
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("chip_recipe_${recipe.id}"),
+                label = {
+                    Text(
+                        text = "${recipe.name} · C${recipe.targetCone}",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun StudioPaneStrip(
+    selectedPane: StudioPane,
+    zone: StullZone,
+    onSelectPane: (StudioPane) -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val tabs =
+            listOf(
+                Triple(StudioPane.FORMULA, R.string.tab_formula, "tab_formula"),
+                Triple(StudioPane.MATERIALS, R.string.tab_materials, "tab_materials"),
+                Triple(StudioPane.KILN_TILES, R.string.tab_kiln_tiles, "tab_kiln"),
+                Triple(StudioPane.BLEND_EXPORT, R.string.tab_blend_export, "tab_blend"),
+            )
+        tabs.forEach { (pane, labelRes, tag) ->
+            val selected = selectedPane == pane
+            Surface(
+                onClick = { onSelectPane(pane) },
+                shape = RoundedCornerShape(10.dp),
+                color =
+                    if (selected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerHigh
+                    },
+                modifier = Modifier.heightIn(min = 48.dp).testTag(tag),
+            ) {
+                Text(
+                    text = stringResource(labelRes),
+                    style = MaterialTheme.typography.labelLarge,
+                    color =
+                        if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                )
+            }
+        }
+        ZonePill(zone = zone)
     }
 }
 

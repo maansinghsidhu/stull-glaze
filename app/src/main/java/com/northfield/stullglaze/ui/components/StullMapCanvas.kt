@@ -57,9 +57,25 @@ import com.northfield.stullglaze.ui.theme.StullGlossColor
 import com.northfield.stullglaze.ui.theme.StullMatteColor
 import com.northfield.stullglaze.ui.theme.StullSatinColor
 import com.northfield.stullglaze.ui.theme.StullUnderfiredColor
+import java.util.Locale
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
+
+private data class StullPalette(
+    val gridColor: Color,
+    val labelColor: Color,
+    val primaryColor: Color,
+    val secondaryColor: Color,
+    val crazeColor: Color,
+)
+
+private data class StullZoneLabels(
+    val matte: String,
+    val satin: String,
+    val gloss: String,
+    val underfired: String,
+)
 
 @Composable
 fun StullMapCanvas(
@@ -79,92 +95,41 @@ fun StullMapCanvas(
     var panY by remember { mutableFloatStateOf(0f) }
     var inspectedPoint by remember { mutableStateOf<Pair<Double, Double>?>(null) }
 
-    val surfaceColor = MaterialTheme.colorScheme.surfaceContainerLow
-    val gridColor = MaterialTheme.colorScheme.outlineVariant
-    val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val secondaryColor = MaterialTheme.colorScheme.secondary
-    val crazeColor = if (isDark) StullCrazeDark else StullCrazeLight
-
-    val matteText = stringResource(R.string.stull_zone_matte)
-    val satinText = stringResource(R.string.stull_zone_satin)
-    val glossText = stringResource(R.string.stull_zone_gloss)
-    val underfiredText = stringResource(R.string.stull_zone_underfired)
-    val axisAlText = stringResource(R.string.stull_axis_al2o3)
-    val axisSiText = stringResource(R.string.stull_axis_sio2)
+    val palette =
+        StullPalette(
+            gridColor = MaterialTheme.colorScheme.outlineVariant,
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            primaryColor = MaterialTheme.colorScheme.primary,
+            secondaryColor = MaterialTheme.colorScheme.secondary,
+            crazeColor = if (isDark) StullCrazeDark else StullCrazeLight,
+        )
+    val zoneLabels =
+        StullZoneLabels(
+            matte = stringResource(R.string.stull_zone_matte),
+            satin = stringResource(R.string.stull_zone_satin),
+            gloss = stringResource(R.string.stull_zone_gloss),
+            underfired = stringResource(R.string.stull_zone_underfired),
+        )
 
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        color = surfaceColor,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.stull_canvas_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    val inspect = inspectedPoint
-                    if (inspect != null) {
-                        Text(
-                            text =
-                                stringResource(
-                                    R.string.stull_tap_readout,
-                                    inspect.second,
-                                    inspect.first,
-                                ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = primaryColor,
-                        )
-                    } else {
-                        Text(
-                            text = "$axisAlText vs $axisSiText",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = labelColor,
-                        )
-                    }
-                }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    FilterChip(
-                        selected = showVectors,
-                        onClick = onToggleVectors,
-                        modifier =
-                            Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_toggle_vectors"),
-                        label = {
-                            Text(
-                                text = stringResource(R.string.btn_toggle_vectors),
-                                style = MaterialTheme.typography.labelLarge,
-                            )
-                        },
-                    )
-                    if (zoom > 1.02f || inspectedPoint != null) {
-                        TextButton(
-                            onClick = {
-                                zoom = 1f
-                                panX = 0f
-                                panY = 0f
-                                inspectedPoint = null
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_reset_stull"),
-                        ) {
-                            Text(text = stringResource(R.string.btn_reset_view))
-                        }
-                    }
-                }
-            }
-
+            StullMapHeader(
+                inspectedPoint = inspectedPoint,
+                showVectors = showVectors,
+                showReset = zoom > 1.02f || inspectedPoint != null,
+                onToggleVectors = onToggleVectors,
+                onReset = {
+                    zoom = 1f
+                    panX = 0f
+                    panY = 0f
+                    inspectedPoint = null
+                },
+            )
             Box(
                 modifier =
                     Modifier
@@ -172,7 +137,7 @@ fun StullMapCanvas(
                         .height(196.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.surface)
-                        .border(1.dp, gridColor, RoundedCornerShape(12.dp))
+                        .border(1.dp, palette.gridColor, RoundedCornerShape(12.dp))
                         .testTag("stull_map_canvas")
                         .pointerInput(Unit) {
                             detectTransformGestures { _, pan, gestureZoom, _ ->
@@ -190,9 +155,9 @@ fun StullMapCanvas(
                         }
                         .pointerInput(zoom, panX, panY) {
                             detectTapGestures { offset ->
-                                val chartRect = computeChartBounds(size.width.toFloat(), size.height.toFloat())
-                                val al = screenToAl(offset.x, chartRect, zoom, panX)
-                                val si = screenToSi(offset.y, chartRect, zoom, panY)
+                                val bounds = computeChartBounds(size.width.toFloat(), size.height.toFloat())
+                                val al = screenToAl(offset.x, bounds, zoom, panX)
+                                val si = screenToSi(offset.y, bounds, zoom, panY)
                                 inspectedPoint = al to si
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             }
@@ -200,203 +165,287 @@ fun StullMapCanvas(
             ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val bounds = computeChartBounds(size.width, size.height)
-
-                    fun mapPoint(
-                        al: Double,
-                        si: Double,
-                    ): Offset {
-                        val normX = ((al - AL_MIN) / (AL_MAX - AL_MIN)).toFloat()
-                        val normY = (1.0 - (si - SI_MIN) / (SI_MAX - SI_MIN)).toFloat()
-                        val baseX = bounds.left + normX * bounds.width
-                        val baseY = bounds.top + normY * bounds.height
-                        val cx = bounds.left + bounds.width / 2f
-                        val cy = bounds.top + bounds.height / 2f
-                        return Offset(
-                            x = cx + (baseX - cx) * zoom + panX,
-                            y = cy + (baseY - cy) * zoom + panY,
-                        )
+                    val mapper: (Double, Double) -> Offset = { al, si ->
+                        mapChartPoint(al, si, bounds, zoom, panX, panY)
                     }
-
-                    // Zone envelopes (Matte, Satin, Gloss, Underfired)
-                    drawZonePolygon(
-                        points =
-                            listOf(
-                                mapPoint(0.28, 1.60),
-                                mapPoint(0.75, 3.80),
-                                mapPoint(0.75, 1.80),
-                                mapPoint(0.32, 1.40),
-                            ),
-                        fill = StullMatteColor.copy(alpha = 0.14f),
-                        stroke = StullMatteColor.copy(alpha = 0.45f),
-                    )
-                    drawZonePolygon(
-                        points =
-                            listOf(
-                                mapPoint(0.22, 1.60),
-                                mapPoint(0.72, 5.20),
-                                mapPoint(0.75, 3.80),
-                                mapPoint(0.28, 1.60),
-                            ),
-                        fill = StullSatinColor.copy(alpha = 0.13f),
-                        stroke = StullSatinColor.copy(alpha = 0.42f),
-                    )
-                    drawZonePolygon(
-                        points =
-                            listOf(
-                                mapPoint(0.18, 2.20),
-                                mapPoint(0.55, 5.80),
-                                mapPoint(0.72, 5.20),
-                                mapPoint(0.22, 1.60),
-                            ),
-                        fill = StullGlossColor.copy(alpha = 0.13f),
-                        stroke = StullGlossColor.copy(alpha = 0.42f),
-                    )
-
-                    // Grid lines
-                    val alTicks = listOf(0.2, 0.4, 0.6, 0.8)
-                    val siTicks = listOf(2.0, 3.0, 4.0, 5.0)
-                    alTicks.forEach { al ->
-                        val topPt = mapPoint(al, SI_MAX)
-                        val botPt = mapPoint(al, SI_MIN)
-                        drawLine(gridColor, topPt, botPt, strokeWidth = 1f)
-                        drawSmallLabel(
-                            textMeasurer,
-                            String.format(java.util.Locale.US, "%.1f", al),
-                            Offset(botPt.x - 10f, bounds.bottom + 4f),
-                            labelColor,
-                        )
-                    }
-                    siTicks.forEach { si ->
-                        val leftPt = mapPoint(AL_MIN, si)
-                        val rightPt = mapPoint(AL_MAX, si)
-                        drawLine(gridColor, leftPt, rightPt, strokeWidth = 1f)
-                        drawSmallLabel(
-                            textMeasurer,
-                            String.format(java.util.Locale.US, "%.0f", si),
-                            Offset(4f, leftPt.y - 8f),
-                            labelColor,
-                        )
-                    }
-
-                    // Zone labels
-                    drawSmallLabel(textMeasurer, matteText, mapPoint(0.52, 2.35), StullMatteColor)
-                    drawSmallLabel(textMeasurer, satinText, mapPoint(0.46, 3.15), StullSatinColor)
-                    drawSmallLabel(textMeasurer, glossText, mapPoint(0.32, 4.15), StullGlossColor)
-                    drawSmallLabel(textMeasurer, underfiredText, mapPoint(0.78, 1.55), StullUnderfiredColor)
-
-                    // Line blend path & dots
+                    drawStullZones(mapper, textMeasurer, zoneLabels)
+                    drawStullGrid(bounds, mapper, textMeasurer, palette)
                     if (showLineBlend && lineBlendSteps.size >= 2) {
-                        val pts =
-                            lineBlendSteps.map { step ->
-                                mapPoint(
-                                    step.umf.al2O3.coerceIn(AL_MIN, AL_MAX),
-                                    step.umf.siO2.coerceIn(SI_MIN, SI_MAX),
-                                )
-                            }
-                        for (i in 0 until pts.lastIndex) {
-                            drawLine(
-                                color = secondaryColor,
-                                start = pts[i],
-                                end = pts[i + 1],
-                                strokeWidth = 3f,
-                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f)),
-                            )
-                        }
-                        pts.forEachIndexed { idx, pt ->
-                            drawCircle(color = secondaryColor, radius = 6f, center = pt)
-                            drawSmallLabel(
-                                textMeasurer,
-                                "${idx + 1}",
-                                Offset(pt.x + 6f, pt.y - 12f),
-                                secondaryColor,
-                            )
-                        }
+                        drawLineBlendOverlay(lineBlendSteps, mapper, textMeasurer, palette.secondaryColor)
                     }
-
-                    // Active Glaze Coordinate
-                    val activeAl = umf.al2O3.coerceIn(AL_MIN, AL_MAX)
-                    val activeSi = umf.siO2.coerceIn(SI_MIN, SI_MAX)
-                    val activePt = mapPoint(activeAl, activeSi)
-
-                    // Ingredient directional vector arrows
-                    if (showVectors) {
-                        umf.vectors.forEach { vec ->
-                            val endPt =
-                                mapPoint(
-                                    vec.targetAl2O3.coerceIn(AL_MIN, AL_MAX),
-                                    vec.targetSiO2.coerceIn(SI_MIN, SI_MAX),
-                                )
-                            val dx = endPt.x - activePt.x
-                            val dy = endPt.y - activePt.y
-                            if (dx * dx + dy * dy > 36f) {
-                                drawVectorArrow(
-                                    start = activePt,
-                                    end = endPt,
-                                    color = primaryColor.copy(alpha = 0.78f),
-                                )
-                                drawSmallLabel(
-                                    textMeasurer = textMeasurer,
-                                    text = vec.label.removePrefix("+5% "),
-                                    topLeft = Offset(endPt.x + 4f, endPt.y - 8f),
-                                    color = primaryColor,
-                                )
-                            }
-                        }
-                    }
-
-                    // Inspected tap point
-                    inspectedPoint?.let { (tapAl, tapSi) ->
-                        val tapPt = mapPoint(tapAl, tapSi)
-                        drawCircle(
-                            color = crazeColor,
-                            radius = 7f,
-                            center = tapPt,
-                            style = Stroke(width = 2.5f),
-                        )
-                    }
-
-                    // Active Glaze Crosshair Marker
-                    val markerColor =
-                        when (umf.zone) {
-                            StullZone.MATTE -> StullMatteColor
-                            StullZone.SATIN -> StullSatinColor
-                            StullZone.GLOSS -> StullGlossColor
-                            StullZone.CRAZE_RISK -> crazeColor
-                            StullZone.UNDERFIRED -> StullUnderfiredColor
-                        }
-                    drawLine(
-                        color = markerColor.copy(alpha = 0.45f),
-                        start = Offset(bounds.left, activePt.y),
-                        end = Offset(bounds.right, activePt.y),
-                        strokeWidth = 1.5f,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)),
-                    )
-                    drawLine(
-                        color = markerColor.copy(alpha = 0.45f),
-                        start = Offset(activePt.x, bounds.top),
-                        end = Offset(activePt.x, bounds.bottom),
-                        strokeWidth = 1.5f,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)),
-                    )
-                    drawCircle(
-                        color = markerColor.copy(alpha = 0.25f),
-                        radius = 16f,
-                        center = activePt,
-                    )
-                    drawCircle(
-                        color = markerColor,
-                        radius = 8f,
-                        center = activePt,
-                    )
-                    drawCircle(
-                        color = Color.White,
-                        radius = 3.5f,
-                        center = activePt,
+                    drawVectorsAndMarker(
+                        umf = umf,
+                        showVectors = showVectors,
+                        inspectedPoint = inspectedPoint,
+                        bounds = bounds,
+                        mapper = mapper,
+                        textMeasurer = textMeasurer,
+                        palette = palette,
                     )
                 }
             }
         }
     }
+}
+
+@Composable
+private fun StullMapHeader(
+    inspectedPoint: Pair<Double, Double>?,
+    showVectors: Boolean,
+    showReset: Boolean,
+    onToggleVectors: () -> Unit,
+    onReset: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.stull_canvas_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (inspectedPoint != null) {
+                Text(
+                    text =
+                        stringResource(
+                            R.string.stull_tap_readout,
+                            inspectedPoint.second,
+                            inspectedPoint.first,
+                        ),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            } else {
+                Text(
+                    text =
+                        "${stringResource(R.string.stull_axis_al2o3)} vs " +
+                            stringResource(R.string.stull_axis_sio2),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FilterChip(
+                selected = showVectors,
+                onClick = onToggleVectors,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_toggle_vectors"),
+                label = {
+                    Text(
+                        text = stringResource(R.string.btn_toggle_vectors),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                },
+            )
+            if (showReset) {
+                TextButton(
+                    onClick = onReset,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_reset_stull"),
+                ) {
+                    Text(text = stringResource(R.string.btn_reset_view))
+                }
+            }
+        }
+    }
+}
+
+private fun mapChartPoint(
+    al: Double,
+    si: Double,
+    bounds: ChartBounds,
+    zoom: Float,
+    panX: Float,
+    panY: Float,
+): Offset {
+    val normX = ((al - AL_MIN) / (AL_MAX - AL_MIN)).toFloat()
+    val normY = (1.0 - (si - SI_MIN) / (SI_MAX - SI_MIN)).toFloat()
+    val baseX = bounds.left + normX * bounds.width
+    val baseY = bounds.top + normY * bounds.height
+    val cx = bounds.left + bounds.width / 2f
+    val cy = bounds.top + bounds.height / 2f
+    return Offset(
+        x = cx + (baseX - cx) * zoom + panX,
+        y = cy + (baseY - cy) * zoom + panY,
+    )
+}
+
+private fun DrawScope.drawStullZones(
+    mapPoint: (Double, Double) -> Offset,
+    textMeasurer: TextMeasurer,
+    labels: StullZoneLabels,
+) {
+    drawZonePolygon(
+        points =
+            listOf(
+                mapPoint(0.28, 1.60),
+                mapPoint(0.75, 3.80),
+                mapPoint(0.75, 1.80),
+                mapPoint(0.32, 1.40),
+            ),
+        fill = StullMatteColor.copy(alpha = 0.14f),
+        stroke = StullMatteColor.copy(alpha = 0.45f),
+    )
+    drawZonePolygon(
+        points =
+            listOf(
+                mapPoint(0.22, 1.60),
+                mapPoint(0.72, 5.20),
+                mapPoint(0.75, 3.80),
+                mapPoint(0.28, 1.60),
+            ),
+        fill = StullSatinColor.copy(alpha = 0.13f),
+        stroke = StullSatinColor.copy(alpha = 0.42f),
+    )
+    drawZonePolygon(
+        points =
+            listOf(
+                mapPoint(0.18, 2.20),
+                mapPoint(0.55, 5.80),
+                mapPoint(0.72, 5.20),
+                mapPoint(0.22, 1.60),
+            ),
+        fill = StullGlossColor.copy(alpha = 0.13f),
+        stroke = StullGlossColor.copy(alpha = 0.42f),
+    )
+    drawSmallLabel(textMeasurer, labels.matte, mapPoint(0.52, 2.35), StullMatteColor)
+    drawSmallLabel(textMeasurer, labels.satin, mapPoint(0.46, 3.15), StullSatinColor)
+    drawSmallLabel(textMeasurer, labels.gloss, mapPoint(0.32, 4.15), StullGlossColor)
+    drawSmallLabel(textMeasurer, labels.underfired, mapPoint(0.78, 1.55), StullUnderfiredColor)
+}
+
+private fun DrawScope.drawStullGrid(
+    bounds: ChartBounds,
+    mapPoint: (Double, Double) -> Offset,
+    textMeasurer: TextMeasurer,
+    palette: StullPalette,
+) {
+    listOf(0.2, 0.4, 0.6, 0.8).forEach { al ->
+        val topPt = mapPoint(al, SI_MAX)
+        val botPt = mapPoint(al, SI_MIN)
+        drawLine(palette.gridColor, topPt, botPt, strokeWidth = 1f)
+        drawSmallLabel(
+            textMeasurer,
+            String.format(Locale.US, "%.1f", al),
+            Offset(botPt.x - 10f, bounds.bottom + 4f),
+            palette.labelColor,
+        )
+    }
+    listOf(2.0, 3.0, 4.0, 5.0).forEach { si ->
+        val leftPt = mapPoint(AL_MIN, si)
+        val rightPt = mapPoint(AL_MAX, si)
+        drawLine(palette.gridColor, leftPt, rightPt, strokeWidth = 1f)
+        drawSmallLabel(
+            textMeasurer,
+            String.format(Locale.US, "%.0f", si),
+            Offset(4f, leftPt.y - 8f),
+            palette.labelColor,
+        )
+    }
+}
+
+private fun DrawScope.drawLineBlendOverlay(
+    steps: List<LineBlendStep>,
+    mapPoint: (Double, Double) -> Offset,
+    textMeasurer: TextMeasurer,
+    accent: Color,
+) {
+    val pts =
+        steps.map { step ->
+            mapPoint(
+                step.umf.al2O3.coerceIn(AL_MIN, AL_MAX),
+                step.umf.siO2.coerceIn(SI_MIN, SI_MAX),
+            )
+        }
+    for (i in 0 until pts.lastIndex) {
+        drawLine(
+            color = accent,
+            start = pts[i],
+            end = pts[i + 1],
+            strokeWidth = 3f,
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f)),
+        )
+    }
+    pts.forEachIndexed { idx, pt ->
+        drawCircle(color = accent, radius = 6f, center = pt)
+        drawSmallLabel(textMeasurer, "${idx + 1}", Offset(pt.x + 6f, pt.y - 12f), accent)
+    }
+}
+
+private fun DrawScope.drawVectorsAndMarker(
+    umf: UmfResult,
+    showVectors: Boolean,
+    inspectedPoint: Pair<Double, Double>?,
+    bounds: ChartBounds,
+    mapper: (Double, Double) -> Offset,
+    textMeasurer: TextMeasurer,
+    palette: StullPalette,
+) {
+    val activePt =
+        mapper(
+            umf.al2O3.coerceIn(AL_MIN, AL_MAX),
+            umf.siO2.coerceIn(SI_MIN, SI_MAX),
+        )
+    if (showVectors) {
+        umf.vectors.forEach { vec ->
+            val endPt =
+                mapper(
+                    vec.targetAl2O3.coerceIn(AL_MIN, AL_MAX),
+                    vec.targetSiO2.coerceIn(SI_MIN, SI_MAX),
+                )
+            val dx = endPt.x - activePt.x
+            val dy = endPt.y - activePt.y
+            if (dx * dx + dy * dy > 36f) {
+                drawVectorArrow(activePt, endPt, palette.primaryColor.copy(alpha = 0.78f))
+                drawSmallLabel(
+                    textMeasurer,
+                    vec.label.removePrefix("+5% "),
+                    Offset(endPt.x + 4f, endPt.y - 8f),
+                    palette.primaryColor,
+                )
+            }
+        }
+    }
+    inspectedPoint?.let { (tapAl, tapSi) ->
+        drawCircle(
+            color = palette.crazeColor,
+            radius = 7f,
+            center = mapper(tapAl, tapSi),
+            style = Stroke(width = 2.5f),
+        )
+    }
+    val markerColor =
+        when (umf.zone) {
+            StullZone.MATTE -> StullMatteColor
+            StullZone.SATIN -> StullSatinColor
+            StullZone.GLOSS -> StullGlossColor
+            StullZone.CRAZE_RISK -> palette.crazeColor
+            StullZone.UNDERFIRED -> StullUnderfiredColor
+        }
+    val dash = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))
+    val crossColor = markerColor.copy(alpha = 0.45f)
+    drawLine(
+        color = crossColor,
+        start = Offset(bounds.left, activePt.y),
+        end = Offset(bounds.right, activePt.y),
+        strokeWidth = 1.5f,
+        pathEffect = dash,
+    )
+    drawLine(
+        color = crossColor,
+        start = Offset(activePt.x, bounds.top),
+        end = Offset(activePt.x, bounds.bottom),
+        strokeWidth = 1.5f,
+        pathEffect = dash,
+    )
+    drawCircle(markerColor.copy(alpha = 0.25f), radius = 16f, center = activePt)
+    drawCircle(markerColor, radius = 8f, center = activePt)
+    drawCircle(Color.White, radius = 3.5f, center = activePt)
 }
 
 private data class ChartBounds(
@@ -497,9 +546,7 @@ private fun DrawScope.drawSmallLabel(
     topLeft: Offset,
     color: Color,
 ) {
-    if (topLeft.x < 0f || topLeft.y < 0f || topLeft.x > size.width - 12f || topLeft.y > size.height - 10f) {
-        return
-    }
+    if (!isLabelInBounds(topLeft, size.width, size.height)) return
     drawText(
         textMeasurer = textMeasurer,
         text = text,
@@ -511,6 +558,16 @@ private fun DrawScope.drawSmallLabel(
                 fontFeatureSettings = "tnum",
             ),
     )
+}
+
+private fun isLabelInBounds(
+    topLeft: Offset,
+    canvasWidth: Float,
+    canvasHeight: Float,
+): Boolean {
+    val fitsX = topLeft.x >= 0f && topLeft.x <= canvasWidth - 12f
+    val fitsY = topLeft.y >= 0f && topLeft.y <= canvasHeight - 10f
+    return fitsX && fitsY
 }
 
 private const val AL_MIN = 0.10

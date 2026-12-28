@@ -9,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.stullglaze.data.export.RecipeExchangeSerializer
+import com.northfield.stullglaze.ui.screens.StudioShellActions
 import com.northfield.stullglaze.ui.screens.StudioShellScreen
 import com.northfield.stullglaze.ui.theme.StullGlazeTheme
 import com.northfield.stullglaze.ui.viewmodel.StudioPane
@@ -28,34 +29,37 @@ class MainActivity : ComponentActivity() {
             StullGlazeTheme(dynamicColor = uiState.prefs.dynamicColorEnabled) {
                 StudioShellScreen(
                     state = uiState,
-                    onSelectPane = viewModel::selectPane,
-                    onSelectRecipe = viewModel::selectRecipe,
-                    onCreateRecipe = viewModel::createNewRecipe,
-                    onPinWidget = viewModel::pinRecipeToWidget,
-                    onToggleVectors = viewModel::toggleVectorsOnCanvas,
-                    onSetBatchGrams = viewModel::setBatchGrams,
-                    onUpdateIngredientPercent = viewModel::updateIngredientPercent,
-                    onAddOrSwapIngredient = viewModel::addOrSwapIngredient,
-                    onRemoveIngredient = viewModel::removeIngredient,
-                    onSaveMaterial = viewModel::saveMaterial,
-                    onSaveKilnSchedule = viewModel::saveKilnSchedule,
-                    onAddTestTile = viewModel::addTestTilePhoto,
-                    onDeleteTestTile = viewModel::deleteTestTile,
-                    onRunAiDiagnosis = viewModel::runDefectDiagnosis,
-                    onSelectBlendPartner = viewModel::selectBlendPartner,
-                    onImportRecipeText = viewModel::importSharedRecipeText,
-                    onExportPdf = viewModel::exportStudioDossierPdf,
-                    onSetFahrenheit = viewModel::setUseFahrenheit,
-                    onSetDynamicColor = viewModel::setDynamicColor,
-                    onSetDebugPro = viewModel::setDebugProPreview,
-                    onPurchaseProduct = { productId ->
-                        viewModel.billingManager.launchPurchase(this@MainActivity, productId)
-                    },
-                    onRestorePurchases = { viewModel.billingManager.restorePurchases() },
-                    onGoogleSignIn = viewModel::signInWithGoogle,
-                    onGoogleSignOut = viewModel::signOutGoogle,
-                    onSyncNow = viewModel::syncCloudBinder,
-                    onClearFeedback = viewModel::clearFeedback,
+                    actions =
+                        StudioShellActions(
+                            onSelectPane = viewModel::selectPane,
+                            onSelectRecipe = viewModel::selectRecipe,
+                            onCreateRecipe = viewModel::createNewRecipe,
+                            onPinWidget = viewModel::pinRecipeToWidget,
+                            onToggleVectors = viewModel::toggleVectorsOnCanvas,
+                            onSetBatchGrams = viewModel::setBatchGrams,
+                            onUpdateIngredientPercent = viewModel::updateIngredientPercent,
+                            onAddOrSwapIngredient = viewModel::addOrSwapIngredient,
+                            onRemoveIngredient = viewModel::removeIngredient,
+                            onSaveMaterial = viewModel::saveMaterial,
+                            onSaveKilnSchedule = viewModel::saveKilnSchedule,
+                            onAddTestTile = viewModel::addTestTilePhoto,
+                            onDeleteTestTile = viewModel::deleteTestTile,
+                            onRunAiDiagnosis = viewModel::runDefectDiagnosis,
+                            onSelectBlendPartner = viewModel::selectBlendPartner,
+                            onImportRecipeText = viewModel::importSharedRecipeText,
+                            onExportPdf = viewModel::exportStudioDossierPdf,
+                            onSetFahrenheit = viewModel::setUseFahrenheit,
+                            onSetDynamicColor = viewModel::setDynamicColor,
+                            onSetDebugPro = viewModel::setDebugProPreview,
+                            onPurchaseProduct = { productId ->
+                                viewModel.billingManager.launchPurchase(this@MainActivity, productId)
+                            },
+                            onRestorePurchases = { viewModel.billingManager.restorePurchases() },
+                            onGoogleSignIn = viewModel::signInWithGoogle,
+                            onGoogleSignOut = viewModel::signOutGoogle,
+                            onSyncNow = viewModel::syncCloudBinder,
+                            onClearFeedback = viewModel::clearFeedback,
+                        ),
                 )
             }
         }

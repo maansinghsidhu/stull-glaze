@@ -4,9 +4,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.northfield.stullglaze.domain.chemistry.DefaultCeramicLibrary
 import com.northfield.stullglaze.domain.model.AppTier
 import com.northfield.stullglaze.domain.model.EntitlementState
+import com.northfield.stullglaze.ui.screens.StudioShellActions
 import com.northfield.stullglaze.ui.screens.StudioShellScreen
 import com.northfield.stullglaze.ui.theme.StullGlazeTheme
 import com.northfield.stullglaze.ui.viewmodel.StudioPane
@@ -16,8 +18,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp")
 class StudioShellUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -39,38 +43,41 @@ class StudioShellUiTest {
             StullGlazeTheme {
                 StudioShellScreen(
                     state = state,
-                    onSelectPane = { selectedPane = it },
-                    onSelectRecipe = {},
-                    onCreateRecipe = { _, _, _ -> },
-                    onPinWidget = {},
-                    onToggleVectors = {},
-                    onSetBatchGrams = {},
-                    onUpdateIngredientPercent = { _, _ -> },
-                    onAddOrSwapIngredient = { _, _, _, _ -> },
-                    onRemoveIngredient = {},
-                    onSaveMaterial = {},
-                    onSaveKilnSchedule = { _, _, _, _, _ -> },
-                    onAddTestTile = { _, _, _ -> },
-                    onDeleteTestTile = {},
-                    onRunAiDiagnosis = { _, _ -> },
-                    onSelectBlendPartner = {},
-                    onImportRecipeText = {},
-                    onExportPdf = { null },
-                    onSetFahrenheit = {},
-                    onSetDynamicColor = {},
-                    onSetDebugPro = {},
-                    onPurchaseProduct = {},
-                    onRestorePurchases = {},
-                    onGoogleSignIn = {},
-                    onGoogleSignOut = {},
-                    onSyncNow = {},
-                    onClearFeedback = {},
+                    actions =
+                        StudioShellActions(
+                            onSelectPane = { selectedPane = it },
+                            onSelectRecipe = {},
+                            onCreateRecipe = { _, _, _ -> },
+                            onPinWidget = {},
+                            onToggleVectors = {},
+                            onSetBatchGrams = {},
+                            onUpdateIngredientPercent = { _, _ -> },
+                            onAddOrSwapIngredient = { _, _, _, _ -> },
+                            onRemoveIngredient = {},
+                            onSaveMaterial = {},
+                            onSaveKilnSchedule = { _, _, _, _, _ -> },
+                            onAddTestTile = { _, _, _ -> },
+                            onDeleteTestTile = {},
+                            onRunAiDiagnosis = { _, _ -> },
+                            onSelectBlendPartner = {},
+                            onImportRecipeText = {},
+                            onExportPdf = { null },
+                            onSetFahrenheit = {},
+                            onSetDynamicColor = {},
+                            onSetDebugPro = {},
+                            onPurchaseProduct = {},
+                            onRestorePurchases = {},
+                            onGoogleSignIn = {},
+                            onGoogleSignOut = {},
+                            onSyncNow = {},
+                            onClearFeedback = {},
+                        ),
                 )
             }
         }
 
         composeRule.onNodeWithTag("stull_map_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("metric_sio2").assertIsDisplayed()
+        composeRule.onNodeWithTag("metric_sio2").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("metric_al2o3").assertIsDisplayed()
         composeRule.onNodeWithTag("pill_stull_zone").assertIsDisplayed()
 

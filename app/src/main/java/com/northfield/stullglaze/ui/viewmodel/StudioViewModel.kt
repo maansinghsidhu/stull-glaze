@@ -75,6 +75,17 @@ data class StudioUiState(
     val lastExportedPdfPath: String? = null,
 )
 
+private data class EphemeralUiState(
+    val isLoading: Boolean = true,
+    val blendPartnerId: String = "dolomite_satin_6",
+    val showVectorsOnCanvas: Boolean = true,
+    val showLineBlendOnCanvas: Boolean = false,
+    val isAiAnalyzing: Boolean = false,
+    val lastDefectDiagnosis: DefectDiagnosis? = null,
+    val feedbackBanner: String? = null,
+    val lastExportedPdfPath: String? = null,
+)
+
 class StudioViewModel @JvmOverloads constructor(
     application: Application,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
@@ -85,19 +96,7 @@ class StudioViewModel @JvmOverloads constructor(
     val billingManager = PlayBillingManager(application)
     private val cloudSyncRepo = CloudSyncRepository(application)
     private val aiAdvisor = TileDefectAiAdvisor(application)
-
     private val _ephemeral = MutableStateFlow(EphemeralUiState())
-
-    private data class EphemeralUiState(
-        val isLoading: Boolean = true,
-        val blendPartnerId: String = "dolomite_satin_6",
-        val showVectorsOnCanvas: Boolean = true,
-        val showLineBlendOnCanvas: Boolean = false,
-        val isAiAnalyzing: Boolean = false,
-        val lastDefectDiagnosis: DefectDiagnosis? = null,
-        val feedbackBanner: String? = null,
-        val lastExportedPdfPath: String? = null,
-    )
 
     private val selectedPaneFlow =
         savedStateHandle.getStateFlow(KEY_SELECTED_PANE, StudioPane.FORMULA.name)
@@ -113,68 +112,7 @@ class StudioViewModel @JvmOverloads constructor(
             cloudSyncRepo.state,
             selectedPaneFlow,
             _ephemeral,
-        ) { values ->
-            @Suppress("UNCHECKED_CAST")
-            val recipes = values[0] as List<GlazeRecipe>
-
-            @Suppress("UNCHECKED_CAST")
-            val materials = values[1] as List<RawMaterial>
-
-            @Suppress("UNCHECKED_CAST")
-            val schedules = values[2] as List<KilnSchedule>
-
-            @Suppress("UNCHECKED_CAST")
-            val tiles = values[3] as List<TestTilePhoto>
-            val prefs = values[4] as StudioPrefState
-            val entitlement = values[5] as EntitlementState
-            val cloudSync = values[6] as CloudSyncState
-            val paneName = values[7] as String
-            val eph = values[8] as EphemeralUiState
-
-            val effectiveMaterials = materials.ifEmpty { DefaultCeramicLibrary.materials }
-            val matsMap = effectiveMaterials.associateBy { it.id }
-            val effectiveRecipes = recipes.ifEmpty { DefaultCeramicLibrary.starterRecipes }
-            val active =
-                effectiveRecipes.firstOrNull { it.id == prefs.activeRecipeId }
-                    ?: effectiveRecipes.first()
-            val umf = UmfCalculator.calculate(active, matsMap, includeVectors = true)
-
-            val partner =
-                effectiveRecipes.firstOrNull { it.id == eph.blendPartnerId && it.id != active.id }
-                    ?: effectiveRecipes.firstOrNull { it.id != active.id }
-                    ?: active
-            val blendSteps =
-                LineBlendGenerator.generate(
-                    recipeA = active,
-                    recipeB = partner,
-                    steps = 5,
-                    materialsById = matsMap,
-                )
-
-            val pane = runCatching { StudioPane.valueOf(paneName) }.getOrDefault(StudioPane.FORMULA)
-
-            StudioUiState(
-                isLoading = eph.isLoading,
-                selectedPane = pane,
-                recipes = effectiveRecipes,
-                activeRecipe = active,
-                materials = effectiveMaterials,
-                schedules = schedules.ifEmpty { DefaultCeramicLibrary.starterKilnSchedules },
-                testTiles = tiles,
-                umf = umf,
-                prefs = prefs,
-                entitlement = entitlement,
-                cloudSync = cloudSync,
-                blendPartnerId = partner.id,
-                lineBlendSteps = blendSteps,
-                showVectorsOnCanvas = eph.showVectorsOnCanvas,
-                showLineBlendOnCanvas = eph.showLineBlendOnCanvas,
-                isAiAnalyzing = eph.isAiAnalyzing,
-                lastDefectDiagnosis = eph.lastDefectDiagnosis,
-                feedbackBanner = eph.feedbackBanner,
-                lastExportedPdfPath = eph.lastExportedPdfPath,
-            )
-        }.stateIn(
+        ) { values -> assembleUiState(values) }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = StudioUiState(),
@@ -199,9 +137,7 @@ class StudioViewModel @JvmOverloads constructor(
     }
 
     fun selectRecipe(recipeId: String) {
-        viewModelScope.launch {
-            preferences.setActiveRecipeId(recipeId)
-        }
+        viewModelScope.launch { preferences.setActiveRecipeId(recipeId) }
     }
 
     fun pinRecipeToWidget(recipeId: String) {
@@ -209,26 +145,20 @@ class StudioViewModel @JvmOverloads constructor(
             repository.pinRecipe(recipeId)
             preferences.setPinnedWidgetRecipeId(recipeId)
             runCatching { StullGlazeWidget().updateAll(getApplication()) }
-            setFeedback("Pinned glaze to Studio Home Widget.")
+            _ephemeral.update { it.copy(feedbackBanner = "Pinned glaze to Studio Home Widget.") }
         }
     }
 
     fun setBatchGrams(grams: Double) {
-        viewModelScope.launch {
-            preferences.setBatchGrams(grams)
-        }
+        viewModelScope.launch { preferences.setBatchGrams(grams) }
     }
 
     fun setDynamicColor(enabled: Boolean) {
-        viewModelScope.launch {
-            preferences.setDynamicColor(enabled)
-        }
+        viewModelScope.launch { preferences.setDynamicColor(enabled) }
     }
 
     fun setUseFahrenheit(enabled: Boolean) {
-        viewModelScope.launch {
-            preferences.setUseFahrenheit(enabled)
-        }
+        viewModelScope.launch { preferences.setUseFahrenheit(enabled) }
     }
 
     fun setDebugProPreview(enabled: Boolean) {
@@ -266,31 +196,17 @@ class StudioViewModel @JvmOverloads constructor(
     ) {
         val current = uiState.value.activeRecipe
         val mutable = current.ingredients.toMutableList()
-        if (replaceMaterialId != null) {
-            val idx = mutable.indexOfFirst { it.materialId == replaceMaterialId }
-            if (idx >= 0) {
-                mutable[idx] =
-                    RecipeIngredient(
-                        materialId = newMaterial.id,
-                        materialName = newMaterial.name,
-                        percent = percent.coerceIn(0.1, 200.0),
-                        isColorantAdditive = isAdditive,
-                    )
-            }
+        val replaceIdx = replaceMaterialId?.let { rid -> mutable.indexOfFirst { it.materialId == rid } } ?: -1
+        if (replaceIdx >= 0) {
+            mutable[replaceIdx] =
+                RecipeIngredient(newMaterial.id, newMaterial.name, percent.coerceIn(0.1, 200.0), isAdditive)
         } else {
             val existingIdx = mutable.indexOfFirst { it.materialId == newMaterial.id }
             if (existingIdx >= 0) {
                 val old = mutable[existingIdx]
                 mutable[existingIdx] = old.copy(percent = (old.percent + percent).coerceIn(0.1, 200.0))
             } else {
-                mutable.add(
-                    RecipeIngredient(
-                        materialId = newMaterial.id,
-                        materialName = newMaterial.name,
-                        percent = percent.coerceIn(0.1, 200.0),
-                        isColorantAdditive = isAdditive,
-                    ),
-                )
+                mutable.add(RecipeIngredient(newMaterial.id, newMaterial.name, percent.coerceIn(0.1, 200.0), isAdditive))
             }
         }
         saveActiveRecipeUpdate(current.copy(ingredients = mutable))
@@ -299,11 +215,10 @@ class StudioViewModel @JvmOverloads constructor(
     fun removeIngredient(materialId: String) {
         val current = uiState.value.activeRecipe
         if (current.ingredients.size <= 1) {
-            setFeedback("Keep at least one material in the glaze formula.")
+            _ephemeral.update { it.copy(feedbackBanner = "Keep at least one material in the glaze formula.") }
             return
         }
-        val filtered = current.ingredients.filterNot { it.materialId == materialId }
-        saveActiveRecipeUpdate(current.copy(ingredients = filtered))
+        saveActiveRecipeUpdate(current.copy(ingredients = current.ingredients.filterNot { it.materialId == materialId }))
     }
 
     fun createNewRecipe(
@@ -331,53 +246,25 @@ class StudioViewModel @JvmOverloads constructor(
                 )
             repository.saveRecipe(newRecipe)
             preferences.setActiveRecipeId(id)
-            setFeedback("Created ${newRecipe.name}.")
-        }
-    }
-
-    fun deleteRecipe(recipeId: String) {
-        val all = uiState.value.recipes
-        if (all.size <= 1) {
-            setFeedback("Keep at least one glaze recipe in your studio binder.")
-            return
-        }
-        viewModelScope.launch {
-            repository.deleteRecipe(recipeId)
-            val fallback = all.firstOrNull { it.id != recipeId }
-            if (fallback != null && uiState.value.activeRecipe.id == recipeId) {
-                preferences.setActiveRecipeId(fallback.id)
-            }
-            setFeedback("Deleted glaze recipe.")
+            _ephemeral.update { it.copy(feedbackBanner = "Created ${newRecipe.name}.") }
         }
     }
 
     fun saveMaterial(material: RawMaterial) {
         viewModelScope.launch {
             repository.saveMaterial(material)
-            // Keep ingredient display names synchronized when a material is renamed
             val active = uiState.value.activeRecipe
             if (active.ingredients.any { it.materialId == material.id }) {
                 val synced =
                     active.copy(
                         ingredients =
                             active.ingredients.map { ing ->
-                                if (ing.materialId == material.id) {
-                                    ing.copy(materialName = material.name)
-                                } else {
-                                    ing
-                                }
+                                if (ing.materialId == material.id) ing.copy(materialName = material.name) else ing
                             },
                     )
                 repository.saveRecipe(synced)
             }
-            setFeedback("Saved oxide profile for ${material.name}.")
-        }
-    }
-
-    fun deleteCustomMaterial(id: String) {
-        viewModelScope.launch {
-            repository.deleteCustomMaterial(id)
-            setFeedback("Removed custom material.")
+            _ephemeral.update { it.copy(feedbackBanner = "Saved oxide profile for ${material.name}.") }
         }
     }
 
@@ -400,7 +287,7 @@ class StudioViewModel @JvmOverloads constructor(
                     firedAtEpochMs = System.currentTimeMillis(),
                 )
             repository.saveSchedule(schedule)
-            setFeedback("Logged ${schedule.name} (Cone ${schedule.coneLabel}).")
+            _ephemeral.update { it.copy(feedbackBanner = "Logged ${schedule.name} (Cone ${schedule.coneLabel}).") }
         }
     }
 
@@ -423,14 +310,12 @@ class StudioViewModel @JvmOverloads constructor(
                     createdAtEpochMs = System.currentTimeMillis(),
                 )
             repository.saveTestTile(tile)
-            setFeedback("Added test tile photo to strip.")
+            _ephemeral.update { it.copy(feedbackBanner = "Added test tile photo to strip.") }
         }
     }
 
     fun deleteTestTile(id: String) {
-        viewModelScope.launch {
-            repository.deleteTestTile(id)
-        }
+        viewModelScope.launch { repository.deleteTestTile(id) }
     }
 
     fun runDefectDiagnosis(
@@ -439,25 +324,14 @@ class StudioViewModel @JvmOverloads constructor(
     ) {
         val state = uiState.value
         if (!state.entitlement.isPro) {
-            setFeedback("Unlock Studio Pro to run Gemini 2.5 Flash defect inspection.")
+            _ephemeral.update { it.copy(feedbackBanner = "Unlock Studio Pro to run Gemini 2.5 Flash defect inspection.") }
             return
         }
         viewModelScope.launch {
             _ephemeral.update { it.copy(isAiAnalyzing = true) }
-            val result =
-                aiAdvisor.analyzeTile(
-                    recipe = state.activeRecipe,
-                    umf = state.umf,
-                    observationNote = observationNote,
-                    imageUri = imageUri,
-                )
+            val result = aiAdvisor.analyzeTile(state.activeRecipe, state.umf, observationNote, imageUri)
             repository.logAiDiagnosis(state.activeRecipe.id, result)
-            _ephemeral.update {
-                it.copy(
-                    isAiAnalyzing = false,
-                    lastDefectDiagnosis = result,
-                )
-            }
+            _ephemeral.update { it.copy(isAiAnalyzing = false, lastDefectDiagnosis = result) }
         }
     }
 
@@ -471,9 +345,11 @@ class StudioViewModel @JvmOverloads constructor(
             result.onSuccess { imported ->
                 repository.saveRecipe(imported)
                 preferences.setActiveRecipeId(imported.id)
-                setFeedback("Imported ${imported.name} (${imported.ingredients.size} materials).")
+                _ephemeral.update {
+                    it.copy(feedbackBanner = "Imported ${imported.name} (${imported.ingredients.size} materials).")
+                }
             }.onFailure { err ->
-                setFeedback(err.message ?: "Could not parse shared glaze recipe.")
+                _ephemeral.update { it.copy(feedbackBanner = err.message ?: "Could not parse shared glaze recipe.") }
             }
         }
     }
@@ -481,7 +357,7 @@ class StudioViewModel @JvmOverloads constructor(
     fun exportStudioDossierPdf(): File? {
         val state = uiState.value
         if (!state.entitlement.isPro) {
-            setFeedback("PDF Dossier Binder is a Studio Pro feature.")
+            _ephemeral.update { it.copy(feedbackBanner = "PDF Dossier Binder is a Studio Pro feature.") }
             return null
         }
         val schedule =
@@ -497,18 +373,13 @@ class StudioViewModel @JvmOverloads constructor(
                 useFahrenheit = state.prefs.useFahrenheit,
             )
         _ephemeral.update {
-            it.copy(
-                lastExportedPdfPath = file.absolutePath,
-                feedbackBanner = "Exported PDF dossier: ${file.name}",
-            )
+            it.copy(lastExportedPdfPath = file.absolutePath, feedbackBanner = "Exported PDF dossier: ${file.name}")
         }
         return file
     }
 
     fun signInWithGoogle(activity: Activity) {
-        viewModelScope.launch {
-            cloudSyncRepo.signInWithGoogle(activity)
-        }
+        viewModelScope.launch { cloudSyncRepo.signInWithGoogle(activity) }
     }
 
     fun signOutGoogle() {
@@ -518,15 +389,15 @@ class StudioViewModel @JvmOverloads constructor(
     fun syncCloudBinder() {
         val state = uiState.value
         if (!state.entitlement.isPro) {
-            setFeedback("Cloud Sync is included in Studio Pro.")
+            _ephemeral.update { it.copy(feedbackBanner = "Cloud Sync is included in Studio Pro.") }
             return
         }
         viewModelScope.launch {
             val snap = repository.getSnapshot()
-            val result = cloudSyncRepo.syncUpAndDown(snap.recipes, snap.materials)
-            result.onSuccess { (remoteRecipes, remoteMaterials) ->
-                repository.mergeRemoteRecipesAndMaterials(remoteRecipes, remoteMaterials)
-            }
+            cloudSyncRepo.syncUpAndDown(snap.recipes, snap.materials)
+                .onSuccess { (remoteRecipes, remoteMaterials) ->
+                    repository.mergeRemoteRecipesAndMaterials(remoteRecipes, remoteMaterials)
+                }
         }
     }
 
@@ -544,11 +415,62 @@ class StudioViewModel @JvmOverloads constructor(
         }
     }
 
-    private fun setFeedback(message: String) {
-        _ephemeral.update { it.copy(feedbackBanner = message) }
-    }
-
     companion object {
         private const val KEY_SELECTED_PANE = "selected_pane"
     }
+}
+
+private fun assembleUiState(values: Array<Any?>): StudioUiState {
+    @Suppress("UNCHECKED_CAST")
+    val recipes = values[0] as List<GlazeRecipe>
+
+    @Suppress("UNCHECKED_CAST")
+    val materials = values[1] as List<RawMaterial>
+
+    @Suppress("UNCHECKED_CAST")
+    val schedules = values[2] as List<KilnSchedule>
+
+    @Suppress("UNCHECKED_CAST")
+    val tiles = values[3] as List<TestTilePhoto>
+    val prefs = values[4] as StudioPrefState
+    val entitlement = values[5] as EntitlementState
+    val cloudSync = values[6] as CloudSyncState
+    val paneName = values[7] as String
+    val eph = values[8] as EphemeralUiState
+
+    val effectiveMaterials = materials.ifEmpty { DefaultCeramicLibrary.materials }
+    val matsMap = effectiveMaterials.associateBy { it.id }
+    val effectiveRecipes = recipes.ifEmpty { DefaultCeramicLibrary.starterRecipes }
+    val active =
+        effectiveRecipes.firstOrNull { it.id == prefs.activeRecipeId }
+            ?: effectiveRecipes.first()
+    val umf = UmfCalculator.calculate(active, matsMap, includeVectors = true)
+    val partner =
+        effectiveRecipes.firstOrNull { it.id == eph.blendPartnerId && it.id != active.id }
+            ?: effectiveRecipes.firstOrNull { it.id != active.id }
+            ?: active
+    val blendSteps = LineBlendGenerator.generate(active, partner, steps = 5, materialsById = matsMap)
+    val pane = runCatching { StudioPane.valueOf(paneName) }.getOrDefault(StudioPane.FORMULA)
+
+    return StudioUiState(
+        isLoading = eph.isLoading,
+        selectedPane = pane,
+        recipes = effectiveRecipes,
+        activeRecipe = active,
+        materials = effectiveMaterials,
+        schedules = schedules.ifEmpty { DefaultCeramicLibrary.starterKilnSchedules },
+        testTiles = tiles,
+        umf = umf,
+        prefs = prefs,
+        entitlement = entitlement,
+        cloudSync = cloudSync,
+        blendPartnerId = partner.id,
+        lineBlendSteps = blendSteps,
+        showVectorsOnCanvas = eph.showVectorsOnCanvas,
+        showLineBlendOnCanvas = eph.showLineBlendOnCanvas,
+        isAiAnalyzing = eph.isAiAnalyzing,
+        lastDefectDiagnosis = eph.lastDefectDiagnosis,
+        feedbackBanner = eph.feedbackBanner,
+        lastExportedPdfPath = eph.lastExportedPdfPath,
+    )
 }

@@ -18,6 +18,20 @@ object UmfCalculator {
             "whiting" to "+5% Whiting",
         )
 
+    private data class BatchAccumulation(
+        val oxideGrams: Map<Oxide, Double>,
+        val totalBatchWeight: Double,
+        val baseBatchWeight: Double,
+        val weightedLoi: Double,
+        val totalCost: Double,
+    )
+
+    private data class MoleSummary(
+        val rawMoles: Map<Oxide, Double>,
+        val totalMoles: Double,
+        val fluxMoles: Double,
+    )
+
     fun calculate(
         recipe: GlazeRecipe,
         materialsById: Map<String, RawMaterial>,
@@ -29,100 +43,32 @@ object UmfCalculator {
         materialsById: Map<String, RawMaterial>,
         includeVectors: Boolean = true,
     ): UmfResult {
-        if (ingredients.isEmpty()) {
-            return emptyUmf()
-        }
+        if (ingredients.isEmpty()) return emptyUmf()
 
-        val oxideGrams = EnumMapCompat.createOxideMap()
-        var totalBatchWeight = 0.0
-        var baseBatchWeight = 0.0
-        var weightedLoi = 0.0
-        var totalCost = 0.0
+        val acc = accumulateBatch(ingredients, materialsById)
+        if (acc.totalBatchWeight <= 0.0) return emptyUmf()
 
-        for (ingredient in ingredients) {
-            val weight = ingredient.percent.coerceAtLeast(0.0)
-            if (weight <= 0.0) continue
-            val material = materialsById[ingredient.materialId] ?: continue
-            totalBatchWeight += weight
-            if (!ingredient.isColorantAdditive) {
-                baseBatchWeight += weight
-            }
-            weightedLoi += weight * (material.loiPercent / 100.0)
-            totalCost += (weight / 1000.0) * material.costPerKgUsd
-
-            for ((oxide, pct) in material.oxidePercents) {
-                if (pct > 0.0) {
-                    oxideGrams[oxide] = (oxideGrams[oxide] ?: 0.0) + weight * (pct / 100.0)
-                }
-            }
-        }
-
-        if (totalBatchWeight <= 0.0) {
-            return emptyUmf()
-        }
-
-        val rawMoles = EnumMapCompat.createOxideMap()
-        var totalMoles = 0.0
-        var fluxMoles = 0.0
-
-        for (oxide in Oxide.entries) {
-            val grams = oxideGrams[oxide] ?: 0.0
-            if (grams > 0.0) {
-                val moles = grams / oxide.molecularWeight
-                rawMoles[oxide] = moles
-                totalMoles += moles
-                if (oxide.group == OxideGroup.FLUX_R2O || oxide.group == OxideGroup.FLUX_RO) {
-                    fluxMoles += moles
-                }
-            }
-        }
-
-        val normFactor = if (fluxMoles > 1e-9) 1.0 / fluxMoles else 1.0
-        val umfMoles = mutableMapOf<Oxide, Double>()
-        for ((oxide, moles) in rawMoles) {
-            umfMoles[oxide] = moles * normFactor
-        }
+        val moleSummary = computeRawMoles(acc.oxideGrams)
+        val normFactor = if (moleSummary.fluxMoles > 1e-9) 1.0 / moleSummary.fluxMoles else 1.0
+        val umfMoles = moleSummary.rawMoles.mapValues { (_, moles) -> moles * normFactor }
 
         val siO2 = umfMoles[Oxide.SIO2] ?: 0.0
         val al2O3 = umfMoles[Oxide.AL2O3] ?: 0.0
         val b2O3 = umfMoles[Oxide.B2O3] ?: 0.0
         val siAlRatio = if (al2O3 > 1e-6) siO2 / al2O3 else 0.0
 
-        val r2oTotal =
-            Oxide.entries
-                .filter { it.group == OxideGroup.FLUX_R2O }
-                .sumOf { umfMoles[it] ?: 0.0 }
-        val roTotal =
-            Oxide.entries
-                .filter { it.group == OxideGroup.FLUX_RO }
-                .sumOf { umfMoles[it] ?: 0.0 }
+        val r2oTotal = sumFluxGroup(umfMoles, OxideGroup.FLUX_R2O)
+        val roTotal = sumFluxGroup(umfMoles, OxideGroup.FLUX_RO)
         val kNaO = (umfMoles[Oxide.K2O] ?: 0.0) + (umfMoles[Oxide.NA2O] ?: 0.0)
-        val kNaORatio = if (fluxMoles > 1e-9) kNaO else 0.0
+        val kNaORatio = if (moleSummary.fluxMoles > 1e-9) kNaO else 0.0
 
-        val coeX10e7 =
-            if (totalMoles > 1e-9) {
-                rawMoles.entries.sumOf { (oxide, moles) ->
-                    (moles / totalMoles) * oxide.appenCoeFactor
-                }
-            } else {
-                0.0
-            }
-        val coeLinear = (coeX10e7 / 10.0).coerceIn(2.0, 14.0)
-
+        val coeLinear = computeLinearCoe(moleSummary)
         val crazingRisk = coeLinear > 7.2 || (siAlRatio > 10.8 && kNaORatio > 0.35)
         val zone = classifyStullZone(siO2 = siO2, al2O3 = al2O3, crazingRisk = crazingRisk)
 
-        val predictedLoiPercent = (weightedLoi / totalBatchWeight) * 100.0
-        val costPerKgUsd = (totalCost / totalBatchWeight) * 1000.0
-
         val vectors =
             if (includeVectors) {
-                computeIngredientVectors(
-                    baseIngredients = ingredients,
-                    baseSiO2 = siO2,
-                    baseAl2O3 = al2O3,
-                    materialsById = materialsById,
-                )
+                computeIngredientVectors(ingredients, siO2, al2O3, materialsById)
             } else {
                 emptyList()
             }
@@ -135,16 +81,86 @@ object UmfCalculator {
             siAlRatio = siAlRatio,
             r2oTotal = r2oTotal,
             roTotal = roTotal,
-            fluxTotalMoles = fluxMoles,
+            fluxTotalMoles = moleSummary.fluxMoles,
             kNaORatio = kNaORatio,
             coeLinear = coeLinear,
-            predictedLoiPercent = predictedLoiPercent,
-            costPerKgUsd = costPerKgUsd,
-            baseBatchTotalPercent = baseBatchWeight,
+            predictedLoiPercent = (acc.weightedLoi / acc.totalBatchWeight) * 100.0,
+            costPerKgUsd = (acc.totalCost / acc.totalBatchWeight) * 1000.0,
+            baseBatchTotalPercent = acc.baseBatchWeight,
             zone = zone,
             crazingRisk = crazingRisk,
             vectors = vectors,
         )
+    }
+
+    private fun accumulateBatch(
+        ingredients: List<RecipeIngredient>,
+        materialsById: Map<String, RawMaterial>,
+    ): BatchAccumulation {
+        val oxideGrams = mutableMapOf<Oxide, Double>()
+        var totalBatchWeight = 0.0
+        var baseBatchWeight = 0.0
+        var weightedLoi = 0.0
+        var totalCost = 0.0
+
+        for (ingredient in ingredients) {
+            val weight = ingredient.percent.coerceAtLeast(0.0)
+            val material = materialsById[ingredient.materialId]
+            if (weight > 0.0 && material != null) {
+                totalBatchWeight += weight
+                if (!ingredient.isColorantAdditive) {
+                    baseBatchWeight += weight
+                }
+                weightedLoi += weight * (material.loiPercent / 100.0)
+                totalCost += (weight / 1000.0) * material.costPerKgUsd
+                addMaterialOxides(oxideGrams, material, weight)
+            }
+        }
+        return BatchAccumulation(oxideGrams, totalBatchWeight, baseBatchWeight, weightedLoi, totalCost)
+    }
+
+    private fun addMaterialOxides(
+        oxideGrams: MutableMap<Oxide, Double>,
+        material: RawMaterial,
+        weight: Double,
+    ) {
+        for ((oxide, pct) in material.oxidePercents) {
+            if (pct > 0.0) {
+                oxideGrams[oxide] = (oxideGrams[oxide] ?: 0.0) + weight * (pct / 100.0)
+            }
+        }
+    }
+
+    private fun computeRawMoles(oxideGrams: Map<Oxide, Double>): MoleSummary {
+        val rawMoles = mutableMapOf<Oxide, Double>()
+        var totalMoles = 0.0
+        var fluxMoles = 0.0
+        for (oxide in Oxide.entries) {
+            val grams = oxideGrams[oxide] ?: 0.0
+            if (grams > 0.0) {
+                val moles = grams / oxide.molecularWeight
+                rawMoles[oxide] = moles
+                totalMoles += moles
+                if (oxide.group == OxideGroup.FLUX_R2O || oxide.group == OxideGroup.FLUX_RO) {
+                    fluxMoles += moles
+                }
+            }
+        }
+        return MoleSummary(rawMoles, totalMoles, fluxMoles)
+    }
+
+    private fun sumFluxGroup(
+        umfMoles: Map<Oxide, Double>,
+        group: OxideGroup,
+    ): Double = Oxide.entries.filter { it.group == group }.sumOf { umfMoles[it] ?: 0.0 }
+
+    private fun computeLinearCoe(summary: MoleSummary): Double {
+        if (summary.totalMoles <= 1e-9) return 0.0
+        val coeX10e7 =
+            summary.rawMoles.entries.sumOf { (oxide, moles) ->
+                (moles / summary.totalMoles) * oxide.appenCoeFactor
+            }
+        return (coeX10e7 / 10.0).coerceIn(2.0, 14.0)
     }
 
     fun classifyStullZone(
@@ -152,8 +168,7 @@ object UmfCalculator {
         al2O3: Double,
         crazingRisk: Boolean,
     ): StullZone {
-        if (siO2 <= 0.0 || al2O3 <= 0.0) return StullZone.UNDERFIRED
-        if (siO2 < 1.35 || al2O3 > 0.88 || (al2O3 > 0.72 && siO2 < 2.8)) {
+        if (isRefractoryZone(siO2, al2O3)) {
             return StullZone.UNDERFIRED
         }
         val ratio = siO2 / al2O3
@@ -163,6 +178,16 @@ object UmfCalculator {
             ratio < 7.4 -> StullZone.SATIN
             else -> StullZone.GLOSS
         }
+    }
+
+    private fun isRefractoryZone(
+        siO2: Double,
+        al2O3: Double,
+    ): Boolean {
+        val invalidCoords = siO2 <= 0.0 || al2O3 <= 0.0
+        val lowSilicaOrHighAlumina = siO2 < 1.35 || al2O3 > 0.88
+        val stiffCorner = al2O3 > 0.72 && siO2 < 2.8
+        return invalidCoords || lowSilicaOrHighAlumina || stiffCorner
     }
 
     fun scaleBatchGrams(
@@ -231,8 +256,4 @@ object UmfCalculator {
             zone = StullZone.UNDERFIRED,
             crazingRisk = false,
         )
-}
-
-private object EnumMapCompat {
-    fun createOxideMap(): MutableMap<Oxide, Double> = mutableMapOf()
 }

@@ -129,8 +129,9 @@ class TileDefectAiAdvisor(
 
     private fun decodeScaledBitmap(uri: Uri): Bitmap? {
         return runCatching {
-            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                ?: return null
+            val bytes =
+                context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    ?: return null
             val boundsOpts =
                 BitmapFactory.Options().apply {
                     inJustDecodeBounds = true
@@ -154,13 +155,13 @@ class TileDefectAiAdvisor(
     ): DefectDiagnosis {
         val lower = observationNote.lowercase(Locale.US)
         return when {
-            lower.contains("craze") || lower.contains("crack") || umf.crazingRisk -> {
+            lower.contains("craz") || lower.contains("crack") || umf.crazingRisk -> {
                 DefectDiagnosis(
                     defectType = "Crazing (Thermal Tension)",
                     confidenceLabel = "Offline Chemistry Match",
                     plainEnglishCause =
-                        "Calculated COE (${String.format(Locale.US, "%.2f", umf.coeLinear)}) or high Na₂O/K₂O flux " +
-                            "puts the glaze under tension as the clay cools.",
+                        "Calculated COE (${String.format(Locale.US, "%.2f", umf.coeLinear)}) " +
+                            "or high Na₂O/K₂O flux puts the glaze under tension as the clay cools.",
                     targetSiO2Delta = 0.45,
                     targetAl2O3Delta = 0.04,
                     recommendedAdjustment =
@@ -173,7 +174,8 @@ class TileDefectAiAdvisor(
                     defectType = "Pinholing / Outgassing",
                     confidenceLabel = "Offline Chemistry Match",
                     plainEnglishCause =
-                        "High-LOI carbonates (Whiting/Dolomite) release gas late in firing, or glaze melt is too stiff.",
+                        "High-LOI carbonates (Whiting/Dolomite) release gas late in firing, " +
+                            "or the glaze melt is too stiff.",
                     targetSiO2Delta = -0.15,
                     targetAl2O3Delta = -0.02,
                     recommendedAdjustment =
@@ -186,8 +188,8 @@ class TileDefectAiAdvisor(
                     defectType = "Crawling / High Shrinkage",
                     confidenceLabel = "Offline Chemistry Match",
                     plainEnglishCause =
-                        "Excess raw clay shrinkage or high Al₂O₃ viscosity (${String.format(Locale.US, "%.2f", umf.al2O3)}) " +
-                            "causes the glaze skin to pull back before melting smooth.",
+                        "Excess raw clay shrinkage or high Al₂O₃ viscosity " +
+                            "(${String.format(Locale.US, "%.2f", umf.al2O3)}) pulls the glaze skin back.",
                     targetSiO2Delta = 0.0,
                     targetAl2O3Delta = -0.05,
                     recommendedAdjustment =
@@ -223,16 +225,22 @@ class TileDefectAiAdvisor(
                 )
             }
             else -> {
+                val summary =
+                    String.format(
+                        Locale.US,
+                        "Formula sits cleanly in %s (Si:Al %.2f, COE %.2f).",
+                        umf.zone.name,
+                        umf.siAlRatio,
+                        umf.coeLinear,
+                    )
                 DefectDiagnosis(
                     defectType = "Balanced Stoneware Surface",
                     confidenceLabel = "Offline Chemistry Match",
-                    plainEnglishCause =
-                        "Formula sits cleanly in ${umf.zone.name} (Si:Al ${String.format(Locale.US, "%.2f", umf.siAlRatio)}, " +
-                            "COE ${String.format(Locale.US, "%.2f", umf.coeLinear)}).",
+                    plainEnglishCause = summary,
                     targetSiO2Delta = 0.15,
                     targetAl2O3Delta = 0.0,
                     recommendedAdjustment =
-                        "No urgent defects detected. Run a 5-step Line Blend or test 100g bucket with +2% Silica for extra gloss.",
+                        "No urgent defects detected. Run a 5-step Line Blend or test 100g bucket with +2% Silica.",
                     isFromCloudAi = false,
                 )
             }

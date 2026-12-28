@@ -29,22 +29,25 @@ object GlazeDossierPdfExporter {
         val outFile = File(outDir, "stullglaze-${safeName.ifBlank { "dossier" }}.pdf")
 
         val doc = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = doc.startPage(pageInfo)
-        drawDossierPage(
-            canvas = page.canvas,
-            recipe = recipe,
-            umf = umf,
-            batchGrams = batchGrams,
-            schedule = schedule,
-            useFahrenheit = useFahrenheit,
-        )
-        doc.finishPage(page)
+        try {
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            val page = doc.startPage(pageInfo)
+            drawDossierPage(
+                canvas = page.canvas,
+                recipe = recipe,
+                umf = umf,
+                batchGrams = batchGrams,
+                schedule = schedule,
+                useFahrenheit = useFahrenheit,
+            )
+            doc.finishPage(page)
 
-        FileOutputStream(outFile).use { stream ->
-            doc.writeTo(stream)
+            FileOutputStream(outFile).use { stream ->
+                doc.writeTo(stream)
+            }
+        } finally {
+            runCatching { doc.close() }
         }
-        doc.close()
         return outFile
     }
 
