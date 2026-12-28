@@ -2,7 +2,7 @@
 
 **Yürürlük Tarihi:** 28 Aralık 2026  
 **Geliştirici:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**İletişim:** maanindersinghsidhu@gmail.com
+**İletişim:** support@northfieldsoftware.co.uk
 
 ## 1. Yerel Stüdyo Verileri
 StullGlaze %100 çevrimdışı çalışır. Sır tarifleriniz, özel oksit malzemeleriniz, fırın pişirim günlükleriniz ve test karosu foto referanslarınız yerel cihaz depolama alanında (Room &amp; DataStore) kalır. Seçilen test karosu fotoğrafları, Android'in sıfır izinli Fotoğraf Seçicisi'ni kullanır.

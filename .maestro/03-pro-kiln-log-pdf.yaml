@@ -1,0 +1,82 @@
+appId: com.northfield.stullglaze
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "stull_map_canvas"
+- tapOn:
+    id: "btn_settings"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "switch_debug_pro"
+- tapOn:
+    id: "switch_debug_pro"
+- tapOn:
+    id: "btn_close_settings"
+- waitForAnimationToEnd
+- tapOn:
+    id: "tab_kiln"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 78%"
+    end: "15%, 62%"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "btn_log_kiln"
+- tapOn:
+    id: "btn_log_kiln"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      id: "input_kiln_name"
+    timeout: 5000
+- tapOn:
+    id: "input_kiln_name"
+- inputText: "Cone 6 Porcelain Test"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_kiln"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 85%"
+    end: "15%, 25%"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 80%"
+    end: "15%, 35%"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "input_defect_note"
+- assertVisible:
+    id: "btn_analyze_tile"
+- tapOn:
+    id: "input_defect_note"
+- inputText: "Fine crazing on rim"
+- hideKeyboard
+- waitForAnimationToEnd
+- assertVisible:
+    id: "btn_analyze_tile"
+- tapOn:
+    id: "btn_analyze_tile"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "card_defect_diagnosis"
+- tapOn:
+    id: "tab_blend"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 85%"
+    end: "15%, 25%"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 80%"
+    end: "15%, 35%"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "btn_export_pdf"
+- tapOn:
+    id: "btn_export_pdf"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "txt_exported_pdf_path"
+- takeScreenshot: "03-pro-kiln-log-pdf"

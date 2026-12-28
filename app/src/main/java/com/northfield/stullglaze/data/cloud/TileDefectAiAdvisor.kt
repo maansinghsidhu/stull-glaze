@@ -83,7 +83,7 @@ class TileDefectAiAdvisor(
                         umf.zone.name,
                     ),
                 )
-                appendLine("Potter note: ${observationNote.ifBlank { "General surface check" }}")
+                appendLine("Potter note: ${observationNote.take(500).ifBlank { "General surface check" }}")
                 appendLine(
                     "Reply ONLY with compact JSON: " +
                         "{\"defectType\":\"...\",\"confidenceLabel\":\"High|Medium\"," +
@@ -107,13 +107,16 @@ class TileDefectAiAdvisor(
             ?: return null
 
         return DefectDiagnosis(
-            defectType = parsed.defectType.ifBlank { "Surface Analysis" },
-            confidenceLabel = parsed.confidenceLabel.ifBlank { "Gemini 2.5 Flash" },
-            plainEnglishCause = parsed.plainEnglishCause.ifBlank { "Evaluated against Stull UMF envelope." },
+            defectType = parsed.defectType.take(80).ifBlank { "Surface Analysis" },
+            confidenceLabel = parsed.confidenceLabel.take(40).ifBlank { "Gemini 2.5 Flash" },
+            plainEnglishCause =
+                parsed.plainEnglishCause.take(400).ifBlank {
+                    "Evaluated against Stull UMF envelope."
+                },
             targetSiO2Delta = parsed.targetSiO2Delta.coerceIn(-1.5, 1.5),
             targetAl2O3Delta = parsed.targetAl2O3Delta.coerceIn(-0.35, 0.35),
             recommendedAdjustment =
-                parsed.recommendedAdjustment.ifBlank {
+                parsed.recommendedAdjustment.take(400).ifBlank {
                     "Adjust Silica/Kaolin incrementally and fire a 100g test tile."
                 },
             isFromCloudAi = true,
@@ -129,23 +132,18 @@ class TileDefectAiAdvisor(
 
     private fun decodeScaledBitmap(uri: Uri): Bitmap? {
         return runCatching {
-            val bytes =
-                context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                    ?: return null
-            val boundsOpts =
-                BitmapFactory.Options().apply {
-                    inJustDecodeBounds = true
-                }
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, boundsOpts)
+            val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, boundsOpts)
+            }
             var sampleSize = 1
             while (boundsOpts.outWidth / sampleSize > 1024 || boundsOpts.outHeight / sampleSize > 1024) {
                 sampleSize *= 2
             }
-            val decodeOpts =
-                BitmapFactory.Options().apply {
-                    inSampleSize = sampleSize
-                }
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, decodeOpts)
+            }
         }.getOrNull()
     }
 

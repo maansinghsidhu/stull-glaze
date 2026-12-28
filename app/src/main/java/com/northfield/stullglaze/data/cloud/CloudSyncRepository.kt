@@ -188,13 +188,15 @@ class CloudSyncRepository(
                 }
 
                 val remoteRecipes =
-                    recipesCol.get().await().documents.mapNotNull { doc ->
+                    recipesCol.limit(250).get().await().documents.mapNotNull { doc ->
                         val raw = doc.getString("payloadJson") ?: return@mapNotNull null
+                        if (raw.length > 100_000) return@mapNotNull null
                         runCatching { json.decodeFromString<GlazeRecipe>(raw) }.getOrNull()
                     }
                 val remoteMaterials =
-                    materialsCol.get().await().documents.mapNotNull { doc ->
+                    materialsCol.limit(250).get().await().documents.mapNotNull { doc ->
                         val raw = doc.getString("payloadJson") ?: return@mapNotNull null
+                        if (raw.length > 100_000) return@mapNotNull null
                         runCatching { json.decodeFromString<RawMaterial>(raw) }.getOrNull()
                     }
 

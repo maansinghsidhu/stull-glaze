@@ -12,4 +12,4 @@
 ## Privasi & Dukungan
 - Tanpa iklan, tanpa pelacak, tanpa pendaftaran wajib.
 - Kebijakan Privasi: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md)
-- Pengembang: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- Pengembang: Northfield Software LTD · `support@northfieldsoftware.co.uk`

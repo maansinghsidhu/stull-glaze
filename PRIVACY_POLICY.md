@@ -2,7 +2,7 @@
 
 **Effective Date:** December 28, 2026  
 **Developer:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Contact:** maanindersinghsidhu@gmail.com
+**Contact:** support@northfieldsoftware.co.uk
 
 ## 1. Local-First Studio Data
 StullGlaze works 100% offline. Your glaze recipes, custom oxide materials, kiln firing logs, and test-tile photo references stay in local on-device storage (Room & DataStore). Selected test-tile photos use Android's zero-permission Photo Picker.

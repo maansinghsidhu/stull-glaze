@@ -2,7 +2,7 @@
 
 **Fecha de vigencia:** 28 de diciembre de 2026  
 **Desarrollador:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, Reino Unido  
-**Contacto:** `maanindersinghsidhu@gmail.com`
+**Contacto:** `support@northfieldsoftware.co.uk`
 
 ## 1. Datos de Estudio Locales
 StullGlaze funciona 100% offline. Tus recetas de esmaltes, materiales personalizados, registros de quemas y referencias fotográficas de azulejos permanecen en el almacenamiento local del dispositivo (Room y DataStore). Las fotos seleccionadas utilizan el Selector de Fotos de Android sin permisos.

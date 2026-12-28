@@ -1,0 +1,30 @@
+appId: com.northfield.stullglaze
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "stull_map_canvas"
+- assertVisible:
+    id: "pill_stull_zone"
+- tapOn:
+    id: "btn_toggle_vectors"
+- tapOn:
+    id: "btn_toggle_vectors"
+- swipe:
+    start: "15%, 82%"
+    end: "15%, 45%"
+- assertVisible:
+    id: "metric_sio2"
+- assertVisible:
+    id: "metric_al2o3"
+- tapOn:
+    id: "chip_batch_5000"
+- tapOn:
+    id: "btn_inc_silica_325"
+- tapOn:
+    id: "btn_glossary"
+- assertVisible:
+    id: "btn_close_glossary"
+- tapOn:
+    id: "btn_close_glossary"
+- takeScreenshot: "01-umf-stull-plot"

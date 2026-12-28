@@ -2,7 +2,7 @@
 
 **Tanggal Efektif:** 28 Desember 2026  
 **Pengembang:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Kontak:** maanindersinghsidhu@gmail.com
+**Kontak:** support@northfieldsoftware.co.uk
 
 ## 1. Data Studio Lokal-Pertama
 StullGlaze bekerja 100% offline. Resep glasir, bahan oksida kustom, log pembakaran tungku, dan referensi foto ubin uji Anda tetap berada di penyimpanan perangkat lokal (Room & DataStore). Foto ubin uji yang dipilih menggunakan Pemilih Foto Android tanpa izin.

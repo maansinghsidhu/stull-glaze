@@ -2,7 +2,7 @@
 
 **Date d’effet :** 28 décembre 2026  
 **Développeur :** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, Royaume-Uni  
-**Contact :** `maanindersinghsidhu@gmail.com`
+**Contact :** `support@northfieldsoftware.co.uk`
 
 ## 1. Données d’Atelier Locales
 StullGlaze fonctionne 100% hors-ligne. Vos recettes d’émaux, matériaux d’oxydes personnalisés, journaux de cuisson et références de photos de tuiles restent dans le stockage local de l’appareil (Room &amp; DataStore). Les photos de tuiles sélectionnées utilisent le sélecteur de photos Android sans aucune autorisation.

@@ -2,7 +2,7 @@
 
 **تاريخ السريان:** 28 ديسمبر 2026  
 **المطور:** Northfield Software LTD (Maani Singh)، 89 Queens Head Road، Birmingham، UK  
-**للتواصل:** maanindersinghsidhu@gmail.com
+**للتواصل:** support@northfieldsoftware.co.uk
 
 ## 1. بيانات الاستوديو المحلية أولاً
 يعمل StullGlaze بدون إنترنت بنسبة 100%. تبقى وصفات الطلاء، ومواد الأكاسيد المخصصة، وسجلات حرق الفرن، ومراجع صور بلاط الاختبار في التخزين المحلي على الجهاز (Room & DataStore). تستخدم صور بلاط الاختبار المحددة منتقي الصور في أندرويد بدون أذونات.

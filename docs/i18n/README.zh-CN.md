@@ -12,4 +12,4 @@
 ## 隐私与支持
 - 零广告、零追踪器、零强制注册。
 - 隐私政策：[PRIVACY_POLICY.zh-CN.md](PRIVACY_POLICY.zh-CN.md)
-- 开发者：Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- 开发者：Northfield Software LTD · `support@northfieldsoftware.co.uk`

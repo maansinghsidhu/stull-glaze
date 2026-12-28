@@ -2,7 +2,7 @@
 
 **発効日：** 2026年12月28日  
 **開発者：** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**連絡先：** maanindersinghsidhu@gmail.com
+**連絡先：** support@northfieldsoftware.co.uk
 
 ## 1. ローカルファーストのスタジオデータ
 StullGlazeは100%オフラインで動作します。釉薬のレシピ、カスタム酸化物原料、窯の焼成ログ、テストタイルの写真参照は、すべてデバイス上のローカルストレージ（Room & DataStore）に保存されます。選択されたテストタイルの写真は、Androidの権限不要なフォトピッカーを使用します。

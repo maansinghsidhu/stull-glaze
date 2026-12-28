@@ -12,4 +12,4 @@
 ## गोपनीयता और समर्थन
 - शून्य विज्ञापन, शून्य ट्रैकर, शून्य अनिवार्य साइन-अप।
 - गोपनीयता नीति: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md)
-- डेवलपर: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- डेवलपर: Northfield Software LTD · `support@northfieldsoftware.co.uk`

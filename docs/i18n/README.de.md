@@ -12,4 +12,4 @@
 ## Datenschutz &amp; Support
 - Keine Werbung, keine Tracker, keine erzwungene Anmeldung.
 - Datenschutzrichtlinie: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md)
-- Entwickler: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- Entwickler: Northfield Software LTD · `support@northfieldsoftware.co.uk`
