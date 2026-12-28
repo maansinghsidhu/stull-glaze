@@ -39,14 +39,23 @@ appId: com.northfield.stullglaze
 - waitForAnimationToEnd
 - swipe:
     start: "15%, 85%"
+    end: "15%, 25%"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 80%"
     end: "15%, 35%"
 - waitForAnimationToEnd
 - assertVisible:
     id: "input_defect_note"
+- assertVisible:
+    id: "btn_analyze_tile"
 - tapOn:
     id: "input_defect_note"
 - inputText: "Fine crazing on rim"
 - hideKeyboard
+- waitForAnimationToEnd
+- assertVisible:
+    id: "btn_analyze_tile"
 - tapOn:
     id: "btn_analyze_tile"
 - waitForAnimationToEnd
@@ -57,7 +66,11 @@ appId: com.northfield.stullglaze
 - waitForAnimationToEnd
 - swipe:
     start: "15%, 85%"
-    end: "15%, 30%"
+    end: "15%, 25%"
+- waitForAnimationToEnd
+- swipe:
+    start: "15%, 80%"
+    end: "15%, 35%"
 - waitForAnimationToEnd
 - assertVisible:
     id: "btn_export_pdf"
