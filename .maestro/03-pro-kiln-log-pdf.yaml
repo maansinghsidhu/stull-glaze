@@ -18,8 +18,8 @@ appId: com.northfield.stullglaze
     id: "tab_kiln"
 - waitForAnimationToEnd
 - swipe:
-    start: "15%, 82%"
-    end: "15%, 45%"
+    start: "15%, 78%"
+    end: "15%, 62%"
 - waitForAnimationToEnd
 - assertVisible:
     id: "btn_log_kiln"
