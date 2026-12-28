@@ -16,6 +16,61 @@ import java.io.FileOutputStream
 import java.util.Locale
 
 object GlazeDossierPdfExporter {
+    fun buildDossierLines(
+        recipe: GlazeRecipe,
+        umf: UmfResult,
+        batchGrams: Double,
+        schedule: KilnSchedule?,
+        useFahrenheit: Boolean,
+    ): List<String> {
+        val lines = mutableListOf<String>()
+        lines.add("Target Cone ${recipe.targetCone} · ${recipe.atmosphere.name} · Stull Zone: ${umf.zone.name}")
+        lines.add(
+            String.format(
+                Locale.US,
+                "SiO2: %.3f | Al2O3: %.3f | Si:Al: %.2f | B2O3: %.3f",
+                umf.siO2,
+                umf.al2O3,
+                umf.siAlRatio,
+                umf.b2O3,
+            ),
+        )
+        lines.add(
+            String.format(
+                Locale.US,
+                "Flux R2O: %.2f / RO: %.2f | COE: %.2f x10^-6/C | LOI: %.1f%%",
+                umf.r2oTotal,
+                umf.roTotal,
+                umf.coeLinear,
+                umf.predictedLoiPercent,
+            ),
+        )
+        val scaled = UmfCalculator.scaleBatchGrams(recipe.ingredients, batchGrams)
+        recipe.ingredients.take(14).forEach { ing ->
+            val grams = scaled[ing.materialId] ?: 0.0
+            val suffix = if (ing.isColorantAdditive) " [additive]" else ""
+            lines.add(
+                String.format(
+                    Locale.US,
+                    "%-34s %6.1f%%    %7.1f g%s",
+                    ing.materialName.take(34),
+                    ing.percent,
+                    grams,
+                    suffix,
+                ),
+            )
+        }
+        if (schedule != null) {
+            lines.add("KILN: ${schedule.name} (Cone ${schedule.coneLabel})")
+            schedule.segments.take(8).forEach { seg ->
+                val rate = OrtonConeTable.formatRampRate(seg.rateCelsiusPerHour, useFahrenheit)
+                val target = OrtonConeTable.formatTemperature(seg.targetCelsius, useFahrenheit)
+                lines.add("Step ${seg.stepNumber}: Ramp $rate -> $target · Hold ${seg.holdMinutes} min")
+            }
+        }
+        return lines
+    }
+
     fun exportToCachePdf(
         context: Context,
         recipe: GlazeRecipe,

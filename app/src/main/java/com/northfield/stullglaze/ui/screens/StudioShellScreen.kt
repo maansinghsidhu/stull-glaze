@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -71,9 +72,7 @@ import com.northfield.stullglaze.R
 import com.northfield.stullglaze.data.export.RecipeExchangeSerializer
 import com.northfield.stullglaze.domain.chemistry.OrtonConeTable
 import com.northfield.stullglaze.domain.chemistry.UmfCalculator
-import com.northfield.stullglaze.domain.model.Atmosphere
 import com.northfield.stullglaze.domain.model.KilnSchedule
-import com.northfield.stullglaze.domain.model.KilnSegment
 import com.northfield.stullglaze.domain.model.Oxide
 import com.northfield.stullglaze.domain.model.RawMaterial
 import com.northfield.stullglaze.domain.model.RecipeIngredient
@@ -94,35 +93,6 @@ import com.northfield.stullglaze.ui.viewmodel.StudioPane
 import com.northfield.stullglaze.ui.viewmodel.StudioUiState
 import java.io.File
 import java.util.Locale
-
-data class StudioShellActions(
-    val onSelectPane: (StudioPane) -> Unit,
-    val onSelectRecipe: (String) -> Unit,
-    val onCreateRecipe: (String, String, Atmosphere) -> Unit,
-    val onPinWidget: (String) -> Unit,
-    val onToggleVectors: () -> Unit,
-    val onSetBatchGrams: (Double) -> Unit,
-    val onUpdateIngredientPercent: (String, Double) -> Unit,
-    val onAddOrSwapIngredient: (String?, RawMaterial, Double, Boolean) -> Unit,
-    val onRemoveIngredient: (String) -> Unit,
-    val onSaveMaterial: (RawMaterial) -> Unit,
-    val onSaveKilnSchedule: (String, String, Atmosphere, List<KilnSegment>, String) -> Unit,
-    val onAddTestTile: (String, String, String) -> Unit,
-    val onDeleteTestTile: (String) -> Unit,
-    val onRunAiDiagnosis: (String, Uri?) -> Unit,
-    val onSelectBlendPartner: (String) -> Unit,
-    val onImportRecipeText: (String) -> Unit,
-    val onExportPdf: () -> File?,
-    val onSetFahrenheit: (Boolean) -> Unit,
-    val onSetDynamicColor: (Boolean) -> Unit,
-    val onSetDebugPro: (Boolean) -> Unit,
-    val onPurchaseProduct: (String) -> Unit,
-    val onRestorePurchases: () -> Unit,
-    val onGoogleSignIn: (Activity) -> Unit,
-    val onGoogleSignOut: () -> Unit,
-    val onSyncNow: () -> Unit,
-    val onClearFeedback: () -> Unit,
-)
 
 private class StudioModalState {
     var showNewRecipeDialog by mutableStateOf(false)
@@ -237,140 +207,162 @@ private fun StudioWorkbenchList(
                 onToggleVectors = actions.onToggleVectors,
             )
         }
-
         when (state.selectedPane) {
-            StudioPane.FORMULA -> {
-                item(key = "umf_summary_metrics") { UmfMetricsPanel(state = state) }
-                item(key = "batch_target_strip") {
-                    BatchBucketSelector(
-                        batchGrams = state.prefs.batchGrams,
-                        onSelectBatch = actions.onSetBatchGrams,
-                        onOpenAddMaterial = {
-                            modals.pickerReplaceId = null
-                            modals.showMaterialPicker = true
-                        },
-                    )
+            StudioPane.FORMULA -> formulaPaneItems(state, actions, modals)
+            StudioPane.MATERIALS -> materialsPaneItems(state, actions, modals)
+            StudioPane.KILN_TILES -> kilnPaneItems(state, actions, modals, onLaunchPhotoPicker)
+            StudioPane.BLEND_EXPORT -> blendExportPaneItems(context, state, actions, modals)
+        }
+    }
+}
+
+private fun LazyListScope.formulaPaneItems(
+    state: StudioUiState,
+    actions: StudioShellActions,
+    modals: StudioModalState,
+) {
+    item(key = "umf_summary_metrics") { UmfMetricsPanel(state = state) }
+    item(key = "batch_target_strip") {
+        BatchBucketSelector(
+            batchGrams = state.prefs.batchGrams,
+            onSelectBatch = actions.onSetBatchGrams,
+            onOpenAddMaterial = {
+                modals.pickerReplaceId = null
+                modals.showMaterialPicker = true
+            },
+        )
+    }
+    val scaledMap =
+        UmfCalculator.scaleBatchGrams(
+            state.activeRecipe.ingredients,
+            state.prefs.batchGrams,
+        )
+    items(items = state.activeRecipe.ingredients, key = { it.materialId }) { ing ->
+        IngredientRowCard(
+            ingredient = ing,
+            scaledGrams = scaledMap[ing.materialId] ?: 0.0,
+            onDecrease = { actions.onUpdateIngredientPercent(ing.materialId, ing.percent - 1.0) },
+            onIncrease = { actions.onUpdateIngredientPercent(ing.materialId, ing.percent + 1.0) },
+            onSwap = {
+                modals.pickerReplaceId = ing.materialId
+                modals.showMaterialPicker = true
+            },
+            onRemove = { actions.onRemoveIngredient(ing.materialId) },
+        )
+    }
+}
+
+private fun LazyListScope.materialsPaneItems(
+    state: StudioUiState,
+    actions: StudioShellActions,
+    modals: StudioModalState,
+) {
+    item(key = "materials_header") {
+        MaterialsDbHeader(
+            onAddCustom = {
+                modals.editingMaterial = null
+                modals.showMaterialEditor = true
+            },
+        )
+    }
+    items(items = state.materials, key = { it.id }) { mat ->
+        MaterialDbRow(
+            material = mat,
+            onEdit = {
+                modals.editingMaterial = mat
+                modals.showMaterialEditor = true
+            },
+            onAddToRecipe = {
+                actions.onAddOrSwapIngredient(null, mat, 5.0, false)
+                actions.onSelectPane(StudioPane.FORMULA)
+            },
+        )
+    }
+}
+
+private fun LazyListScope.kilnPaneItems(
+    state: StudioUiState,
+    actions: StudioShellActions,
+    modals: StudioModalState,
+    onLaunchPhotoPicker: () -> Unit,
+) {
+    item(key = "kiln_header") {
+        KilnLogHeader(onOpenEditor = { modals.showKilnEditor = true })
+    }
+    items(items = state.schedules, key = { it.id }) { sched ->
+        KilnScheduleCard(schedule = sched, useFahrenheit = state.prefs.useFahrenheit)
+    }
+    item(key = "test_tile_strip") {
+        TestTileStripSection(
+            state = state,
+            onPickPhoto = onLaunchPhotoPicker,
+            onDeleteTile = actions.onDeleteTestTile,
+            onRunAi = { note, uri ->
+                if (!state.entitlement.isPro) {
+                    modals.showPaywallSheet = true
+                } else {
+                    actions.onRunAiDiagnosis(note, uri)
                 }
-                val scaledMap =
-                    UmfCalculator.scaleBatchGrams(
-                        state.activeRecipe.ingredients,
+            },
+        )
+    }
+}
+
+private fun LazyListScope.blendExportPaneItems(
+    context: android.content.Context,
+    state: StudioUiState,
+    actions: StudioShellActions,
+    modals: StudioModalState,
+) {
+    item(key = "free_export_card") {
+        FreeExportPanel(
+            onShareText = {
+                val text =
+                    RecipeExchangeSerializer.exportPlainTextBatchSheet(
+                        state.activeRecipe,
+                        state.umf,
                         state.prefs.batchGrams,
                     )
-                items(items = state.activeRecipe.ingredients, key = { it.materialId }) { ing ->
-                    IngredientRowCard(
-                        ingredient = ing,
-                        scaledGrams = scaledMap[ing.materialId] ?: 0.0,
-                        onDecrease = { actions.onUpdateIngredientPercent(ing.materialId, ing.percent - 1.0) },
-                        onIncrease = { actions.onUpdateIngredientPercent(ing.materialId, ing.percent + 1.0) },
-                        onSwap = {
-                            modals.pickerReplaceId = ing.materialId
-                            modals.showMaterialPicker = true
-                        },
-                        onRemove = { actions.onRemoveIngredient(ing.materialId) },
+                sharePlainText(context, state.activeRecipe.name, text)
+            },
+            onShareCsv = {
+                val csv =
+                    RecipeExchangeSerializer.exportCsv(
+                        state.activeRecipe,
+                        state.umf,
+                        state.prefs.batchGrams,
                     )
+                sharePlainText(context, "${state.activeRecipe.name}.csv", csv)
+            },
+            onShareJson = {
+                sharePlainText(
+                    context,
+                    "${state.activeRecipe.name}.json",
+                    RecipeExchangeSerializer.exportJson(state.activeRecipe),
+                )
+            },
+            onOpenImport = { modals.showImportSheet = true },
+        )
+    }
+    item(key = "line_blend_card") {
+        LineBlendSection(
+            state = state,
+            onSelectPartner = actions.onSelectBlendPartner,
+            onOpenPaywall = { modals.showPaywallSheet = true },
+        )
+    }
+    item(key = "pdf_dossier_card") {
+        PdfDossierPanel(
+            state = state,
+            onGeneratePdf = {
+                if (!state.entitlement.isPro) {
+                    modals.showPaywallSheet = true
+                } else {
+                    val file = actions.onExportPdf()
+                    if (file != null) sharePdfFile(context, file)
                 }
-            }
-
-            StudioPane.MATERIALS -> {
-                item(key = "materials_header") {
-                    MaterialsDbHeader(
-                        onAddCustom = {
-                            modals.editingMaterial = null
-                            modals.showMaterialEditor = true
-                        },
-                    )
-                }
-                items(items = state.materials, key = { it.id }) { mat ->
-                    MaterialDbRow(
-                        material = mat,
-                        onEdit = {
-                            modals.editingMaterial = mat
-                            modals.showMaterialEditor = true
-                        },
-                        onAddToRecipe = {
-                            actions.onAddOrSwapIngredient(null, mat, 5.0, false)
-                            actions.onSelectPane(StudioPane.FORMULA)
-                        },
-                    )
-                }
-            }
-
-            StudioPane.KILN_TILES -> {
-                item(key = "kiln_header") {
-                    KilnLogHeader(onOpenEditor = { modals.showKilnEditor = true })
-                }
-                items(items = state.schedules, key = { it.id }) { sched ->
-                    KilnScheduleCard(schedule = sched, useFahrenheit = state.prefs.useFahrenheit)
-                }
-                item(key = "test_tile_strip") {
-                    TestTileStripSection(
-                        state = state,
-                        onPickPhoto = onLaunchPhotoPicker,
-                        onDeleteTile = actions.onDeleteTestTile,
-                        onRunAi = { note, uri ->
-                            if (!state.entitlement.isPro) {
-                                modals.showPaywallSheet = true
-                            } else {
-                                actions.onRunAiDiagnosis(note, uri)
-                            }
-                        },
-                    )
-                }
-            }
-
-            StudioPane.BLEND_EXPORT -> {
-                item(key = "free_export_card") {
-                    FreeExportPanel(
-                        onShareText = {
-                            val text =
-                                RecipeExchangeSerializer.exportPlainTextBatchSheet(
-                                    state.activeRecipe,
-                                    state.umf,
-                                    state.prefs.batchGrams,
-                                )
-                            sharePlainText(context, state.activeRecipe.name, text)
-                        },
-                        onShareCsv = {
-                            val csv =
-                                RecipeExchangeSerializer.exportCsv(
-                                    state.activeRecipe,
-                                    state.umf,
-                                    state.prefs.batchGrams,
-                                )
-                            sharePlainText(context, "${state.activeRecipe.name}.csv", csv)
-                        },
-                        onShareJson = {
-                            sharePlainText(
-                                context,
-                                "${state.activeRecipe.name}.json",
-                                RecipeExchangeSerializer.exportJson(state.activeRecipe),
-                            )
-                        },
-                        onOpenImport = { modals.showImportSheet = true },
-                    )
-                }
-                item(key = "line_blend_card") {
-                    LineBlendSection(
-                        state = state,
-                        onSelectPartner = actions.onSelectBlendPartner,
-                        onOpenPaywall = { modals.showPaywallSheet = true },
-                    )
-                }
-                item(key = "pdf_dossier_card") {
-                    PdfDossierPanel(
-                        state = state,
-                        onGeneratePdf = {
-                            if (!state.entitlement.isPro) {
-                                modals.showPaywallSheet = true
-                            } else {
-                                val file = actions.onExportPdf()
-                                if (file != null) sharePdfFile(context, file)
-                            }
-                        },
-                    )
-                }
-            }
-        }
+            },
+        )
     }
 }
 

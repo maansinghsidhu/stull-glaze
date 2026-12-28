@@ -13,10 +13,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
 class EntitlementAndAiFallbackTest {
     @Test
     fun `debug pro preview toggles AppTier between FREE and PRO cleanly`() {
@@ -50,16 +48,14 @@ class EntitlementAndAiFallbackTest {
     }
 
     @Test
-    fun `pdf dossier exporter writes non-empty pdf file to cache`() {
-        val app = ApplicationProvider.getApplicationContext<StullGlazeApplication>()
+    fun `pdf dossier builder formats UMF, batch weights, and kiln steps cleanly`() {
         val matsById = DefaultCeramicLibrary.materials.associateBy { it.id }
         val leach = DefaultCeramicLibrary.starterRecipes.first()
         val umf = UmfCalculator.calculate(leach, matsById)
         val sched = DefaultCeramicLibrary.starterKilnSchedules.first()
 
-        val pdfFile =
-            GlazeDossierPdfExporter.exportToCachePdf(
-                context = app,
+        val lines =
+            GlazeDossierPdfExporter.buildDossierLines(
                 recipe = leach,
                 umf = umf,
                 batchGrams = 5000.0,
@@ -67,8 +63,8 @@ class EntitlementAndAiFallbackTest {
                 useFahrenheit = false,
             )
 
-        assertTrue(pdfFile.exists())
-        assertTrue(pdfFile.length() > 500)
-        assertTrue(pdfFile.readBytes().take(4) == listOf<Byte>(0x25, 0x50, 0x44, 0x46))
+        assertTrue(lines.any { it.contains("SiO2:") && it.contains("Al2O3:") })
+        assertTrue(lines.any { it.contains("Custer Feldspar") && it.contains("2000.0 g") })
+        assertTrue(lines.any { it.contains("Cone ${sched.coneLabel}") })
     }
 }

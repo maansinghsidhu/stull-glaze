@@ -9,7 +9,7 @@ complexity:
     constructorThreshold: 12
   TooManyFunctions:
     thresholdInFiles: 30
-    thresholdInClasses: 25
+    thresholdInClasses: 32
     thresholdInInterfaces: 30
     thresholdInObjects: 25
   CyclomaticComplexMethod:

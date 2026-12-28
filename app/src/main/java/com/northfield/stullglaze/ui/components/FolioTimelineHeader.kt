@@ -35,16 +35,6 @@ import com.northfield.stullglaze.domain.model.UmfResult
 import com.northfield.stullglaze.ui.viewmodel.StudioPane
 import java.util.Locale
 
-data class FolioHeaderActions(
-    val onSelectRecipe: (String) -> Unit,
-    val onNewRecipeClick: () -> Unit,
-    val onPinWidgetClick: () -> Unit,
-    val onSelectPane: (StudioPane) -> Unit,
-    val onOpenPaywall: () -> Unit,
-    val onOpenGlossary: () -> Unit,
-    val onOpenSettings: () -> Unit,
-)
-
 @Composable
 fun FolioTimelineHeader(
     recipes: List<GlazeRecipe>,
