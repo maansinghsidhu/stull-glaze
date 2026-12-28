@@ -12,4 +12,4 @@
 ## Confidentialité &amp; Support
 - Zéro publicité, zéro traqueur, zéro inscription obligatoire.
 - Politique de Confidentialité : [PRIVACY_POLICY.fr.md](PRIVACY_POLICY.fr.md)
-- Développeur : Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- Développeur : Northfield Software LTD · `support@northfieldsoftware.co.uk`

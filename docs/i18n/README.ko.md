@@ -12,4 +12,4 @@
 ## 개인정보 보호 및 지원
 - 광고 없음, 추적기 없음, 강제 가입 없음.
 - 개인정보 처리방침: [PRIVACY_POLICY.ko.md](PRIVACY_POLICY.ko.md)
-- 개발사: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- 개발사: Northfield Software LTD · `support@northfieldsoftware.co.uk`

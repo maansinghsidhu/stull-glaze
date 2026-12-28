@@ -2,7 +2,7 @@
 
 **시행일:** 2026년 12월 28일  
 **개발사:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**연락처:** maanindersinghsidhu@gmail.com
+**연락처:** support@northfieldsoftware.co.uk
 
 ## 1. 로컬 우선 스튜디오 데이터
 StullGlaze는 100% 오프라인으로 작동합니다. 유약 레시피, 사용자 정의 산화물 원료, 가마 소성 로그, 테스트 타일 사진 참조는 기기 내 로컬 저장소(Room 및 DataStore)에 안전하게 보관됩니다. 선택된 테스트 타일 사진은 Android의 권한이 필요 없는 포토 피커를 사용합니다.

@@ -136,6 +136,7 @@ fun StullMapCanvas(
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             StullMapHeader(
+                zone = umf.zone,
                 inspectedPoint = inspectedPoint,
                 showVectors = showVectors,
                 showReset = zoom > 1.02f || hasInspected,
@@ -207,12 +208,33 @@ fun StullMapCanvas(
 
 @Composable
 private fun StullMapHeader(
+    zone: StullZone,
     inspectedPoint: Pair<Double, Double>?,
     showVectors: Boolean,
     showReset: Boolean,
     onToggleVectors: () -> Unit,
     onReset: () -> Unit,
 ) {
+    val zoneLabelRes =
+        when (zone) {
+            StullZone.MATTE -> R.string.stull_zone_matte
+            StullZone.SATIN -> R.string.stull_zone_satin
+            StullZone.GLOSS -> R.string.stull_zone_gloss
+            StullZone.UNDERFIRED -> R.string.stull_zone_underfired
+            StullZone.CRAZE_RISK -> R.string.stull_zone_craze
+        }
+    val zoneBg =
+        if (zone == StullZone.CRAZE_RISK) {
+            MaterialTheme.colorScheme.errorContainer
+        } else {
+            MaterialTheme.colorScheme.tertiaryContainer
+        }
+    val zoneFg =
+        if (zone == StullZone.CRAZE_RISK) {
+            MaterialTheme.colorScheme.onErrorContainer
+        } else {
+            MaterialTheme.colorScheme.onTertiaryContainer
+        }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -255,6 +277,17 @@ private fun StullMapHeader(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            Text(
+                text = stringResource(zoneLabelRes),
+                style = MaterialTheme.typography.labelLarge,
+                color = zoneFg,
+                maxLines = 1,
+                modifier =
+                    Modifier
+                        .background(zoneBg, RoundedCornerShape(10.dp))
+                        .padding(horizontal = 10.dp, vertical = 10.dp)
+                        .testTag("pill_stull_zone"),
+            )
             FilterChip(
                 selected = showVectors,
                 onClick = onToggleVectors,

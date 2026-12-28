@@ -2,7 +2,7 @@
 
 **Gültigkeitsdatum:** 28. Dezember 2026  
 **Entwickler:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Kontakt:** maanindersinghsidhu@gmail.com
+**Kontakt:** support@northfieldsoftware.co.uk
 
 ## 1. Lokale Studiendaten
 StullGlaze arbeitet zu 100 % offline. Ihre Glasurrezepte, eigenen Oxidmaterialien, Ofenbrandprotokolle und Testkachel-Fotoreferenzen verbleiben im lokalen Gerätespeicher (Room &amp; DataStore). Ausgewählte Testkachelfotos nutzen den Android-Foto-Picker ohne Berechtigungen.

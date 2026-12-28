@@ -12,4 +12,4 @@
 ## الخصوصية والدعم
 - بدون إعلانات، بدون متتبعات، بدون تسجيل إجباري.
 - سياسة الخصوصية: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md)
-- المطور: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- المطور: Northfield Software LTD · `support@northfieldsoftware.co.uk`

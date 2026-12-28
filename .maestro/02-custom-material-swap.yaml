@@ -22,12 +22,9 @@ appId: com.northfield.stullglaze
 - tapOn:
     id: "btn_save_material"
 - swipe:
-    start: "15%, 82%"
-    end: "15%, 35%"
+    start: "15%, 80%"
+    end: "15%, 52%"
 - assertVisible: "Local Cornwall Stone"
-- swipe:
-    start: "15%, 82%"
-    end: "15%, 35%"
 - assertVisible:
     id: "btn_use_mat_custer_feldspar"
 - tapOn:

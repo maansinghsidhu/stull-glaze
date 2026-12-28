@@ -12,4 +12,4 @@
 ## Privacy &amp; Supporto
 - Zero pubblicità, zero tracker, zero registrazioni obbligatorie.
 - Informativa sulla Privacy: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md)
-- Sviluppatore: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- Sviluppatore: Northfield Software LTD · `support@northfieldsoftware.co.uk`

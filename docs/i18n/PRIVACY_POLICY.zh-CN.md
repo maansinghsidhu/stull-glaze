@@ -2,7 +2,7 @@
 
 **生效日期：** 2026年12月28日  
 **开发者：** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**联系邮箱：** maanindersinghsidhu@gmail.com
+**联系邮箱：** support@northfieldsoftware.co.uk
 
 ## 1. 本地优先的工作室数据
 StullGlaze 100% 离线运行。您的釉料配方、自定义氧化物原料、窑炉烧成日志以及测试试片照片引用均保存在设备本地存储（Room &amp; DataStore）中。选定的测试试片照片使用安卓系统零权限的照片选择器（Photo Picker）。

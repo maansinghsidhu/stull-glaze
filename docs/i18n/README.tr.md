@@ -12,4 +12,4 @@
 ## Gizlilik &amp; Destek
 - Sıfır reklam, sıfır izleyici, sıfır zorunlu kayıt.
 - Gizlilik Politikası: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md)
-- Geliştirici: Northfield Software LTD · `maanindersinghsidhu@gmail.com`
+- Geliştirici: Northfield Software LTD · `support@northfieldsoftware.co.uk`

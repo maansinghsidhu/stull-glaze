@@ -1,6 +1,5 @@
 package com.northfield.stullglaze.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,7 +29,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.stullglaze.R
 import com.northfield.stullglaze.domain.model.GlazeRecipe
-import com.northfield.stullglaze.domain.model.StullZone
 import com.northfield.stullglaze.domain.model.UmfResult
 import com.northfield.stullglaze.ui.viewmodel.StudioPane
 import java.util.Locale
@@ -58,7 +56,7 @@ fun FolioTimelineHeader(
         ) {
             HeaderTopRow(umf = umf, isPro = isPro, actions = actions)
             RecipeSelectorStrip(recipes = recipes, activeRecipe = activeRecipe, actions = actions)
-            StudioPaneStrip(selectedPane = selectedPane, zone = umf.zone, onSelectPane = actions.onSelectPane)
+            StudioPaneStrip(selectedPane = selectedPane, onSelectPane = actions.onSelectPane)
         }
     }
 }
@@ -214,7 +212,6 @@ private fun RecipeSelectorStrip(
 @Composable
 private fun StudioPaneStrip(
     selectedPane: StudioPane,
-    zone: StullZone,
     onSelectPane: (StudioPane) -> Unit,
 ) {
     Row(
@@ -258,38 +255,5 @@ private fun StudioPaneStrip(
                 )
             }
         }
-        ZonePill(zone = zone)
     }
-}
-
-@Composable
-private fun ZonePill(zone: StullZone) {
-    val labelRes =
-        when (zone) {
-            StullZone.MATTE -> R.string.stull_zone_matte
-            StullZone.SATIN -> R.string.stull_zone_satin
-            StullZone.GLOSS -> R.string.stull_zone_gloss
-            StullZone.UNDERFIRED -> R.string.stull_zone_underfired
-            StullZone.CRAZE_RISK -> R.string.stull_zone_craze
-        }
-    val bgColor =
-        when (zone) {
-            StullZone.CRAZE_RISK -> MaterialTheme.colorScheme.errorContainer
-            else -> MaterialTheme.colorScheme.tertiaryContainer
-        }
-    val fgColor =
-        when (zone) {
-            StullZone.CRAZE_RISK -> MaterialTheme.colorScheme.onErrorContainer
-            else -> MaterialTheme.colorScheme.onTertiaryContainer
-        }
-    Text(
-        text = stringResource(labelRes),
-        style = MaterialTheme.typography.labelLarge,
-        color = fgColor,
-        modifier =
-            Modifier
-                .background(bgColor, RoundedCornerShape(10.dp))
-                .padding(horizontal = 12.dp, vertical = 12.dp)
-                .testTag("pill_stull_zone"),
-    )
 }

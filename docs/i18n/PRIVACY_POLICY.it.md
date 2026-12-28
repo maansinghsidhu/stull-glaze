@@ -2,7 +2,7 @@
 
 **Data di Entrata in Vigore:** 28 dicembre 2026  
 **Sviluppatore:** Northfield Software LTD (Maani Singh), 89 Queens Head Road, Birmingham, UK  
-**Contatto:** maanindersinghsidhu@gmail.com
+**Contatto:** support@northfieldsoftware.co.uk
 
 ## 1. Dati di Studio Locali
 StullGlaze funziona al 100% offline. Le tue ricette di smalto, i materiali di ossido personalizzati, i registri di cottura del forno e i riferimenti fotografici delle piastrelle di test rimangono nella memoria locale del dispositivo (Room &amp; DataStore). Le foto delle piastrelle di test selezionate utilizzano il Selettore Foto di Android senza permessi.
